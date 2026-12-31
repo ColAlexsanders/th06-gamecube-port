@@ -8,7 +8,7 @@ void ZunTimer::Initialize()
     this->subFrame = 0;
 }
 
-void ZunTimer::Increment(i32 value)
+void ZunTimer::Increment(int32_t value)
 {
     if (g_Supervisor.framerateMultiplier > 0.99f)
     {
@@ -34,7 +34,7 @@ void ZunTimer::Increment(i32 value)
     }
 }
 
-void ZunTimer::Decrement(i32 value)
+void ZunTimer::Decrement(int32_t value)
 {
     if (g_Supervisor.framerateMultiplier > 0.99f)
     {
@@ -60,7 +60,7 @@ void ZunTimer::Decrement(i32 value)
     }
 }
 
-i32 ZunTimer::NextTick()
+int32_t ZunTimer::NextTick()
 {
     this->Tick();
     return this->current;

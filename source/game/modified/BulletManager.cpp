@@ -16,29 +16,29 @@
 BulletManager g_BulletManager;
 static ChainElem g_BulletManagerCalcChain;
 static ChainElem g_BulletManagerDrawChain;
-static const u32 g_EffectsColorWithTextureBlending[28] = {
+static const uint32_t g_EffectsColorWithTextureBlending[28] = {
     0xff000000, 0xff303030, 0xff606060, 0xff500000, 0xff900000, 0xffff2020, 0xff400040,
     0xff800080, 0xffff30ff, 0xff000050, 0xff000090, 0xff2020ff, 0xff203060, 0xff304090,
     0xff3080ff, 0xff005000, 0xff009000, 0xff20ff20, 0xff206000, 0xff409010, 0xff80ff20,
     0xff505000, 0xff909000, 0xffffff20, 0xff603000, 0xff904010, 0xfff08020, 0xffffffff};
 
-static const u32 g_EffectsColorWithoutTextureBlending[28] = {
+static const uint32_t g_EffectsColorWithoutTextureBlending[28] = {
     0xfff0f0f0, 0xfff0f0f0, 0xffffffff, 0xffffe0e0, 0xffffe0e0, 0xffffe0e0, 0xffffe0ff,
     0xffffe0ff, 0xffffe0ff, 0xffe0e0ff, 0xffe0e0ff, 0xffe0e0ff, 0xffe0ffff, 0xffe0ffff,
     0xffe0ffff, 0xffe0ffe0, 0xffe0ffe0, 0xffe0ffe0, 0xffe0ffe0, 0xffe0ffe0, 0xffe0ffe0,
     0xffffffe0, 0xffffffe0, 0xffffffe0, 0xffffe0e0, 0xffffe0e0, 0xffffe0e0, 0xffffffff};
-static const u32 g_BulletSpriteOffset16Px[16] = {0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 4, 4, 4, 0};
-static const u32 g_BulletSpriteOffset32Px[8] = {0, 1, 1, 2, 2, 3, 4, 0};
+static const uint32_t g_BulletSpriteOffset16Px[16] = {0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 4, 4, 4, 0};
+static const uint32_t g_BulletSpriteOffset32Px[8] = {0, 1, 1, 2, 2, 3, 4, 0};
 
-const u32 *g_EffectsColor = g_EffectsColorWithTextureBlending;
+const uint32_t *g_EffectsColor = g_EffectsColorWithTextureBlending;
 
 struct BulletTypeInfo
 {
-    u32 bulletAnmScriptIdx;
-    u32 bulletSpawnEffectFastAnmScriptIdx;
-    u32 bulletSpawnEffectNormalAnmScriptIdx;
-    u32 bulletSpawnEffectSlowAnmScriptIdx;
-    u32 bulletSpawnEffectDonutAnmScriptIdx;
+    uint32_t bulletAnmScriptIdx;
+    uint32_t bulletSpawnEffectFastAnmScriptIdx;
+    uint32_t bulletSpawnEffectNormalAnmScriptIdx;
+    uint32_t bulletSpawnEffectSlowAnmScriptIdx;
+    uint32_t bulletSpawnEffectDonutAnmScriptIdx;
 };
 
 #define ASB3(x) ANM_SCRIPT_BULLET3_##x
@@ -76,12 +76,12 @@ BulletManager::BulletManager()
     this->InitializeToZero();
 }
 
-u32 BulletManager::SpawnSingleBullet(const EnemyBulletShooter *bulletProps, i32 bulletIdx1, i32 bulletIdx2, f32 angle)
+uint32_t BulletManager::SpawnSingleBullet(const EnemyBulletShooter *bulletProps, int32_t bulletIdx1, int32_t bulletIdx2, float angle)
 {
-    f32 bulletAngle;
+    float bulletAngle;
     Bullet *bullet;
-    i32 local_c;
-    f32 bulletSpeed;
+    int32_t local_c;
+    float bulletSpeed;
 
     local_c = 0;
     bullet = &this->bullets[this->nextBulletIndex];
@@ -376,12 +376,12 @@ u32 BulletManager::SpawnSingleBullet(const EnemyBulletShooter *bulletProps, i32 
 
 void BulletManager::RemoveAllBullets(bool turnIntoItem)
 {
-    f32 cosine;
-    f32 sine;
-    f32 offset;
+    float cosine;
+    float sine;
+    float offset;
     Laser *laser;
     Bullet *bullet;
-    i32 i;
+    int32_t i;
     ZunVec3 itemPos;
 
     for (bullet = &g_BulletManager.bullets[0], i = 0; i < ARRAY_SIZE_SIGNED(g_BulletManager.bullets); i++, bullet++)
@@ -439,15 +439,15 @@ void BulletManager::TurnAllBulletsIntoPoints()
     this->RemoveAllBullets(true);
 }
 
-i32 BulletManager::DespawnBullets(i32 maxBonusScore, bool awardPoints)
+int32_t BulletManager::DespawnBullets(int32_t maxBonusScore, bool awardPoints)
 {
-    i32 bulletScore;
-    i32 totalBonusScore;
-    i32 awardedBullets;
-    i32 i;
-    f32 sine;
-    f32 cosine;
-    f32 offset;
+    int32_t bulletScore;
+    int32_t totalBonusScore;
+    int32_t awardedBullets;
+    int32_t i;
+    float sine;
+    float cosine;
+    float offset;
     Laser *laser;
     Bullet *bullets;
     ZunVec3 itemPos;
@@ -528,8 +528,8 @@ i32 BulletManager::DespawnBullets(i32 maxBonusScore, bool awardPoints)
 
 ZunResult BulletManager::SpawnBulletPattern(const EnemyBulletShooter *bulletProps)
 {
-    i32 idx1, idx2;
-    f32 angle;
+    int32_t idx1, idx2;
+    float angle;
 
     angle = g_Player.AngleToPlayer(&bulletProps->position);
     for (idx1 = 0; idx1 < bulletProps->count2; idx1++)
@@ -554,7 +554,7 @@ out:
 Laser *BulletManager::SpawnLaserPattern(const EnemyLaserShooter *bulletProps)
 {
     Laser *laser;
-    i32 idx;
+    int32_t idx;
 
     for (laser = this->lasers, idx = 0; idx < ARRAY_SIZE_SIGNED(this->lasers); idx++, laser++)
     {
@@ -644,17 +644,17 @@ ZunResult BulletManager::RegisterChain(const char *bulletAnmPath)
 
 ChainCallbackResult BulletManager::OnUpdate(BulletManager *mgr)
 {
-    i32 res;
+    int32_t res;
     ZunVec3 laserSize;
-    i32 laserColor;
+    int32_t laserColor;
     ZunVec3 laserCenter;
-    f32 local_14;
+    float local_14;
 
     Bullet *curBullet;
     Laser *curLaser;
-    f32 bulletSpeed;
-    i32 idx;
-    i32 grazeState;
+    float bulletSpeed;
+    int32_t idx;
+    int32_t grazeState;
 
     curBullet = &mgr->bullets[0];
 
@@ -1090,11 +1090,11 @@ ChainCallbackResult BulletManager::OnUpdate(BulletManager *mgr)
 
 ChainCallbackResult BulletManager::OnDraw(BulletManager *mgr)
 {
-    i32 idx;
-    f32 sine;
+    int32_t idx;
+    float sine;
     Laser *curLaser;
-    f32 laserOffset;
-    f32 cosine;
+    float laserOffset;
+    float cosine;
     Bullet *curBullet1;
     Bullet *curBullet2;
 
@@ -1333,7 +1333,7 @@ void BulletManager::DrawBulletNoHwVertex(Bullet *bullet)
 
 ZunResult BulletManager::AddedCallback(BulletManager *mgr)
 {
-    u32 idx;
+    uint32_t idx;
 
     if (g_Supervisor.curState != SUPERVISOR_STATE_GAMEMANAGER_REINIT)
     {
@@ -1421,7 +1421,7 @@ ZunResult BulletManager::AddedCallback(BulletManager *mgr)
 
 ZunResult BulletManager::DeletedCallback(BulletManager *arg)
 {
-    if ((i32)(g_Supervisor.curState != SUPERVISOR_STATE_GAMEMANAGER_REINIT))
+    if ((int32_t)(g_Supervisor.curState != SUPERVISOR_STATE_GAMEMANAGER_REINIT))
     {
         g_AnmManager->ReleaseAnm(ANM_FILE_BULLET3);
         g_AnmManager->ReleaseAnm(ANM_FILE_BULLET4);

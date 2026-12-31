@@ -11,7 +11,7 @@ MidiDevice::~MidiDevice()
 {
 }
 
-bool MidiDevice::OpenDevice(u32 uDeviceId)
+bool MidiDevice::OpenDevice(uint32_t uDeviceId)
 {
     (void)uDeviceId;
 
@@ -29,7 +29,7 @@ ZunResult MidiDevice::Close()
     return ZUN_SUCCESS;
 }
 
-bool MidiDevice::SendLongMsg(const u8 *buf, u32 len)
+bool MidiDevice::SendLongMsg(const uint8_t *buf, uint32_t len)
 {
     (void)buf;
     (void)len;
@@ -37,7 +37,7 @@ bool MidiDevice::SendLongMsg(const u8 *buf, u32 len)
     return true;
 }
 
-bool MidiDevice::SendShortMsg(u8 midiStatus, u8 firstByte, u8 secondByte)
+bool MidiDevice::SendShortMsg(uint8_t midiStatus, uint8_t firstByte, uint8_t secondByte)
 {
     (void)midiStatus;
     (void)firstByte;

@@ -1,7 +1,7 @@
 #pragma once
 
 #include "ZunResult.hpp"
-#include "inttypes.hpp"
+#include <stdint.h>
 #include <atomic>
 #include <mutex>
 #include <thread>
@@ -45,33 +45,33 @@ enum SoundIdx
 
 struct SoundBufferIdxVolume
 {
-    i32 bufferIdx;
-    i16 volume;
+    int32_t bufferIdx;
+    int16_t volume;
 };
 
 struct SoundData
 {
-    i16 *samples;
-    u32 pos;
-    u32 len;
+    int16_t *samples;
+    uint32_t pos;
+    uint32_t len;
     bool isPlaying;
 };
 
 struct WavData
 {
-    void *fileStream; // Placeholder for file stream - SDL_RWops replacement
-    u32 dataStartOffset;
-    u32 samples;
+    void *fileStream; /* Placeholder for file stream - SDL_RWops replacement */
+    uint32_t dataStartOffset;
+    uint32_t samples;
 };
 
 struct MusicStream
 {
     WavData srcWav;
-    u32 pos;
-    u32 loopStart;
-    u32 loopEnd;
-    u32 fadeoutLen;
-    u32 fadeoutProgress;
+    uint32_t pos;
+    uint32_t loopStart;
+    uint32_t loopEnd;
+    uint32_t fadeoutLen;
+    uint32_t fadeoutProgress;
 };
 
 struct SoundPlayer
@@ -82,25 +82,25 @@ struct SoundPlayer
     ZunResult InitSoundBuffers();
     ZunResult Release(void);
 
-    ZunResult LoadSound(i32 idx, const char *path, f32 volumeMultiplier);
+    ZunResult LoadSound(int32_t idx, const char *path, float volumeMultiplier);
     void PlaySounds();
     void PlaySoundByIdx(SoundIdx idx);
     ZunResult PlayBGM(bool isLooping);
     void StopBGM();
-    void FadeOut(f32 seconds);
+    void FadeOut(float seconds);
 
     ZunResult LoadWav(const char *path);
     ZunResult LoadPos(const char *path);
 
     void BackgroundMusicPlayerThread();
-    void MixAudio(u32 samples);
+    void MixAudio(uint32_t samples);
 
     SoundData soundBuffers[128];
     std::mutex soundBufMutex;
-    u32 audioDev; // Placeholder - SDL_AudioDeviceID replacement
+    uint32_t audioDev; /* Placeholder - SDL_AudioDeviceID replacement */
     std::thread backgroundMusicThreadHandle;
     std::atomic_bool terminateFlag;
-    i32 soundBuffersToPlay[3];
+    int32_t soundBuffersToPlay[3];
     MusicStream backgroundMusic;
     bool isLooping;
 };

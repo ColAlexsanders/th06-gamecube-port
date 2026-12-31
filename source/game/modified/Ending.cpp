@@ -13,9 +13,9 @@
 #include "utils.hpp"
 #include <cstdlib>
 
-i32 Ending::ReadEndFileParameter()
+int32_t Ending::ReadEndFileParameter()
 {
-    i32 readResult;
+    int32_t readResult;
 
     readResult = std::atol(this->endFileDataPtr);
     while (this->endFileDataPtr[0] != '\0')
@@ -107,18 +107,18 @@ void Ending::FadingEffect()
 
 ZunResult Ending::ParseEndFile()
 {
-    i32 vmIndex;
-    i32 anmScriptIdx;
-    i32 anmSpriteIdx;
-    i32 scrollBGDistance;
-    i32 scrollBGDuration;
-    f32 musicFadeFrames;
-    i32 spriteIdx;
-    i32 diffIdx;
-    i32 characterIdx;
-    i32 charactersReaded;
+    int32_t vmIndex;
+    int32_t anmScriptIdx;
+    int32_t anmSpriteIdx;
+    int32_t scrollBGDistance;
+    int32_t scrollBGDuration;
+    float musicFadeFrames;
+    int32_t spriteIdx;
+    int32_t diffIdx;
+    int32_t characterIdx;
+    int32_t charactersReaded;
     bool lineDisplayed;
-    i32 fill[6];
+    int32_t fill[6];
 
     char textBuffer[39];
 
@@ -203,7 +203,7 @@ ZunResult Ending::ParseEndFile()
                 this->endFileDataPtr++;
                 scrollBGDistance = this->ReadEndFileParameter(); // distance
                 scrollBGDuration = this->ReadEndFileParameter(); // duration
-                this->backgroundScrollSpeed = scrollBGDistance / (f32)scrollBGDuration;
+                this->backgroundScrollSpeed = scrollBGDistance / (float)scrollBGDuration;
                 break;
 
             case END_OPCODE_SET_VERTICAL_SCROLL_POS:
@@ -470,8 +470,8 @@ ZunResult Ending::RegisterChain()
 
 ChainCallbackResult Ending::OnUpdate(Ending *ending)
 {
-    i32 idx;
-    i32 framesPressed;
+    int32_t idx;
+    int32_t framesPressed;
 
     for (framesPressed = 0;;)
     {
@@ -498,7 +498,7 @@ ChainCallbackResult Ending::OnUpdate(Ending *ending)
 
 ChainCallbackResult Ending::OnDraw(Ending *ending)
 {
-    i32 idx;
+    int32_t idx;
 
     g_AnmManager->CopySurfaceRectToBackBuffer(0, 0, 0, ending->backgroundPos.x, ending->backgroundPos.y,
                                               GAME_WINDOW_WIDTH, GAME_WINDOW_HEIGHT);
@@ -515,8 +515,8 @@ ChainCallbackResult Ending::OnDraw(Ending *ending)
 
 ZunResult Ending::AddedCallback(Ending *ending)
 {
-    i32 shotTypeAndCharacter;
-    i32 unused;
+    int32_t shotTypeAndCharacter;
+    int32_t unused;
 
     unused = g_GameManager.character * 2 + g_GameManager.shotType;
 

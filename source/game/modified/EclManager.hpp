@@ -6,7 +6,7 @@
 #include "ZunEndian.hpp"
 #include "ZunMath.hpp"
 #include "ZunResult.hpp"
-#include "inttypes.hpp"
+#include <stdint.h>
 // #include <Windows.h>
 // #include <d3dx8math.h>
 
@@ -15,7 +15,7 @@ struct Enemy;
 struct EnemyEclContext;
 struct EnemyManager;
 
-enum EclVarId : i32
+enum EclVarId : int32_t
 {
     ECL_VAR_I32_0 = -10001,
     ECL_VAR_I32_1 = -10002,
@@ -46,12 +46,12 @@ enum EclVarId : i32
 
 struct EclTimelineInstrArgs
 {
-    LE<u32> uintVar1;
-    LE<u32> uintVar2;
-    LE<u32> uintVar3;
-    LE<u16> ushortVar1;
-    LE<u16> ushortVar2;
-    LE<u32> uintVar4;
+    LE<uint32_t> uintVar1;
+    LE<uint32_t> uintVar2;
+    LE<uint32_t> uintVar3;
+    LE<uint16_t> ushortVar1;
+    LE<uint16_t> ushortVar2;
+    LE<uint32_t> uintVar4;
 
     const ZunVec3Raw *Var1AsVec() const
     {
@@ -61,28 +61,28 @@ struct EclTimelineInstrArgs
 
 struct EclTimelineInstr
 {
-    LE<i16> time;
-    LE<i16> arg0;
-    LE<i16> opCode;
-    LE<i16> size;
+    LE<int16_t> time;
+    LE<int16_t> arg0;
+    LE<int16_t> opCode;
+    LE<int16_t> size;
     EclTimelineInstrArgs args;
 };
 
 union EclRawInstrArg {
     struct
     {
-        i8 a;
-        i8 b;
-        i8 c;
-        i8 d;
+        int8_t a;
+        int8_t b;
+        int8_t c;
+        int8_t d;
     } by;
     struct
     {
-        LE<i16> lo;
-        LE<i16> hi;
+        LE<int16_t> lo;
+        LE<int16_t> hi;
     } sh;
-    LE<f32> f32Param;
-    LE<i32> i32Param;
+    LE<float> f32Param;
+    LE<int32_t> i32Param;
     LE<EclVarId> id;
 };
 
@@ -97,18 +97,18 @@ struct EclRawInstrAluArgs
 
 struct EclRawInstrJumpArgs
 {
-    LE<i32> time;
-    LE<i32> offset;
+    LE<int32_t> time;
+    LE<int32_t> offset;
     LE<EclVarId> var;
 };
 
 struct EclRawInstrCallArgs
 {
-    LE<i32> eclSub;
-    LE<i32> var0;
-    LE<f32> float0;
+    LE<int32_t> eclSub;
+    LE<int32_t> var0;
+    LE<float> float0;
     LE<EclVarId> cmpLhs;
-    LE<i32> cmpRhs;
+    LE<int32_t> cmpRhs;
 };
 
 struct EclRawInstrCmpArgs
@@ -124,56 +124,56 @@ struct EclRawInstrMoveArgs
 
 struct EclRawInstrAnmSetMainArgs
 {
-    LE<i32> scriptIdx;
+    LE<int32_t> scriptIdx;
 };
 
 struct EclRawInstrAnmSetSlotArgs
 {
-    LE<i32> vmIdx;
-    LE<i32> scriptIdx;
+    LE<int32_t> vmIdx;
+    LE<int32_t> scriptIdx;
 };
 
 struct EclRawInstrAnmSetDeathArgs
 {
-    i8 deathAnm1;
-    i8 deathAnm2;
-    i8 deathAnm3;
+    int8_t deathAnm1;
+    int8_t deathAnm2;
+    int8_t deathAnm3;
 };
 
 struct EclRawInstrBulletArgs
 {
-    LE<i16> sprite;
-    LE<i16> color;
+    LE<int16_t> sprite;
+    LE<int16_t> color;
     LE<EclVarId> count1;
     LE<EclVarId> count2;
-    LE<f32> speed1;
-    LE<f32> speed2;
-    LE<f32> angle1;
-    LE<f32> angle2;
-    LE<i32> flags;
+    LE<float> speed1;
+    LE<float> speed2;
+    LE<float> angle1;
+    LE<float> angle2;
+    LE<int32_t> flags;
 };
 
 struct EclRawInstrLaserArgs
 {
-    LE<i16> sprite;
-    LE<i16> color;
-    LE<f32> angle;
-    LE<f32> speed;
-    LE<f32> startOffset;
-    LE<f32> endOffset;
-    LE<f32> startLength;
-    LE<f32> width;
-    LE<i32> startTime;
-    LE<i32> duration;
-    LE<i32> stopTime;
-    LE<i32> grazeDelay;
-    LE<i32> grazeDistance;
-    LE<i32> flags;
+    LE<int16_t> sprite;
+    LE<int16_t> color;
+    LE<float> angle;
+    LE<float> speed;
+    LE<float> startOffset;
+    LE<float> endOffset;
+    LE<float> startLength;
+    LE<float> width;
+    LE<int32_t> startTime;
+    LE<int32_t> duration;
+    LE<int32_t> stopTime;
+    LE<int32_t> grazeDelay;
+    LE<int32_t> grazeDistance;
+    LE<int32_t> flags;
 };
 
 struct EclRawInstrLaserOpArgs
 {
-    LE<i32> laserIdx;
+    LE<int32_t> laserIdx;
     ZunVec3Raw arg1;
 };
 
@@ -183,22 +183,22 @@ struct EclRawInstrBulletEffectsArgs
     LE<EclVarId> ivar2;
     LE<EclVarId> ivar3;
     LE<EclVarId> ivar4;
-    LE<f32> fvar1;
-    LE<f32> fvar2;
-    LE<f32> fvar3;
-    LE<f32> fvar4;
+    LE<float> fvar1;
+    LE<float> fvar2;
+    LE<float> fvar3;
+    LE<float> fvar4;
 };
 
 struct EclRawInstrSetInt
 {
-    LE<i32> i32Param;
+    LE<int32_t> i32Param;
 };
 
 struct EclRawInstrSpellcardEffectArgs
 {
-    LE<i32> effectColorId;
+    LE<int32_t> effectColorId;
     ZunVec3Raw pos;
-    LE<f32> effectDistance;
+    LE<float> effectDistance;
 };
 
 struct EclRawInstrMoveBoundSetArgs
@@ -209,30 +209,30 @@ struct EclRawInstrMoveBoundSetArgs
 
 struct EclRawInstrAnmSetPosesArgs
 {
-    LE<i16> anmExDefault;
-    LE<i16> anmExFarLeft;
-    LE<i16> anmExFarRight;
-    LE<i16> anmExLeft;
-    LE<i16> anmExRight;
+    LE<int16_t> anmExDefault;
+    LE<int16_t> anmExFarLeft;
+    LE<int16_t> anmExFarRight;
+    LE<int16_t> anmExLeft;
+    LE<int16_t> anmExRight;
 };
 
 struct EclRawInstrSetInterruptArgs
 {
-    LE<i32> interruptSub;
-    LE<i32> interruptId;
+    LE<int32_t> interruptSub;
+    LE<int32_t> interruptId;
 };
 
 struct EclRawInstrSpellcardStartArgs
 {
-    LE<i16> spellcardSprite;
-    LE<i16> spellcardId;
+    LE<int16_t> spellcardSprite;
+    LE<int16_t> spellcardId;
     char spellcardName[1];
 };
 
 struct EclRawInstrEffectParticleArgs
 {
-    LE<i32> effectId;
-    LE<i32> numParticles;
+    LE<int32_t> effectId;
+    LE<int32_t> numParticles;
     LE<ZunColor> particleColor;
 };
 
@@ -248,17 +248,17 @@ struct EclRawInstrDropItemArgs
 
 struct EclRawInstrEnemyCreateArgs
 {
-    LE<i32> subId;
+    LE<int32_t> subId;
     ZunVec3Raw pos;
-    LE<i16> life;
-    LE<i16> itemDrop;
-    LE<i32> score;
+    LE<int16_t> life;
+    LE<int16_t> itemDrop;
+    LE<int32_t> score;
 };
 
 struct EclRawInstrAnmInterruptSlotArgs
 {
-    LE<i32> vmId;
-    LE<i32> interruptId;
+    LE<int32_t> vmId;
+    LE<int32_t> interruptId;
 };
 
 struct EclRawInstrBulletSoundArgs
@@ -268,20 +268,20 @@ struct EclRawInstrBulletSoundArgs
 
 struct EclRawInstrBulletRankInfluenceArgs
 {
-    LE<f32> bulletRankSpeedLow;
-    LE<f32> bulletRankSpeedHigh;
-    LE<i32> bulletRankAmount1Low;
-    LE<i32> bulletRankAmount1High;
-    LE<i32> bulletRankAmount2Low;
-    LE<i32> bulletRankAmount2High;
+    LE<float> bulletRankSpeedLow;
+    LE<float> bulletRankSpeedHigh;
+    LE<int32_t> bulletRankAmount1Low;
+    LE<int32_t> bulletRankAmount1High;
+    LE<int32_t> bulletRankAmount2Low;
+    LE<int32_t> bulletRankAmount2High;
 };
 
 struct EclRawInstrExInstrArgs
 {
-    LE<u32> exInstrIndex;
+    LE<uint32_t> exInstrIndex;
     union {
-        LE<i32> i32Param;
-        u8 u8Param;
+        LE<int32_t> i32Param;
+        uint8_t u8Param;
     };
 };
 
@@ -311,9 +311,9 @@ union EclRawInstrArgs {
     EclRawInstrBulletSoundArgs bulletSound;
     EclRawInstrBulletRankInfluenceArgs bulletRankInfluence;
     EclRawInstrExInstrArgs exInstr;
-    LE<i32> setInt;
+    LE<int32_t> setInt;
 
-    i32 GetBossLifeCount() const
+    int32_t GetBossLifeCount() const
     {
         return this->setInt;
     }
@@ -321,24 +321,24 @@ union EclRawInstrArgs {
 
 struct EclRawInstr
 {
-    LE<i32> time;
-    LE<i16> opCode;
-    LE<i16> offsetToNext;
-    u8 unk_8;
+    LE<int32_t> time;
+    LE<int16_t> opCode;
+    LE<int16_t> offsetToNext;
+    uint8_t unk_8;
     // Bitfield where each bit tells us whether we should skip this instruction
     // on that difficulty (1) or run it (0).
-    u8 skipForDifficulty;
-    u8 unk_a;
-    u8 unk_b;
+    uint8_t skipForDifficulty;
+    uint8_t unk_a;
+    uint8_t unk_b;
     EclRawInstrArgs args;
 };
 
 struct EclRawHeader
 {
-    LE<i16> subCount;
-    LE<i16> mainCount;
-    LE<u32> timelineOffsets[3];
-    LE<u32> subOffsets[0];
+    LE<int16_t> subCount;
+    LE<int16_t> mainCount;
+    LE<uint32_t> timelineOffsets[3];
+    LE<uint32_t> subOffsets[0];
 };
 
 enum EclRawInstrOpcode
@@ -486,7 +486,7 @@ struct EclManager
     ZunResult Load(const char *ecl);
     void Unload();
     ZunResult RunEcl(Enemy *enemy);
-    ZunResult CallEclSub(EnemyEclContext *enemyEcl, i16 subId) const;
+    ZunResult CallEclSub(EnemyEclContext *enemyEcl, int16_t subId) const;
 
     const EclRawHeader *eclFile;
     const EclTimelineInstr *timelinePtrs[3];

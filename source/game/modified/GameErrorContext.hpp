@@ -1,7 +1,7 @@
 #pragma once
 
 #include "i18n.hpp"
-#include "inttypes.hpp"
+#include <stdint.h>
 
 class GameErrorContext;
 
@@ -10,7 +10,7 @@ class GameErrorContext
   public:
     char m_Buffer[0x800];
     char *m_BufferEnd;
-    i8 m_ShowMessageBox;
+    int8_t m_ShowMessageBox;
 
     GameErrorContext()
     {

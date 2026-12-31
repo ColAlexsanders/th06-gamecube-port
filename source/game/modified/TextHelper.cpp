@@ -32,18 +32,18 @@ ZunResult TextHelper::CreateTextBuffer()
     g_TextBufferSurface = new Surface();
     g_TextBufferSurface->width         = GAME_WINDOW_WIDTH;
     g_TextBufferSurface->height        = TEXT_BUFFER_HEIGHT;
-    g_TextBufferSurface->bytesPerPixel = 4; //RGBA32
+    g_TextBufferSurface->bytesPerPixel = 4; /* RGBA32 */
     g_TextBufferSurface->pitch         = GAME_WINDOW_WIDTH * 4;
     g_TextBufferSurface->pixels        = calloc(g_TextBufferSurface->pitch * g_TextBufferSurface->height, 1);
 
     return ZUN_SUCCESS;
 }
 
-bool TextHelper::InvertAlpha(i32 x, i32 y, i32 spriteWidth, i32 fontHeight)
+bool TextHelper::InvertAlpha(int32_t x, int32_t y, int32_t spriteWidth, int32_t fontHeight)
 {
-    u8 *bufferCursor;
-    i32 gradientArea;
-    i32 i = 0;  
+    uint8_t *bufferCursor;
+    int32_t gradientArea;
+    int32_t i = 0;  
 
     gradientArea = spriteWidth * fontHeight;
 
@@ -53,7 +53,7 @@ bool TextHelper::InvertAlpha(i32 x, i32 y, i32 spriteWidth, i32 fontHeight)
     //   As part of the port from GDI to SDL_ttf, we've converted the text buffer surface to always be RGBA32
     //   and no longer need the alpha inversion, but we still want that gradient to be applied
 
-    for (bufferCursor = (u8 *)g_TextBufferSurface->pixels; i < gradientArea; i++, bufferCursor += 4)
+    for (bufferCursor = (uint8_t *)g_TextBufferSurface->pixels; i < gradientArea; i++, bufferCursor += 4)
     {
         if (bufferCursor[3]) // A
         {
@@ -141,14 +141,14 @@ bool isUTF8Encoded(const char *string)
 #undef UTF8_2NDBYTE_PREFIX
 }
 
-void SurfaceOverwriteBlend(Surface *srcSurface, Surface *dstSurface, u32 x)
+void SurfaceOverwriteBlend(Surface *srcSurface, Surface *dstSurface, uint32_t x)
 {
     // Source surface is A8R8G8B8
     // Dest surface is RGBA32
     // We want to overwrite dest unless source has alpha 0
 
-    u32 *srcData = (u32 *)srcSurface->pixels;
-    u8 *dstData = (u8 *)dstSurface->pixels;
+    uint32_t *srcData = (uint32_t *)srcSurface->pixels;
+    uint8_t *dstData = (uint8_t *)dstSurface->pixels;
 
     for (int i = 0; i < srcSurface->height; i++)
     {
@@ -167,8 +167,8 @@ void SurfaceOverwriteBlend(Surface *srcSurface, Surface *dstSurface, u32 x)
     }
 }
 
-void TextHelper::RenderTextToTexture(i32 xPos, i32 yPos, i32 spriteWidth, i32 spriteHeight, i32 fontHeight,
-                                     i32 fontWidth, ZunColor textColor, ZunColor shadowColor, const char *string,
+void TextHelper::RenderTextToTexture(int32_t xPos, int32_t yPos, int32_t spriteWidth, int32_t spriteHeight, int32_t fontHeight,
+                                     int32_t fontWidth, ZunColor textColor, ZunColor shadowColor, const char *string,
                                      TextureData *outTexture)
 {
     char convertedText[1024];
@@ -177,8 +177,10 @@ void TextHelper::RenderTextToTexture(i32 xPos, i32 yPos, i32 spriteWidth, i32 sp
     Rect shadowRect;
     Rect textRect;
 
-    // Font rendering stub - SDL_ttf not available on GameCube
-    // Text rendering is deferred until a font system is implemented
+    /*
+     * Font rendering stub - SDL_ttf not available on GameCube
+     * Text rendering is deferred until a font system is implemented
+     */
     if (!isUTF8Encoded(string))
     {
         char *utf8 = sjis2utf8(string);
@@ -190,8 +192,10 @@ void TextHelper::RenderTextToTexture(i32 xPos, i32 yPos, i32 spriteWidth, i32 sp
         strcpy(convertedText, string);
     }
 
-    // Stub: text rendering not yet implemented
-    // Real implementation would use a bitmap font atlas or FreeType port
+    /*
+     * Stub: text rendering not yet implemented
+     * Real implementation would use a bitmap font atlas or FreeType port
+     */
     (void)xPos;
     (void)yPos;
     (void)spriteWidth;
@@ -210,16 +214,18 @@ void TextHelper::RenderTextToTexture(i32 xPos, i32 yPos, i32 spriteWidth, i32 sp
     (void)shadowColor;
     (void)textColor;
 
-    // TODO: Implement font rendering with bitmap font atlas
-    // This requires either:
-    // 1. Pre-baking a bitmap font atlas offline
-    // 2. Porting FreeType to devkitPPC
+    /*
+     * TODO: Implement font rendering with bitmap font atlas
+     * This requires either:
+     * 1. Pre-baking a bitmap font atlas offline
+     * 2. Porting FreeType to devkitPPC
+     */
 }
 
 // Extended to free all globals for text helper
 void TextHelper::ReleaseTextBuffer()
 {
-    // Font cleanup stub - no SDL_ttf on GameCube
+    /* Font cleanup stub - no SDL_ttf on GameCube */
     if (g_TextBufferSurface != NULL)
     {
         free(g_TextBufferSurface->pixels);

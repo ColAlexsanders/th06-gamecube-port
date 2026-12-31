@@ -8,14 +8,14 @@
 #include "ZunColor.hpp"
 #include "ZunResult.hpp"
 #include "ZunTimer.hpp"
-#include "inttypes.hpp"
+#include <stdint.h>
 
 struct ZunRect
 {
-    f32 left;
-    f32 top;
-    f32 right;
-    f32 bottom;
+    float left;
+    float top;
+    float right;
+    float bottom;
 };
 
 enum ScreenEffects
@@ -30,8 +30,8 @@ struct ScreenEffect
     // In fade effects, effectParam1 is an RGB color to fade to
     // In shake effects, effectParam1 controls the "base" view offset, and effectParam2 controls the shakiness
     // multiplier over time
-    static ScreenEffect *RegisterChain(i32 effect, u32 ticks, u32 effectParam1, u32 effectParam2,
-                                       u32 unusedEffectParam);
+    static ScreenEffect *RegisterChain(int32_t effect, uint32_t ticks, uint32_t effectParam1, uint32_t effectParam2,
+                                       uint32_t unusedEffectParam);
 
     static ZunResult AddedCallback(ScreenEffect *effect);
     static ZunResult DeletedCallback(ScreenEffect *effect);
@@ -49,11 +49,11 @@ struct ScreenEffect
     ScreenEffects usedEffect;
     ChainElem *calcChainElement;
     ChainElem *drawChainElement;
-    u32 unused;
-    i32 fadeAlpha;
-    i32 effectLength;
-    i32 genericParam;   // effectParam1
-    i32 shakinessParam; // effectParam2
-    i32 unusedParam;
+    uint32_t unused;
+    int32_t fadeAlpha;
+    int32_t effectLength;
+    int32_t genericParam;   // effectParam1
+    int32_t shakinessParam; // effectParam2
+    int32_t unusedParam;
     ZunTimer timer;
 };

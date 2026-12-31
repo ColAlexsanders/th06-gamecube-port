@@ -1,7 +1,7 @@
 #pragma once
 
 #include "ZunResult.hpp"
-#include "inttypes.hpp"
+#include <stdint.h>
 
 enum ChainCallbackResult
 {
@@ -23,7 +23,7 @@ class ChainElem
 {
   public:
     short priority;
-    u16 isHeapAllocated : 1;
+    uint16_t isHeapAllocated : 1;
     ChainCallback callback;
     ChainAddedCallback addedCallback;
     ChainDeletedCallback deletedCallback;

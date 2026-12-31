@@ -16,15 +16,53 @@
 #include "pbg3/Pbg3Archive.hpp"
 #include "utils.hpp"
 
-u32 g_LastFileSize;
+#include "in_dat.h"
+#include "md_dat.h"
+#include "cm_dat.h"
+#include "ed_dat.h"
+#include "st_dat.h"
+#include "tl_dat.h"
+#include "cfg_dat.h"
+
+uint32_t g_LastFileSize;
+bool g_FilesystemAvailable = false;
+
+/*
+ * THIS IS FOR TESTING ON DOLPHIN since Dolphin does not have SD gecko compatibility for Gamecube.
+ * Dolphin doesn't emulate any FAT-capable GC storage, meaning libfat has nothing to mount.
+ */
+struct EmbeddedAsset
+{
+    const char * name;
+    const uint8_t * data; /* data symbol from bin2s ran on the given .DAT file */
+    uint32_t size;
+};
+
+static const EmbeddedAsset kEmbeddedAssets[] = { 
+    {"紅魔郷IN.DAT", in_dat, in_dat_size},
+    {"紅魔郷MD.DAT", md_dat, md_dat_size},
+    {"紅魔郷CM.DAT", cm_dat, cm_dat_size},
+    {"紅魔郷ED.DAT", ed_dat, ed_dat_size},
+    {"紅魔郷ST.DAT", st_dat, st_dat_size},
+    {"紅魔郷TL.DAT", tl_dat, tl_dat_size},
+    {"東方紅魔郷.cfg", cfg_dat, cfg_dat_size},
+};
 
 FILE *FileSystem::FopenUTF8(const char *filepath, const char *mode)
 {
+    if (mode[0] == 'r')
+    {
+        for (size_t i = 0; i < ARRAY_SIZE(kEmbeddedAssets); i++)
+        {
+            if (std::strcmp(kEmbeddedAssets[i].name, filepath) == 0)
+                return fmemopen((void *)kEmbeddedAssets[i].data, kEmbeddedAssets[i].size, mode);
+        }
+    }
 #ifndef _WIN32
     return std::fopen(filepath, mode);
 #else
-    u32 filepathWLen = MultiByteToWideChar(CP_UTF8, 0, filepath, -1, NULL, 0) * 2;
-    u32 modeWLen = MultiByteToWideChar(CP_UTF8, 0, mode, -1, NULL, 0) * 2;
+    uint32_t filepathWLen = MultiByteToWideChar(CP_UTF8, 0, filepath, -1, NULL, 0) * 2;
+    uint32_t modeWLen = MultiByteToWideChar(CP_UTF8, 0, mode, -1, NULL, 0) * 2;
 
     if (filepathWLen == 0 || modeWLen == 0)
     {
@@ -58,14 +96,14 @@ void FileSystem::CreateDir(const char *path)
 #endif
 }
 
-u8 *FileSystem::OpenPath(const char *filepath, int isExternalResource)
+uint8_t *FileSystem::OpenPath(const char *filepath, int isExternalResource)
 {
-    u8 *data;
+    uint8_t *data;
     FILE *file;
     size_t fsize;
-    i32 entryIdx;
+    int32_t entryIdx;
     const char *entryname;
-    i32 pbg3Idx;
+    int32_t pbg3Idx;
 
     entryIdx = -1;
     if (isExternalResource == 0)
@@ -128,7 +166,7 @@ u8 *FileSystem::OpenPath(const char *filepath, int isExternalResource)
             fsize = std::ftell(file);
             g_LastFileSize = fsize;
             std::fseek(file, 0, SEEK_SET);
-            data = (u8 *)std::malloc(fsize);
+            data = (uint8_t *)std::malloc(fsize);
             std::fread(data, 1, fsize, file);
             std::fclose(file);
         }
@@ -139,6 +177,15 @@ u8 *FileSystem::OpenPath(const char *filepath, int isExternalResource)
 int FileSystem::WriteDataToFile(const char *path, const void *data, size_t size)
 {
     FILE *f;
+
+    /*
+     * No writable device mounted (e.g. Dolphin has no SD card): fail fast rather
+     * than letting libfat write into an unmounted filesystem.
+     */
+    if (!g_FilesystemAvailable)
+    {
+        return -1;
+    }
 
     f = FopenUTF8(path, "wb");
     if (f == NULL)

@@ -16,7 +16,7 @@
 EnemyManager g_EnemyManager;
 static ChainElem g_EnemyManagerCalcChain;
 static ChainElem g_EnemyManagerDrawChain;
-static const u8 g_RandomItems[32] = {
+static const uint8_t g_RandomItems[32] = {
     ITEM_POWER_SMALL, ITEM_POWER_SMALL, ITEM_POINT,       ITEM_POWER_SMALL, ITEM_POINT,       ITEM_POWER_SMALL,
     ITEM_POWER_SMALL, ITEM_POINT,       ITEM_POINT,       ITEM_POINT,       ITEM_POWER_SMALL, ITEM_POWER_SMALL,
     ITEM_POWER_SMALL, ITEM_POINT,       ITEM_POINT,       ITEM_POWER_SMALL, ITEM_POINT,       ITEM_POWER_SMALL,
@@ -26,7 +26,7 @@ static const u8 g_RandomItems[32] = {
 
 void EnemyManager::Initialize()
 {
-    i32 i;
+    int32_t i;
     Enemy *enemy;
 
     enemy = &this->enemies[0];
@@ -84,10 +84,10 @@ EnemyManager::EnemyManager()
     this->Initialize();
 }
 
-Enemy *EnemyManager::SpawnEnemy(i32 eclSubId, const ZunVec3 *pos, i16 life, i16 itemDrop, i32 score)
+Enemy *EnemyManager::SpawnEnemy(int32_t eclSubId, const ZunVec3 *pos, int16_t life, int16_t itemDrop, int32_t score)
 {
     Enemy *newEnemy;
-    i32 idx;
+    int32_t idx;
 
     newEnemy = this->enemies;
     idx = 0;
@@ -121,7 +121,7 @@ Enemy *EnemyManager::SpawnEnemy(i32 eclSubId, const ZunVec3 *pos, i16 life, i16 
 
 void Enemy::ResetEffectArray(Enemy *enemy)
 {
-    i32 idx;
+    int32_t idx;
 
     for (idx = 0; idx < enemy->effectIdx; idx++)
     {
@@ -145,7 +145,7 @@ void EnemyManager::RunEclTimeline()
     const EclTimelineInstrArgs *args3;
     const EclTimelineInstrArgs *args2;
     const EclTimelineInstrArgs *args1;
-    i32 subrankIncreaseFrame;
+    int32_t subrankIncreaseFrame;
     Enemy *spawnedEnemy;
     ZunVec3 tmpVec3;
 
@@ -325,7 +325,7 @@ void EnemyManager::RunEclTimeline()
             break;
         }
 
-        this->timelineInstr = (EclTimelineInstr *)(((u8 *)this->timelineInstr) + this->timelineInstr->size);
+        this->timelineInstr = (EclTimelineInstr *)(((uint8_t *)this->timelineInstr) + this->timelineInstr->size);
     }
     if (!g_Gui.HasCurrentMsgIdx())
     {
@@ -337,7 +337,7 @@ void EnemyManager::RunEclTimeline()
 bool Enemy::HandleLifeCallback()
 {
 
-    i32 i;
+    int32_t i;
     Enemy *curEnemy;
 
     if (this->life < this->lifeCallbackThreshold)
@@ -383,7 +383,7 @@ bool Enemy::HandleTimerCallback()
 {
 
     Enemy *curEnemy;
-    i32 i;
+    int32_t i;
 
     if (this->flags.isBoss)
     {
@@ -516,11 +516,11 @@ ZunResult EnemyManager::RegisterChain(const char *stgEnm1, const char *stgEnm2)
 ChainCallbackResult EnemyManager::OnUpdate(EnemyManager *mgr)
 {
     Enemy *curEnemy;
-    i32 enemyLifeBeforeDmg;
-    i32 enemyVmIdx;
+    int32_t enemyLifeBeforeDmg;
+    int32_t enemyVmIdx;
     ZunVec3 enemyHitbox;
-    i32 enemyIdx;
-    i32 damage;
+    int32_t enemyIdx;
+    int32_t damage;
     bool local_8;
 
     local_8 = false;
@@ -741,7 +741,7 @@ ChainCallbackResult EnemyManager::OnUpdate(EnemyManager *mgr)
 void Enemy::UpdateEffects(Enemy *enemy)
 {
     Effect *effect;
-    i32 i;
+    int32_t i;
 
     for (i = 0; i < enemy->effectIdx; i++)
     {
@@ -765,8 +765,8 @@ ChainCallbackResult EnemyManager::OnDraw(EnemyManager *mgr)
 {
     AnmVm *curEnemyVm;
     Enemy *curEnemy;
-    i32 curEnemyVmIdx;
-    i32 curEnemyIdx;
+    int32_t curEnemyVmIdx;
+    int32_t curEnemyIdx;
 
     for (curEnemy = &mgr->enemies[0], curEnemyIdx = 0; curEnemyIdx < ARRAY_SIZE_SIGNED(mgr->enemies) - 1;
          curEnemyIdx++, curEnemy++)

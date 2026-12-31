@@ -16,10 +16,10 @@ ItemManager::ItemManager() {
 
 };
 
-void ItemManager::SpawnItem(const ZunVec3 *position, ItemType itemType, i32 state)
+void ItemManager::SpawnItem(const ZunVec3 *position, ItemType itemType, int32_t state)
 {
     Item *item;
-    i32 idx;
+    int32_t idx;
 
     item = &this->items[this->nextIndex];
     for (idx = 0; idx < ARRAY_SIZE_SIGNED(this->items) - 1; idx++)
@@ -67,33 +67,33 @@ void ItemManager::SpawnItem(const ZunVec3 *position, ItemType itemType, i32 stat
     return;
 }
 
-static const i32 g_PowerUpThresholds[11] = {8, 16, 32, 48, 64, 80, 96, 128, 999, 1, 0};
-static const i32 g_PowerItemScore[31] = {10,   20,   30,   40,   50,   60,    70,    80,    90,   100,  200,
+static const int32_t g_PowerUpThresholds[11] = {8, 16, 32, 48, 64, 80, 96, 128, 999, 1, 0};
+static const int32_t g_PowerItemScore[31] = {10,   20,   30,   40,   50,   60,    70,    80,    90,   100,  200,
                                          300,  400,  500,  600,  700,  800,   900,   1000,  2000, 3000, 4000,
                                          5000, 6000, 7000, 8000, 9000, 10000, 11000, 12000, 51200};
 
-static inline i32 calculatePointScore(const Item *curItem, i32 scoreAcquiredItemTop, i32 scoreAcquiredItemBottom,
-                                      i32 posMultiplier)
+static inline int32_t calculatePointScore(const Item *curItem, int32_t scoreAcquiredItemTop, int32_t scoreAcquiredItemBottom,
+                                      int32_t posMultiplier)
 {
-    return ((i32)curItem->currentPosition.y < 128)
+    return ((int32_t)curItem->currentPosition.y < 128)
                ? scoreAcquiredItemTop
-               : (scoreAcquiredItemBottom - (((i32)curItem->currentPosition.y - 128) * posMultiplier));
+               : (scoreAcquiredItemBottom - (((int32_t)curItem->currentPosition.y - 128) * posMultiplier));
 }
 
 static const ZunVec3 g_ItemSize(16.0f, 16.0f, 16.0f);
 
 void ItemManager::OnUpdate()
 {
-    i32 iVar9;
-    i32 iVar8;
-    i32 itemScore;
-    i32 idx3;
-    i32 idx2;
-    i32 idx;
+    int32_t iVar9;
+    int32_t iVar8;
+    int32_t itemScore;
+    int32_t idx3;
+    int32_t idx2;
+    int32_t idx;
     Item *curItem;
-    f32 fVar5;
-    f32 playerAngle;
-    i32 itemAcquired;
+    float fVar5;
+    float playerAngle;
+    int32_t itemAcquired;
 
     curItem = &this->items[0];
     itemAcquired = false;
@@ -107,13 +107,13 @@ void ItemManager::OnUpdate()
         this->itemCount++;
         if (curItem->state == 2)
         {
-            if ((i32)(60 > curItem->timer.current))
+            if ((int32_t)(60 > curItem->timer.current))
             {
                 fVar5 = curItem->timer.AsFramesFloat() / 60.0f;
                 curItem->currentPosition = curItem->targetPosition * fVar5 + curItem->startPosition * (1.0f - fVar5);
                 goto yolo;
             }
-            else if ((i32)(curItem->timer.current == 60))
+            else if ((int32_t)(curItem->timer.current == 60))
             {
                 curItem->startPosition = ZunVec3(0.0f, 0.0f, 0.0f);
             }
@@ -137,7 +137,7 @@ void ItemManager::OnUpdate()
             }
         }
         curItem->currentPosition += curItem->startPosition * g_Supervisor.effectiveFramerateMultiplier;
-        if (g_GameManager.arcadeRegionSize.y + (f32)GAME_REGION_TOP <= curItem->currentPosition.y)
+        if (g_GameManager.arcadeRegionSize.y + (float)GAME_REGION_TOP <= curItem->currentPosition.y)
         {
             curItem->isInUse = 0;
             g_GameManager.DecreaseSubrank(3);
@@ -160,7 +160,7 @@ void ItemManager::OnUpdate()
                 if (g_GameManager.currentPower >= 128)
                 {
                     g_GameManager.powerItemCountForScore++;
-                    if ((u32)g_GameManager.powerItemCountForScore >= 31)
+                    if ((uint32_t)g_GameManager.powerItemCountForScore >= 31)
                     {
                         g_GameManager.powerItemCountForScore = 30;
                     }
@@ -240,7 +240,7 @@ void ItemManager::OnUpdate()
                 if (g_GameManager.currentPower >= 128)
                 {
                     g_GameManager.powerItemCountForScore += 8;
-                    if (31 <= (u32)g_GameManager.powerItemCountForScore)
+                    if (31 <= (uint32_t)g_GameManager.powerItemCountForScore)
                     {
                         g_GameManager.powerItemCountForScore = 30;
                     }
@@ -337,7 +337,7 @@ void ItemManager::OnUpdate()
 void ItemManager::RemoveAllItems()
 {
     Item *cursor;
-    i32 idx;
+    int32_t idx;
 
     for (cursor = &this->items[0], idx = 0; idx < ARRAY_SIZE_SIGNED(this->items) - 1; idx += 1, cursor += 1)
     {
@@ -353,8 +353,8 @@ void ItemManager::RemoveAllItems()
 void ItemManager::OnDraw()
 {
     Item *curItem;
-    i32 idx;
-    i32 itemAlpha;
+    int32_t idx;
+    int32_t itemAlpha;
 
     curItem = &this->items[0];
     idx = 0;
@@ -375,7 +375,7 @@ void ItemManager::OnDraw()
                 g_AnmManager->SetActiveSprite(&curItem->sprite, curItem->itemType + 519);
                 curItem->unk_142 = 0;
             }
-            itemAlpha = 255 - (i32)(((8.0f - curItem->currentPosition.y) * 255.0f) / 128.0f);
+            itemAlpha = 255 - (int32_t)(((8.0f - curItem->currentPosition.y) * 255.0f) / 128.0f);
             if (itemAlpha < 0x40)
             {
                 itemAlpha = 0x40;

@@ -1,9 +1,9 @@
 #pragma once
 
 // Header originally created by Zero318
-//   Any bad parts were tacked on by me
+/* Any bad parts were tacked on by me [ORIGINAL DECOMP CODEBASE] */
 
-#include "inttypes.hpp"
+#include <stdint.h>
 #include <machine/endian.h>
 #include <cstring>
 #include <type_traits>
@@ -20,10 +20,10 @@ static_assert(FLOAT_WORD_ORDER == LITTLE_ENDIAN || FLOAT_WORD_ORDER == BIG_ENDIA
 
 template <typename T>
 using UIForSize = typename std::conditional<
-    sizeof(T) == sizeof(u8), u8,
-    typename std::conditional<sizeof(T) == sizeof(u16), u16,
-                              typename std::conditional<sizeof(T) == sizeof(u32), u32,
-                                                        typename std::conditional<sizeof(T) == sizeof(u64), u64,
+    sizeof(T) == sizeof(uint8_t), uint8_t,
+    typename std::conditional<sizeof(T) == sizeof(uint16_t), uint16_t,
+                              typename std::conditional<sizeof(T) == sizeof(uint32_t), uint32_t,
+                                                        typename std::conditional<sizeof(T) == sizeof(uint64_t), uint64_t,
                                                                                   void>::type>::type>::type>::type;
 
 // GCC-ARM without aligned access and GCC-SuperH both fail to inline a fixed-size unaligned memcpy,
@@ -60,7 +60,7 @@ template <typename T> static inline constexpr UIForSize<T> read_to_ui_unaligned(
 {
     UIForSize<T> ret = 0;
 
-    for (i32 i = sizeof(T) - 1; i >= 0; i--)
+    for (int32_t i = sizeof(T) - 1; i >= 0; i--)
     {
         ret <<= 8;
         ret |= ((char *)value)[i];
@@ -95,19 +95,19 @@ template <typename T> static inline constexpr T bit_cast_to_size(UIForSize<T> va
     return ret;
 }
 
-static constexpr inline u8 ZunByteswap(u8 in)
+static constexpr inline uint8_t ZunByteswap(uint8_t in)
 {
     return in;
 }
-static constexpr inline u16 ZunByteswap(u16 in)
+static constexpr inline uint16_t ZunByteswap(uint16_t in)
 {
     return __bswap16(in);
 }
-static constexpr inline u32 ZunByteswap(u32 in)
+static constexpr inline uint32_t ZunByteswap(uint32_t in)
 {
     return __bswap32(in);
 }
-static constexpr inline u64 ZunByteswap(u64 in)
+static constexpr inline uint64_t ZunByteswap(uint64_t in)
 {
     return __bswap64(in);
 }

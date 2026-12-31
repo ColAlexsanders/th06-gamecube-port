@@ -3,7 +3,7 @@
 #include "AnmVm.hpp"
 #include "ZunMath.hpp"
 #include "ZunTimer.hpp"
-#include "inttypes.hpp"
+#include <stdint.h>
 
 enum EffectCallbackResult
 {
@@ -13,7 +13,7 @@ enum EffectCallbackResult
 
 struct Effect;
 
-typedef i32 (*EffectUpdateCallback)(Effect *);
+typedef int32_t (*EffectUpdateCallback)(Effect *);
 struct Effect
 {
     AnmVm vm;
@@ -23,19 +23,19 @@ struct Effect
     ZunVec3 position;
     ZunVec3 pos2;
     ZunVec4 quaternion;
-    f32 unk_15c;
-    f32 angleRelated;
+    float unk_15c;
+    float angleRelated;
     ZunTimer timer;
-    i32 unk_170;
+    int32_t unk_170;
     EffectUpdateCallback updateCallback;
-    i8 inUseFlag;
-    i8 effectId;
-    i8 unk_17a;
-    i8 unk_17b;
+    int8_t inUseFlag;
+    int8_t effectId;
+    int8_t unk_17a;
+    int8_t unk_17b;
 };
 
 struct EffectInfo
 {
-    i32 anmIdx;
+    int32_t anmIdx;
     EffectUpdateCallback updateCallback;
 };

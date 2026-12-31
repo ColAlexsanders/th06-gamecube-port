@@ -20,8 +20,8 @@ void ZunViewport::Set() const
 
 void ZunViewport::Get()
 {
-    u32 viewPortGet[4];
-    f32 depthRangeGet[2];
+    uint32_t viewPortGet[4];
+    float depthRangeGet[2];
 
     g_GfxBackend->GetViewport(viewPortGet);
     g_GfxBackend->GetDepthRange(depthRangeGet);

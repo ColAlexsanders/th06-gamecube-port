@@ -1,6 +1,6 @@
 #pragma once
 
-#include "inttypes.hpp"
+#include <stdint.h>
 
 /* COLORS */
 #define TH06_COLOR_BLACK 0xff000000
@@ -57,7 +57,7 @@
 #define TH06_COLOR_BLUE_BYTE_IDX 2
 #define TH06_COLOR_ALPHA_BYTE_IDX 3
 
-#define TH06_COLOR_GET_COMPONENT(color, component) (((u8 *)&(color))[(component)])
-#define TH06_COLOR_SET_COMPONENT(color, component, value) ((u8 *)&(color))[(component)] = (value);
+#define TH06_COLOR_GET_COMPONENT(color, component) (((uint8_t *)&(color))[(component)])
+#define TH06_COLOR_SET_COMPONENT(color, component, value) ((uint8_t *)&(color))[(component)] = (value);
 
-typedef u32 ZunColor;
+typedef uint32_t ZunColor;

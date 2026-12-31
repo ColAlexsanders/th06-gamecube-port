@@ -21,9 +21,9 @@
 #include <cstring>
 #include <ctime>
 
-static const f32 g_DifficultyWeightsList[5] = {-30.0f, -10.0f, 20.0f, 30.0f, 30.0f};
+static const float g_DifficultyWeightsList[5] = {-30.0f, -10.0f, 20.0f, 30.0f, 30.0f};
 
-static const u32 g_DefaultMagic = 'DMYS';
+static const uint32_t g_DefaultMagic = 'DMYS';
 
 // EoSD assumes every character in this array is a single byte, which is a safe assumption in SJIS, but not
 //   in UTF-8, so we have to encode '･' with an escape sequence
@@ -34,7 +34,7 @@ static const char *const g_CharacterList[6] = {TH_HAKUREI_REIMU_SPIRIT,  TH_HAKU
                                                TH_KIRISAME_MARISA_DEVIL, TH_KIRISAME_MARISA_LOVE,
                                                TH_SATSUKI_RIN_FLOWER,    TH_SATSUKI_RIN_WIND};
 
-static const f32 g_SpellcardsWeightsList[5] = {1.0f, 1.5f, 1.5f, 2.0f, 2.5f};
+static const float g_SpellcardsWeightsList[5] = {1.0f, 1.5f, 1.5f, 2.0f, 2.5f};
 
 static const char *const g_RightAlignedDifficultyList[5] = {"     Easy", "   Normal", "     Hard", "  Lunatic",
                                                             "    Extra"};
@@ -45,15 +45,15 @@ static const char *const g_ShortCharacterList2[4] = {"ReimuA ", "ReimuB ", "Mari
 
 ScoreDat *ResultScreen::OpenScore(const char *path)
 {
-    u8 *bytes;
-    i32 bytesShifted;
-    i32 fileLen;
+    uint8_t *bytes;
+    int32_t bytesShifted;
+    int32_t fileLen;
     Th6k *decryptedFilePointer;
-    i32 remainingData;
-    i32 scoreListNodeSize;
-    u16 checksum;
-    u8 xorValue;
-    i32 scoreDatSize;
+    int32_t remainingData;
+    int32_t scoreListNodeSize;
+    uint16_t checksum;
+    uint8_t xorValue;
+    int32_t scoreDatSize;
     ScoreRaw *scoreRaw;
     ScoreDat *scoreDat;
 
@@ -130,11 +130,11 @@ ScoreDat *ResultScreen::OpenScore(const char *path)
     return scoreDat;
 }
 
-u32 ResultScreen::GetHighScore(ScoreDat *scoreDat, ScoreListNode *node, u32 character, u32 difficulty)
+uint32_t ResultScreen::GetHighScore(ScoreDat *scoreDat, ScoreListNode *node, uint32_t character, uint32_t difficulty)
 {
-    u32 score;
-    u32 dataScore;
-    i32 remainingSize;
+    uint32_t score;
+    uint32_t dataScore;
+    int32_t remainingSize;
     Hscr *highScore;
     ScoreRaw *scoreHeader;
 
@@ -189,11 +189,11 @@ u32 ResultScreen::GetHighScore(ScoreDat *scoreDat, ScoreListNode *node, u32 char
     return score;
 }
 
-i32 ResultScreen::LinkScore(ScoreListNode *prevNode, Hscr *newScore)
+int32_t ResultScreen::LinkScore(ScoreListNode *prevNode, Hscr *newScore)
 {
-    i32 scoresAmount;
+    int32_t scoresAmount;
     ScoreListNode *nextNode;
-    i32 scoreNodeSize;
+    int32_t scoreNodeSize;
 
     scoresAmount = 0;
     while (prevNode->next != NULL)
@@ -231,7 +231,7 @@ void ResultScreen::FreeAllScores(ScoreListNode *scores)
 ZunResult ResultScreen::ParseCatk(ScoreDat *scoreDat, Catk *outCatk)
 {
 
-    i32 cursor;
+    int32_t cursor;
     Catk *parsedCatk;
     const ScoreRaw *header;
     header = scoreDat->rawScoreFile;
@@ -260,11 +260,11 @@ ZunResult ResultScreen::ParseCatk(ScoreDat *scoreDat, Catk *outCatk)
 
 ZunResult ResultScreen::ParseClrd(ScoreDat *scoreDat, Clrd *outClrd)
 {
-    i32 cursor;
+    int32_t cursor;
     Clrd *parsedClrd;
     const ScoreRaw *header;
-    i32 characterShotType;
-    i32 difficulty;
+    int32_t characterShotType;
+    int32_t difficulty;
     header = scoreDat->rawScoreFile;
 
     if (outClrd == NULL)
@@ -301,19 +301,19 @@ ZunResult ResultScreen::ParseClrd(ScoreDat *scoreDat, Clrd *outClrd)
             outClrd[parsedClrd->characterShotType] = *parsedClrd;
         }
         cursor -= parsedClrd->base.th6kLen;
-        parsedClrd = (Clrd *)(((u8 *)&parsedClrd->base) + parsedClrd->base.th6kLen);
+        parsedClrd = (Clrd *)(((uint8_t *)&parsedClrd->base) + parsedClrd->base.th6kLen);
     }
     return ZUN_SUCCESS;
 }
 
 ZunResult ResultScreen::ParsePscr(ScoreDat *scoreDat, Pscr *outClrd)
 {
-    i32 cursor;
+    int32_t cursor;
     Pscr *parsedPscr;
     const ScoreRaw *header;
-    i32 stage;
-    i32 character;
-    i32 difficulty;
+    int32_t stage;
+    int32_t character;
+    int32_t difficulty;
     header = scoreDat->rawScoreFile;
     Pscr *pscr;
 
@@ -375,28 +375,28 @@ void ResultScreen::ReleaseScoreDat(ScoreDat *scoreDat)
 void ResultScreen::WriteScore(ResultScreen *resultScreen)
 {
 
-    u8 *fileBuffer;
-    u8 originalByte;
-    i32 fileBufferSize;
+    uint8_t *fileBuffer;
+    uint8_t originalByte;
+    int32_t fileBufferSize;
     ScoreRaw *scoreRaw;
-    i32 characterSlot;
-    u8 xorValue;
-    i32 remainingSize;
-    i32 shotType;
-    i32 stage;
+    int32_t characterSlot;
+    uint8_t xorValue;
+    int32_t remainingSize;
+    int32_t shotType;
+    int32_t stage;
     const Pscr *pscr;
     Catk *catk;
     Clrd *clrd;
-    i32 character;
+    int32_t character;
     const ScoreListNode *currentCharacter;
-    i32 sizeOfFile;
-    u8 *bytes;
-    i32 difficulty;
+    int32_t sizeOfFile;
+    uint8_t *bytes;
+    int32_t difficulty;
 
     sizeOfFile = 0;
 
     fileBufferSize = SCORE_DAT_FILE_BUFFER_SIZE;
-    fileBuffer = (u8 *)malloc(fileBufferSize);
+    fileBuffer = (uint8_t *)malloc(fileBufferSize);
 
     std::memcpy(fileBuffer + sizeOfFile, resultScreen->scoreDat->rawScoreFile, sizeof(ScoreRaw));
 
@@ -504,7 +504,7 @@ void ResultScreen::WriteScore(ResultScreen *resultScreen)
     xorValue = 0;
     originalByte = 0;
 
-    bytes = (u8 *)scoreRaw->ShiftOneByte();
+    bytes = (uint8_t *)scoreRaw->ShiftOneByte();
     remainingSize = sizeOfFile;
 
     remainingSize -= 2;
@@ -523,22 +523,22 @@ void ResultScreen::WriteScore(ResultScreen *resultScreen)
     std::free(fileBuffer);
 }
 
-i32 ResultScreen::LinkScoreEx(Hscr *out, i32 difficulty, i32 character)
+int32_t ResultScreen::LinkScoreEx(Hscr *out, int32_t difficulty, int32_t character)
 {
     return ResultScreen::LinkScore(&this->scores[difficulty][character], out);
 }
 
-void ResultScreen::FreeScore(i32 difficulty, i32 character)
+void ResultScreen::FreeScore(int32_t difficulty, int32_t character)
 {
     ResultScreen::FreeAllScores(&this->scores[difficulty][character]);
 }
 
-i32 ResultScreen::HandleResultKeyboard()
+int32_t ResultScreen::HandleResultKeyboard()
 {
-    i32 idx;
+    int32_t idx;
     AnmVm *sprite;
-    i32 replayNameIdx;
-    i32 replayNameIdx2;
+    int32_t replayNameIdx;
+    int32_t replayNameIdx2;
 
     if (this->frameTimer == 0)
     {
@@ -569,7 +569,7 @@ i32 ResultScreen::HandleResultKeyboard()
         this->hscr.difficulty = this->diffSelected;
         this->hscr.score = g_GameManager.score;
         this->hscr.base.version = 16;
-        this->hscr.base.magic = *(i32 *)"HSCR";
+        this->hscr.base.magic = *(int32_t *)"HSCR";
 
         if (g_GameManager.isGameCompleted == 0)
         {
@@ -732,16 +732,16 @@ i32 ResultScreen::HandleResultKeyboard()
     return 0;
 }
 
-i32 ResultScreen::HandleReplaySaveKeyboard()
+int32_t ResultScreen::HandleReplaySaveKeyboard()
 {
     AnmVm *sprite;
-    i32 replayNameCharacter2;
+    int32_t replayNameCharacter2;
     char replayPath[64];
-    i32 replayNameCharacter;
+    int32_t replayNameCharacter;
     char replayToReadPath[64];
     const ReplayHeader *replayLoaded;
-    i32 idx;
-    i32 saveInterrupt;
+    int32_t idx;
+    int32_t saveInterrupt;
     std::time_t time;
     const std::tm *tm;
 
@@ -891,7 +891,7 @@ i32 ResultScreen::HandleReplaySaveKeyboard()
             this->frameTimer = 0;
             sprintf(this->defaultReplay.date, "%02i/%02i/%02i", tm->tm_mon, tm->tm_mday, tm->tm_year % 100);
             (this->defaultReplay).score = g_GameManager.score;
-            if (*(i32 *)&this->replays[this->cursor].magic != *(i32 *)&"T6RP" ||
+            if (*(int32_t *)&this->replays[this->cursor].magic != *(int32_t *)&"T6RP" ||
                 this->replays[this->cursor].version != GAME_VERSION)
             {
                 sprite = &this->unk_40[0];
@@ -1112,7 +1112,7 @@ i32 ResultScreen::HandleReplaySaveKeyboard()
     return 0;
 }
 
-void ResultScreen::MoveCursor(ResultScreen *resultScreen, i32 length)
+void ResultScreen::MoveCursor(ResultScreen *resultScreen, int32_t length)
 {
     if (WAS_PRESSED_PERIODIC(TH_BUTTON_UP))
     {
@@ -1134,7 +1134,7 @@ void ResultScreen::MoveCursor(ResultScreen *resultScreen, i32 length)
     }
 }
 
-bool ResultScreen::MoveCursorHorizontally(ResultScreen *resultScreen, i32 length)
+bool ResultScreen::MoveCursorHorizontally(ResultScreen *resultScreen, int32_t length)
 {
     if (WAS_PRESSED_PERIODIC(TH_BUTTON_LEFT))
     {
@@ -1194,14 +1194,14 @@ ZunResult ResultScreen::CheckConfirmButton()
     return ZUN_SUCCESS;
 }
 
-u32 ResultScreen::DrawFinalStats() const
+uint32_t ResultScreen::DrawFinalStats() const
 {
-    f32 completion;
-    f32 unknownFloat;
+    float completion;
+    float unknownFloat;
     ZunVec3 strPos;
     const AnmVm *viewport;
-    i32 color;
-    f32 slowdownRate;
+    int32_t color;
+    float slowdownRate;
 
     switch (this->resultScreenState)
     {
@@ -1317,10 +1317,10 @@ u32 ResultScreen::DrawFinalStats() const
     return 0;
 }
 
-ZunResult ResultScreen::RegisterChain(i32 unk)
+ZunResult ResultScreen::RegisterChain(int32_t unk)
 {
 
-    i32 unused[16];
+    int32_t unused[16];
     ResultScreen *resultScreen;
     resultScreen = new ResultScreen();
 
@@ -1357,17 +1357,17 @@ ZunResult ResultScreen::RegisterChain(i32 unk)
 
 ResultScreen::ResultScreen()
 {
-    i32 unused[12];
+    int32_t unused[12];
     std::memset(this, 0, sizeof(ResultScreen));
     this->cursor = 1;
 }
 
 ChainCallbackResult ResultScreen::OnUpdate(ResultScreen *resultScreen)
 {
-    i32 difficulty;
-    i32 characterShotType;
+    int32_t difficulty;
+    int32_t characterShotType;
     AnmVm *vm;
-    i32 i;
+    int32_t i;
     switch (resultScreen->resultScreenState)
     {
 
@@ -1713,19 +1713,19 @@ ChainCallbackResult ResultScreen::OnUpdate(ResultScreen *resultScreen)
 
 ChainCallbackResult ResultScreen::OnDraw(ResultScreen *resultScreen)
 {
-    u8 unused[12];
-    u8 unused2;
-    u8 unused3;
+    uint8_t unused[12];
+    uint8_t unused2;
+    uint8_t unused3;
 
     AnmVm *sprite;
     char keyboardCharacter[2];
     ZunVec2 charPos;
 
-    i32 spellcardIdx;
+    int32_t spellcardIdx;
     ZunVec3 spritePos;
     const ScoreListNode *ShootScoreListNodeB;
-    i32 column;
-    i32 row;
+    int32_t column;
+    int32_t row;
     const ScoreListNode *ShootScoreListNodeA;
 
     char name[9];
@@ -2010,7 +2010,7 @@ ChainCallbackResult ResultScreen::OnDraw(ResultScreen *resultScreen)
                 name[resultScreen->cursor >= 8 ? 7 : resultScreen->cursor] = '_';
                 g_AsciiManager.AddFormatText(&spritePos, "      %8s", &name);
             }
-            else if (*(i32 *)&resultScreen->replays[row].magic != *(i32 *)"T6RP" ||
+            else if (*(int32_t *)&resultScreen->replays[row].magic != *(int32_t *)"T6RP" ||
                      resultScreen->replays[row].version != GAME_VERSION)
             {
                 g_AsciiManager.AddFormatText(&spritePos, "No.%.2d -------- --/--/-- -------         0", row + 1);
@@ -2033,10 +2033,10 @@ ChainCallbackResult ResultScreen::OnDraw(ResultScreen *resultScreen)
 ZunResult ResultScreen::AddedCallback(ResultScreen *resultScreen)
 {
 
-    i32 slot;
-    i32 characterShot;
+    int32_t slot;
+    int32_t characterShot;
     AnmVm *sprite;
-    i32 i;
+    int32_t i;
 
     if (resultScreen->resultScreenState != RESULT_SCREEN_STATE_EXIT)
     {
@@ -2148,8 +2148,8 @@ ZunResult ResultScreen::AddedCallback(ResultScreen *resultScreen)
 
 ZunResult ResultScreen::DeletedCallback(ResultScreen *resultScreen)
 {
-    i32 character;
-    i32 difficulty;
+    int32_t character;
+    int32_t difficulty;
 
     if (resultScreen->scoreDat != NULL)
     {

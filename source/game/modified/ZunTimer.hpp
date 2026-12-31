@@ -1,50 +1,50 @@
 #pragma once
 
 #include "Supervisor.hpp"
-#include "inttypes.hpp"
+#include <stdint.h>
 
 struct ZunTimer
 {
-    i32 previous;
-    f32 subFrame;
-    i32 current;
+    int32_t previous;
+    float subFrame;
+    int32_t current;
 
     ZunTimer()
     {
         this->Initialize();
     }
 
-    bool operator==(i32 time) const
+    bool operator==(int32_t time) const
     {
         return this->current == time;
     }
 
-    bool operator>=(i32 time) const
+    bool operator>=(int32_t time) const
     {
         return this->current >= time;
     }
 
-    bool operator>(i32 time) const
+    bool operator>(int32_t time) const
     {
         return this->current > time;
     }
 
-    bool operator<(i32 time) const
+    bool operator<(int32_t time) const
     {
         return this->current < time;
     }
 
-    bool operator<=(i32 time) const
+    bool operator<=(int32_t time) const
     {
         return this->current <= time;
     }
 
     void Initialize();
-    void Increment(i32 value);
-    void Decrement(i32 value);
-    i32 NextTick();
+    void Increment(int32_t value);
+    void Decrement(int32_t value);
+    int32_t NextTick();
 
-    void IncrementInline(i32 value)
+    void IncrementInline(int32_t value)
     {
         this->Increment(value);
     }
@@ -56,7 +56,7 @@ struct ZunTimer
         this->previous = -999;
     }
 
-    void SetCurrent(i32 value)
+    void SetCurrent(int32_t value)
     {
         this->current = value;
         this->subFrame = 0;
@@ -69,12 +69,12 @@ struct ZunTimer
         g_Supervisor.TickTimer(&this->current, &this->subFrame);
     }
 
-    f32 AsFramesFloat() const
+    float AsFramesFloat() const
     {
         return this->current + this->subFrame;
     }
 
-    i32 AsFrames() const
+    int32_t AsFrames() const
     {
         return this->current;
     }

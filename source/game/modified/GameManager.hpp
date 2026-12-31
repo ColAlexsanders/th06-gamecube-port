@@ -7,7 +7,7 @@
 #include "Chain.hpp"
 #include "ResultScreen.hpp"
 #include "ZunResult.hpp"
-#include "inttypes.hpp"
+#include <stdint.h>
 
 enum Difficulty
 {
@@ -58,76 +58,76 @@ struct GameManager
     static ChainCallbackResult OnDraw(GameManager *gameManager);
     static ZunResult AddedCallback(GameManager *gameManager);
     static ZunResult DeletedCallback(GameManager *gameManager);
-    static void SetupCamera(f32);
-    static void SetupCameraStageBackground(f32);
+    static void SetupCamera(float);
+    static void SetupCameraStageBackground(float);
 
-    i32 HasReachedMaxClears(i32 character, i32 shottype) const;
-    void IncreaseSubrank(i32 amount);
-    void DecreaseSubrank(i32 amount);
-    i32 IsInBounds(f32 x, f32 y, f32 width, f32 height) const;
+    int32_t HasReachedMaxClears(int32_t character, int32_t shottype) const;
+    void IncreaseSubrank(int32_t amount);
+    void DecreaseSubrank(int32_t amount);
+    int32_t IsInBounds(float x, float y, float width, float height) const;
 
-    void AddScore(i32 points)
+    void AddScore(int32_t points)
     {
         this->score += points;
     }
 
-    static i32 CharacterShotType()
+    static int32_t CharacterShotType()
     {
         return g_GameManager.shotType + g_GameManager.character * 2;
     }
 
-    u32 guiScore;
-    u32 score;
-    u32 nextScoreIncrement;
-    u32 highScore;
+    uint32_t guiScore;
+    uint32_t score;
+    uint32_t nextScoreIncrement;
+    uint32_t highScore;
     Difficulty difficulty;
-    i32 grazeInStage;
-    i32 grazeInTotal;
-    u32 isInReplay;
-    i32 deaths;
-    i32 bombsUsed;
-    i32 spellcardsCaptured;
-    i8 isTimeStopped;
+    int32_t grazeInStage;
+    int32_t grazeInTotal;
+    uint32_t isInReplay;
+    int32_t deaths;
+    int32_t bombsUsed;
+    int32_t spellcardsCaptured;
+    int8_t isTimeStopped;
     Catk catk[CATK_NUM_CAPTURES];
     Clrd clrd[CLRD_NUM_CHARACTERS];
     Pscr pscr[PSCR_NUM_CHARS_SHOTTYPES][PSCR_NUM_STAGES][PSCR_NUM_DIFFICULTIES];
-    u16 currentPower;
-    i8 unk_1812;
-    i8 unk_1813;
-    u16 pointItemsCollectedInStage;
-    u16 pointItemsCollected;
-    u8 numRetries;
-    i8 powerItemCountForScore;
-    i8 livesRemaining;
-    i8 bombsRemaining;
-    i8 extraLives;
-    u8 character;
-    u8 shotType;
-    u8 isInGameMenu;
-    u8 isInRetryMenu;
-    u8 isInMenu;
-    u8 isGameCompleted;
-    u8 isInPracticeMode;
-    u8 demoMode;
-    i8 unk_1825;
-    i8 unk_1826;
-    i8 unk_1827;
-    i32 demoFrames;
-    i8 replayFile[256];
-    i8 unk_192c[256];
-    u16 randomSeed;
-    u32 gameFrames;
-    i32 currentStage;
-    u32 menuCursorBackup;
+    uint16_t currentPower;
+    int8_t unk_1812;
+    int8_t unk_1813;
+    uint16_t pointItemsCollectedInStage;
+    uint16_t pointItemsCollected;
+    uint8_t numRetries;
+    int8_t powerItemCountForScore;
+    int8_t livesRemaining;
+    int8_t bombsRemaining;
+    int8_t extraLives;
+    uint8_t character;
+    uint8_t shotType;
+    uint8_t isInGameMenu;
+    uint8_t isInRetryMenu;
+    uint8_t isInMenu;
+    uint8_t isGameCompleted;
+    uint8_t isInPracticeMode;
+    uint8_t demoMode;
+    int8_t unk_1825;
+    int8_t unk_1826;
+    int8_t unk_1827;
+    int32_t demoFrames;
+    int8_t replayFile[256];
+    int8_t unk_192c[256];
+    uint16_t randomSeed;
+    uint32_t gameFrames;
+    int32_t currentStage;
+    uint32_t menuCursorBackup;
     ZunVec2 arcadeRegionTopLeftPos;
     ZunVec2 arcadeRegionSize;
     ZunVec2 playerMovementAreaTopLeftPos;
     ZunVec2 playerMovementAreaSize;
-    f32 cameraDistance;
+    float cameraDistance;
     ZunVec3 stageCameraFacingDir;
-    i32 counat;
-    i32 rank;
-    i32 maxRank;
-    i32 minRank;
-    i32 subRank;
+    int32_t counat;
+    int32_t rank;
+    int32_t maxRank;
+    int32_t minRank;
+    int32_t subRank;
 };

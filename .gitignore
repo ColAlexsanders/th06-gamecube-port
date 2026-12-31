@@ -2,17 +2,18 @@ assets/
 data/
 source/game/original/
 compile_flags.txt
-th06-gc-project-context.md
+docs/th06-gc-project-context.md
 SDL_MIGRATION_PROGRESS.md
 build/
+.compdb
 reference/
 *.dol
 *.elf
 *.gz
 mynotes.md
+TODOS.md
 
 # agent stuff
 .vibe-wise/
 .opencode/
 AGENTS.md
-

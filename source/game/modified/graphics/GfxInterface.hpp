@@ -2,7 +2,7 @@
 
 #include "../ZunColor.hpp"
 #include "../ZunMath.hpp"
-#include "../inttypes.hpp"
+#include <stdint.h>
 #include <cstddef>
 
 enum DepthFunc
@@ -83,14 +83,14 @@ enum PixelDataType
 };
 struct GfxTextureHandle
 {
-    u32 id = 0;
+    uint32_t id = 0;
 
     constexpr GfxTextureHandle() = default;
-    constexpr GfxTextureHandle(u32 id) : id(id)
+    constexpr GfxTextureHandle(uint32_t id) : id(id)
     {
     }
 
-    constexpr operator u32() const
+    constexpr operator uint32_t() const
     {
         return id;
     }
@@ -115,9 +115,9 @@ struct GfxInterface
     // so it should clean up any resources that were allocated by the init function
     // The GL backends delete the SDL window and GL context, for example
 
-    virtual void SetFogRange(f32 nearPlane, f32 farPlane) = 0;
+    virtual void SetFogRange(float nearPlane, float farPlane) = 0;
     virtual void SetFogColor(ZunColor color) = 0;
-    virtual void ToggleVertexAttribute(u8 attr, bool enable) = 0;
+    virtual void ToggleVertexAttribute(uint8_t attr, bool enable) = 0;
     virtual void SetAttributePointer(VertexAttributeArrays attr, std::size_t stride, void *ptr) = 0;
     virtual void SetColorOp(TextureOpComponent component, ColorOp op) = 0;
     virtual void SetTextureFactor(ZunColor factor) = 0;
@@ -125,10 +125,10 @@ struct GfxInterface
 
     virtual void SetTextureFilter() = 0;
 
-    virtual void GetViewport(u32 *viewport) = 0;
-    virtual void GetDepthRange(f32 *depthRange) = 0;
-    virtual void SetViewport(i32 x, i32 y, i32 width, i32 height) = 0;
-    virtual void SetDepthRange(f32 nearPlane, f32 farPlane) = 0;
+    virtual void GetViewport(uint32_t *viewport) = 0;
+    virtual void GetDepthRange(float *depthRange) = 0;
+    virtual void SetViewport(int32_t x, int32_t y, int32_t width, int32_t height) = 0;
+    virtual void SetDepthRange(float nearPlane, float farPlane) = 0;
 
     virtual void Enable(Capabilities cap) = 0;
 
@@ -138,20 +138,20 @@ struct GfxInterface
     virtual void SetDepthMask(bool enable) = 0;
     virtual void SetDepthFunc(DepthFunc func) = 0;
 
-    virtual void SetClearDepth(f32 depth) = 0;
-    virtual void SetClearColor(f32 r, f32 g, f32 b, f32 a) = 0;
-    virtual void Clear(u32 clearBits) = 0;
+    virtual void SetClearDepth(float depth) = 0;
+    virtual void SetClearColor(float r, float g, float b, float a) = 0;
+    virtual void Clear(uint32_t clearBits) = 0;
 
     virtual GfxTextureHandle CreateTexture() = 0;
     virtual void BindTexture(GfxTextureHandle handle) = 0;
     virtual void DeleteTexture(GfxTextureHandle handle) = 0;
-    virtual void SetTextureImage(u32 width, u32 height, PixelFormat fmt, PixelDataType type, const void *data) = 0;
+    virtual void SetTextureImage(uint32_t width, uint32_t height, PixelFormat fmt, PixelDataType type, const void *data) = 0;
 
     // should read as unsigned byte RGB
-    virtual void SetTextureSubImage(i32 xoffset, i32 yoffset, i32 width, i32 height, const void *data) = 0;
+    virtual void SetTextureSubImage(int32_t xoffset, int32_t yoffset, int32_t width, int32_t height, const void *data) = 0;
 
-    virtual void ReadPixels(i32 x, i32 y, i32 width, i32 height, const void *pixels) = 0;
+    virtual void ReadPixels(int32_t x, int32_t y, int32_t width, int32_t height, const void *pixels) = 0;
 
-    virtual void Draw(PrimitiveType type, i32 start, i32 count) = 0;
+    virtual void Draw(PrimitiveType type, int32_t start, int32_t count) = 0;
     virtual void SwapBuffers() = 0;
 };

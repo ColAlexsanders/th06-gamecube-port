@@ -18,30 +18,30 @@ struct PatchouliShottypeVars
 {
     struct
     {
-        i32 var1;
-        i32 var2;
-        i32 var3;
+        int32_t var1;
+        int32_t var2;
+        int32_t var3;
     } shotVars[2];
 };
 
 static const PatchouliShottypeVars g_PatchouliShottypeVars[2] = {{{{0, 3, 1}, {2, 3, 4}}}, {{{1, 4, 0}, {4, 2, 3}}}};
-static i32 g_PlayerShot;
-static f32 g_PlayerDistance;
-static f32 g_PlayerAngle;
-static f32 g_StarAngleTable[6];
+static int32_t g_PlayerShot;
+static float g_PlayerDistance;
+static float g_PlayerAngle;
+static float g_StarAngleTable[6];
 static ZunVec3 g_EnemyPosVector;
 static ZunVec3 g_PlayerPosVector;
 
 void MoveDirTime(Enemy *enemy, EclRawInstr *instr)
 {
     EclRawInstrAluArgs *alu;
-    f32 angle;
+    float angle;
 
     alu = &instr->args.alu;
     angle = GetVarFloatValue(enemy, alu->arg1.f32Param, NULL);
 
-    enemy->moveInterp.x = ZUN_COSF(angle) * alu->arg2.f32Param * (i32)alu->res / 2.0f;
-    enemy->moveInterp.y = ZUN_SINF(angle) * alu->arg2.f32Param * (i32)alu->res / 2.0f;
+    enemy->moveInterp.x = ZUN_COSF(angle) * alu->arg2.f32Param * (int32_t)alu->res / 2.0f;
+    enemy->moveInterp.y = ZUN_SINF(angle) * alu->arg2.f32Param * (int32_t)alu->res / 2.0f;
     enemy->moveInterp.z = 0.0f;
 
     enemy->moveInterpStartPos = enemy->position;
@@ -74,13 +74,13 @@ void MovePosTime(Enemy *enemy, EclRawInstr *instr)
 void MoveTime(Enemy *enemy, const EclRawInstr *instr)
 {
     const EclRawInstrAluArgs *alu;
-    f32 angle;
+    float angle;
 
     alu = &instr->args.alu;
     angle = *GetVarFloat(enemy, &enemy->angle, NULL);
 
-    enemy->moveInterp.x = ZUN_COSF(angle) * enemy->speed * (i32)alu->res / 2.0f;
-    enemy->moveInterp.y = ZUN_SINF(angle) * enemy->speed * (i32)alu->res / 2.0f;
+    enemy->moveInterp.x = ZUN_COSF(angle) * enemy->speed * (int32_t)alu->res / 2.0f;
+    enemy->moveInterp.y = ZUN_SINF(angle) * enemy->speed * (int32_t)alu->res / 2.0f;
     enemy->moveInterp.z = 0.0f;
 
     enemy->moveInterpStartPos = enemy->position;
@@ -91,7 +91,7 @@ void MoveTime(Enemy *enemy, const EclRawInstr *instr)
     enemy->flags.unk1 = 2;
 }
 
-i32 *GetVar(Enemy *enemy, EclVarId *eclVarId, EclValueType *valueType)
+int32_t *GetVar(Enemy *enemy, EclVarId *eclVarId, EclValueType *valueType)
 {
     if (valueType != NULL)
         *valueType = ECL_VALUE_TYPE_UNDEFINED;
@@ -121,22 +121,22 @@ i32 *GetVar(Enemy *enemy, EclVarId *eclVarId, EclValueType *valueType)
     case ECL_VAR_F32_0:
         if (valueType != NULL)
             *valueType = ECL_VALUE_TYPE_FLOAT;
-        return (i32 *)&enemy->currentContext.float0;
+        return (int32_t *)&enemy->currentContext.float0;
 
     case ECL_VAR_F32_1:
         if (valueType != NULL)
             *valueType = ECL_VALUE_TYPE_FLOAT;
-        return (i32 *)&enemy->currentContext.float1;
+        return (int32_t *)&enemy->currentContext.float1;
 
     case ECL_VAR_F32_2:
         if (valueType != NULL)
             *valueType = ECL_VALUE_TYPE_FLOAT;
-        return (i32 *)&enemy->currentContext.float2;
+        return (int32_t *)&enemy->currentContext.float2;
 
     case ECL_VAR_F32_3:
         if (valueType != NULL)
             *valueType = ECL_VALUE_TYPE_FLOAT;
-        return (i32 *)&enemy->currentContext.float3;
+        return (int32_t *)&enemy->currentContext.float3;
 
     case ECL_VAR_I32_4:
         if (valueType != NULL)
@@ -161,7 +161,7 @@ i32 *GetVar(Enemy *enemy, EclVarId *eclVarId, EclValueType *valueType)
     case ECL_VAR_DIFFICULTY:
         if (valueType != NULL)
             *valueType = ECL_VALUE_TYPE_READONLY;
-        return (i32 *)&g_GameManager.difficulty;
+        return (int32_t *)&g_GameManager.difficulty;
 
     case ECL_VAR_RANK:
         if (valueType != NULL)
@@ -171,38 +171,38 @@ i32 *GetVar(Enemy *enemy, EclVarId *eclVarId, EclValueType *valueType)
     case ECL_VAR_ENEMY_POS_X:
         if (valueType != NULL)
             *valueType = ECL_VALUE_TYPE_FLOAT;
-        return (i32 *)&enemy->position;
+        return (int32_t *)&enemy->position;
 
     case ECL_VAR_ENEMY_POS_Y:
         if (valueType != NULL)
             *valueType = ECL_VALUE_TYPE_FLOAT;
-        return (i32 *)&enemy->position.y;
+        return (int32_t *)&enemy->position.y;
 
     case ECL_VAR_ENEMY_POS_Z:
         if (valueType != NULL)
             *valueType = ECL_VALUE_TYPE_FLOAT;
-        return (i32 *)&enemy->position.z;
+        return (int32_t *)&enemy->position.z;
 
     case ECL_VAR_PLAYER_POS_X:
         if (valueType != NULL)
             *valueType = ECL_VALUE_TYPE_READONLY;
-        return (i32 *)&g_Player.positionCenter;
+        return (int32_t *)&g_Player.positionCenter;
 
     case ECL_VAR_PLAYER_POS_Y:
         if (valueType != NULL)
             *valueType = ECL_VALUE_TYPE_READONLY;
-        return (i32 *)&g_Player.positionCenter.y;
+        return (int32_t *)&g_Player.positionCenter.y;
 
     case ECL_VAR_PLAYER_POS_Z:
         if (valueType != NULL)
             *valueType = ECL_VALUE_TYPE_READONLY;
-        return (i32 *)&g_Player.positionCenter.z;
+        return (int32_t *)&g_Player.positionCenter.z;
 
     case ECL_VAR_PLAYER_ANGLE:
         g_PlayerAngle = g_Player.AngleToPlayer(&enemy->position);
         if (valueType != NULL)
             *valueType = ECL_VALUE_TYPE_READONLY;
-        return (i32 *)&g_PlayerAngle;
+        return (int32_t *)&g_PlayerAngle;
 
     case ECL_VAR_ENEMY_TIMER:
         if (valueType != NULL)
@@ -213,7 +213,7 @@ i32 *GetVar(Enemy *enemy, EclVarId *eclVarId, EclValueType *valueType)
         g_PlayerDistance = (g_Player.positionCenter - enemy->position).getMagnitude();
         if (valueType != NULL)
             *valueType = ECL_VALUE_TYPE_READONLY;
-        return (i32 *)&g_PlayerDistance;
+        return (int32_t *)&g_PlayerDistance;
 
     case ECL_VAR_ENEMY_LIFE:
         if (valueType != NULL)
@@ -226,28 +226,28 @@ i32 *GetVar(Enemy *enemy, EclVarId *eclVarId, EclValueType *valueType)
             *valueType = ECL_VALUE_TYPE_INT;
         return &g_PlayerShot;
     }
-    return (i32 *)eclVarId;
+    return (int32_t *)eclVarId;
 }
 
-f32 *GetVarFloat(Enemy *enemy, f32 *eclVarId, EclValueType *valueType)
+float *GetVarFloat(Enemy *enemy, float *eclVarId, EclValueType *valueType)
 {
-    i32 varId = *eclVarId;
-    i32 *res = GetVar(enemy, (EclVarId *)&varId, valueType);
+    int32_t varId = *eclVarId;
+    int32_t *res = GetVar(enemy, (EclVarId *)&varId, valueType);
     if (res == &varId)
     {
         return eclVarId;
     }
     else
     {
-        return (f32 *)res;
+        return (float *)res;
     }
 }
 
 void SetVar(Enemy *enemy, EclVarId lhs, const void *rhs)
 {
-    i32 *lhsPtr;
+    int32_t *lhsPtr;
     EclValueType lhsType;
-    const i32 *rhsPtr;
+    const int32_t *rhsPtr;
 
     rhsPtr = GetVar(enemy, (EclVarId *)rhs, NULL);
     lhsPtr = GetVar(enemy, &lhs, &lhsType);
@@ -257,7 +257,7 @@ void SetVar(Enemy *enemy, EclVarId lhs, const void *rhs)
     }
     else if (lhsType == ECL_VALUE_TYPE_FLOAT)
     {
-        *(f32 *)lhsPtr = *(f32 *)rhsPtr;
+        *(float *)lhsPtr = *(float *)rhsPtr;
     }
     return;
 }
@@ -265,9 +265,9 @@ void SetVar(Enemy *enemy, EclVarId lhs, const void *rhs)
 void MathAdd(Enemy *enemy, EclVarId outVarId, EclVarId *lhsVarId, EclVarId *rhsVarId)
 {
     EclValueType outType;
-    i32 *outPtr;
-    const i32 *lhsPtr;
-    const i32 *rhsPtr;
+    int32_t *outPtr;
+    const int32_t *lhsPtr;
+    const int32_t *rhsPtr;
 
     // Get output variable.
     outPtr = GetVar(enemy, &outVarId, &outType);
@@ -279,9 +279,9 @@ void MathAdd(Enemy *enemy, EclVarId outVarId, EclVarId *lhsVarId, EclVarId *rhsV
     }
     else if (outType == ECL_VALUE_TYPE_FLOAT)
     {
-        lhsPtr = (i32 *)GetVarFloat(enemy, (f32 *)lhsVarId, NULL);
-        rhsPtr = (i32 *)GetVarFloat(enemy, (f32 *)rhsVarId, NULL);
-        *(f32 *)outPtr = *(f32 *)lhsPtr + *(f32 *)rhsPtr;
+        lhsPtr = (int32_t *)GetVarFloat(enemy, (float *)lhsVarId, NULL);
+        rhsPtr = (int32_t *)GetVarFloat(enemy, (float *)rhsVarId, NULL);
+        *(float *)outPtr = *(float *)lhsPtr + *(float *)rhsPtr;
     }
     return;
 }
@@ -289,9 +289,9 @@ void MathAdd(Enemy *enemy, EclVarId outVarId, EclVarId *lhsVarId, EclVarId *rhsV
 void MathSub(Enemy *enemy, EclVarId outVarId, EclVarId *lhsVarId, EclVarId *rhsVarId)
 {
     EclValueType outType;
-    i32 *outPtr;
-    const i32 *lhsPtr;
-    const i32 *rhsPtr;
+    int32_t *outPtr;
+    const int32_t *lhsPtr;
+    const int32_t *rhsPtr;
 
     outPtr = GetVar(enemy, &outVarId, &outType);
     if (outType == ECL_VALUE_TYPE_INT)
@@ -302,9 +302,9 @@ void MathSub(Enemy *enemy, EclVarId outVarId, EclVarId *lhsVarId, EclVarId *rhsV
     }
     else if (outType == ECL_VALUE_TYPE_FLOAT)
     {
-        lhsPtr = (i32 *)GetVarFloat(enemy, (f32 *)lhsVarId, NULL);
-        rhsPtr = (i32 *)GetVarFloat(enemy, (f32 *)rhsVarId, NULL);
-        *(f32 *)outPtr = *(f32 *)lhsPtr - *(f32 *)rhsPtr;
+        lhsPtr = (int32_t *)GetVarFloat(enemy, (float *)lhsVarId, NULL);
+        rhsPtr = (int32_t *)GetVarFloat(enemy, (float *)rhsVarId, NULL);
+        *(float *)outPtr = *(float *)lhsPtr - *(float *)rhsPtr;
     }
     return;
 }
@@ -312,9 +312,9 @@ void MathSub(Enemy *enemy, EclVarId outVarId, EclVarId *lhsVarId, EclVarId *rhsV
 void MathMul(Enemy *enemy, EclVarId outVarId, EclVarId *lhsVarId, EclVarId *rhsVarId)
 {
     EclValueType outType;
-    i32 *outPtr;
-    const i32 *lhsPtr;
-    const i32 *rhsPtr;
+    int32_t *outPtr;
+    const int32_t *lhsPtr;
+    const int32_t *rhsPtr;
 
     lhsPtr = GetVar(enemy, lhsVarId, NULL);
     rhsPtr = GetVar(enemy, rhsVarId, NULL);
@@ -327,9 +327,9 @@ void MathMul(Enemy *enemy, EclVarId outVarId, EclVarId *lhsVarId, EclVarId *rhsV
     }
     else if (outType == ECL_VALUE_TYPE_FLOAT)
     {
-        lhsPtr = (i32 *)GetVarFloat(enemy, (f32 *)lhsVarId, NULL);
-        rhsPtr = (i32 *)GetVarFloat(enemy, (f32 *)rhsVarId, NULL);
-        *(f32 *)outPtr = *(f32 *)lhsPtr * *(f32 *)rhsPtr;
+        lhsPtr = (int32_t *)GetVarFloat(enemy, (float *)lhsVarId, NULL);
+        rhsPtr = (int32_t *)GetVarFloat(enemy, (float *)rhsVarId, NULL);
+        *(float *)outPtr = *(float *)lhsPtr * *(float *)rhsPtr;
     }
     return;
 }
@@ -337,9 +337,9 @@ void MathMul(Enemy *enemy, EclVarId outVarId, EclVarId *lhsVarId, EclVarId *rhsV
 void MathDiv(Enemy *enemy, EclVarId outVarId, EclVarId *lhsVarId, EclVarId *rhsVarId)
 {
     EclValueType outType;
-    i32 *outPtr;
-    const i32 *lhsPtr;
-    const i32 *rhsPtr;
+    int32_t *outPtr;
+    const int32_t *lhsPtr;
+    const int32_t *rhsPtr;
 
     outPtr = GetVar(enemy, &outVarId, &outType);
     if (outType == ECL_VALUE_TYPE_INT)
@@ -350,9 +350,9 @@ void MathDiv(Enemy *enemy, EclVarId outVarId, EclVarId *lhsVarId, EclVarId *rhsV
     }
     else if (outType == ECL_VALUE_TYPE_FLOAT)
     {
-        lhsPtr = (i32 *)GetVarFloat(enemy, (f32 *)lhsVarId, NULL);
-        rhsPtr = (i32 *)GetVarFloat(enemy, (f32 *)rhsVarId, NULL);
-        *(f32 *)outPtr = *(f32 *)lhsPtr / *(f32 *)rhsPtr;
+        lhsPtr = (int32_t *)GetVarFloat(enemy, (float *)lhsVarId, NULL);
+        rhsPtr = (int32_t *)GetVarFloat(enemy, (float *)rhsVarId, NULL);
+        *(float *)outPtr = *(float *)lhsPtr / *(float *)rhsPtr;
     }
     return;
 }
@@ -360,9 +360,9 @@ void MathDiv(Enemy *enemy, EclVarId outVarId, EclVarId *lhsVarId, EclVarId *rhsV
 void MathMod(Enemy *enemy, EclVarId outVarId, EclVarId *lhsVarId, EclVarId *rhsVarId)
 {
     EclValueType outType;
-    i32 *outPtr;
-    const i32 *lhsPtr;
-    const i32 *rhsPtr;
+    int32_t *outPtr;
+    const int32_t *lhsPtr;
+    const int32_t *rhsPtr;
 
     outPtr = GetVar(enemy, &outVarId, &outType);
     if (outType == ECL_VALUE_TYPE_INT)
@@ -373,23 +373,23 @@ void MathMod(Enemy *enemy, EclVarId outVarId, EclVarId *lhsVarId, EclVarId *rhsV
     }
     else if (outType == ECL_VALUE_TYPE_FLOAT)
     {
-        lhsPtr = (i32 *)GetVarFloat(enemy, (f32 *)lhsVarId, NULL);
-        rhsPtr = (i32 *)GetVarFloat(enemy, (f32 *)rhsVarId, NULL);
-        *(f32 *)outPtr = ZUN_FMODF(*(f32 *)lhsPtr, *(f32 *)rhsPtr);
+        lhsPtr = (int32_t *)GetVarFloat(enemy, (float *)lhsVarId, NULL);
+        rhsPtr = (int32_t *)GetVarFloat(enemy, (float *)rhsVarId, NULL);
+        *(float *)outPtr = ZUN_FMODF(*(float *)lhsPtr, *(float *)rhsPtr);
     }
     return;
 }
 
-void MathAtan2(Enemy *enemy, EclVarId outVarId, f32 x1, f32 y1, f32 y2, f32 x2)
+void MathAtan2(Enemy *enemy, EclVarId outVarId, float x1, float y1, float y2, float x2)
 {
     EclValueType outType;
-    f32 *outPtr;
-    const f32 *y1Ptr;
-    const f32 *x1Ptr;
-    const f32 *x2Ptr;
-    const f32 *y2Ptr;
+    float *outPtr;
+    const float *y1Ptr;
+    const float *x1Ptr;
+    const float *x2Ptr;
+    const float *y2Ptr;
 
-    outPtr = (f32 *)GetVar(enemy, &outVarId, &outType);
+    outPtr = (float *)GetVar(enemy, &outVarId, &outType);
     if (outType == ECL_VALUE_TYPE_FLOAT)
     {
         y1Ptr = GetVarFloat(enemy, &x1, NULL);
@@ -403,12 +403,12 @@ void MathAtan2(Enemy *enemy, EclVarId outVarId, f32 x1, f32 y1, f32 y2, f32 x2)
 
 void ExInsCirnoRainbowBallJank(Enemy *enemy, EclRawInstr *instr)
 {
-    f32 accelerationAngle;
-    f32 accelerationMultiplier;
+    float accelerationAngle;
+    float accelerationMultiplier;
     ZunTimer *bulletTimer;
     Bullet *currentBullet;
-    i32 effectIndex;
-    i32 i;
+    int32_t effectIndex;
+    int32_t i;
     ZunVec3 velocityVector;
 
     currentBullet = g_BulletManager.bullets;
@@ -452,7 +452,7 @@ void ExInsCirnoRainbowBallJank(Enemy *enemy, EclRawInstr *instr)
 
 void ExInsShootAtRandomArea(Enemy *enemy, EclRawInstr *instr)
 {
-    f32 bulletSpeed;
+    float bulletSpeed;
 
     bulletSpeed = instr->args.exInstr.i32Param;
     enemy->bulletProps.position = enemy->position + enemy->shootOffset;
@@ -468,12 +468,12 @@ void ExInsShootStarPattern(Enemy *enemy, EclRawInstr *instr)
 {
     // Variable names are more quick guesses at functionality than anything else, they should not be trusted
     ZunVec3 baseTargetPosition;
-    i32 i;
-    f32 propsSpeedBackup;
-    f32 patternPosition;
+    int32_t i;
+    float propsSpeedBackup;
+    float patternPosition;
     ZunVec3 starPatternTarget0;
     ZunVec3 starPatterTarget1;
-    f32 targetDistance;
+    float targetDistance;
 
     if (enemy->currentContext.var2 >= enemy->currentContext.var3)
     {
@@ -499,7 +499,7 @@ void ExInsShootStarPattern(Enemy *enemy, EclRawInstr *instr)
     }
     if (enemy->currentContext.var2 % 6 == 0)
     {
-        patternPosition = (f32)enemy->currentContext.var2 / (f32)enemy->currentContext.var3;
+        patternPosition = (float)enemy->currentContext.var2 / (float)enemy->currentContext.var3;
         targetDistance = patternPosition * 0.1f;
 
         baseTargetPosition = (g_PlayerPosVector - g_EnemyPosVector) * targetDistance + g_EnemyPosVector;
@@ -537,9 +537,9 @@ void ExInsPatchouliShottypeSetVars(Enemy *enemy, EclRawInstr *instr)
 
 void ExInsStage56Func4(Enemy *enemy, EclRawInstr *instr)
 {
-    i32 bulletsLeft;
+    int32_t bulletsLeft;
     Bullet *currentBullet;
-    i32 i;
+    int32_t i;
     ZunVec2 playerBulletOffset;
 
     if (instr->args.exInstr.i32Param < 2)
@@ -641,15 +641,15 @@ void ExInsStage5Func5(Enemy *enemy, EclRawInstr *instr)
     if (enemy->currentContext.var2 % 9 == 0)
     {
         ZunVec3 bpPositionOffset;
-        f32 bulletAngle;
-        f32 cosOut;
-        i32 i;
+        float bulletAngle;
+        float cosOut;
+        int32_t i;
         ZunVec3 matrixIn;
-        f32 matrixInSeed;
+        float matrixInSeed;
         ZunVec3 matrixOut;
-        f32 matrixOutSeed; // Later reused to store angles for trig function calls
-        i32 patternPosition;
-        f32 sinOut;
+        float matrixOutSeed; // Later reused to store angles for trig function calls
+        int32_t patternPosition;
+        float sinOut;
         EnemyBulletShooter bulletProps;
 
         patternPosition = enemy->currentContext.var2 / 9;
@@ -718,10 +718,10 @@ void ExInsStage5Func5(Enemy *enemy, EclRawInstr *instr)
 
 void ExInsStage6XFunc6(Enemy *enemy, EclRawInstr *instr)
 {
-    i32 baseAngleModifier;
-    f32 distanceModifier;
+    int32_t baseAngleModifier;
+    float distanceModifier;
     Effect *effect;
-    f32 finalAngle;
+    float finalAngle;
     ZunVec3 particlePos;
 
     if (enemy->flags.unk15 != 0)
@@ -774,15 +774,15 @@ void ExInsStage6XFunc6(Enemy *enemy, EclRawInstr *instr)
 
 void ExInsStage6Func7(Enemy *enemy, EclRawInstr *instr)
 {
-    f32 angleDiff;
-    i32 attackType;
-    i32 i;
-    i32 innerLoopCount;
-    f32 laserAngle;
+    float angleDiff;
+    int32_t attackType;
+    int32_t i;
+    int32_t innerLoopCount;
+    float laserAngle;
     EnemyLaserShooter laserProps;
-    f32 lengthMultiplier;
-    i32 outerLoopCount;
-    f32 randomAngleModifier;
+    float lengthMultiplier;
+    int32_t outerLoopCount;
+    float randomAngleModifier;
 
     ZunVec3 positionVectors[8];
 
@@ -890,9 +890,9 @@ void ExInsStage6Func7(Enemy *enemy, EclRawInstr *instr)
 
 void ExInsStage6Func8(Enemy *enemy, EclRawInstr *instr)
 {
-    i32 changedBullets;
+    int32_t changedBullets;
     const Bullet *currentBullet;
-    i32 i;
+    int32_t i;
 
     changedBullets = 0;
     currentBullet = g_BulletManager.bullets;
@@ -929,9 +929,9 @@ void ExInsStage6Func8(Enemy *enemy, EclRawInstr *instr)
 void ExInsStage6Func9(Enemy *enemy, EclRawInstr *instr)
 {
     Bullet *currentBullet;
-    f32 distance;
-    i32 i;
-    f32 randomAngleModifier;
+    float distance;
+    int32_t i;
+    float randomAngleModifier;
 
     currentBullet = g_BulletManager.bullets;
     EnemyBulletShooter unusedBulletProps;
@@ -976,8 +976,8 @@ void ExInsStage6Func9(Enemy *enemy, EclRawInstr *instr)
 void ExInsStage6Func11(Enemy *enemy, EclRawInstr *instr)
 {
     Bullet *currentBullet;
-    i32 i;
-    f32 unusedRandomNumber;
+    int32_t i;
+    float unusedRandomNumber;
 
     currentBullet = g_BulletManager.bullets;
     EnemyBulletShooter unusedBulletProps;
@@ -1045,7 +1045,7 @@ void ExInsStage6XFunc10(Enemy *enemy, EclRawInstr *instr)
 
 void ExInsStage4Func12(Enemy *enemy, EclRawInstr *instr)
 {
-    i32 i;
+    int32_t i;
 
     for (i = 0; i < 8; i++)
     {
@@ -1061,10 +1061,10 @@ void ExInsStage4Func12(Enemy *enemy, EclRawInstr *instr)
 
 void ExInsStageXFunc13(Enemy *enemy, EclRawInstr *instr)
 {
-    f32 basePatternAngle;
+    float basePatternAngle;
     EnemyBulletShooter bulletProps = enemy->bulletProps;
-    i32 i;
-    i32 numPatterns;
+    int32_t i;
+    int32_t numPatterns;
 
     numPatterns = instr->args.exInstr.i32Param;
     basePatternAngle = enemy->currentContext.float2;
@@ -1084,12 +1084,12 @@ void ExInsStageXFunc13(Enemy *enemy, EclRawInstr *instr)
 
 void ExInsStageXFunc14(Enemy *enemy, EclRawInstr *instr)
 {
-    f32 angleCos;
-    f32 angleSin;
+    float angleCos;
+    float angleSin;
     ZunVec3 bulletPosition;
     const Laser *currentLaser;
-    i32 i;
-    f32 positionMultiplier;
+    int32_t i;
+    float positionMultiplier;
 
     enemy->currentContext.var3 = 0;
     for (i = 0; i < 8; i++)
@@ -1117,14 +1117,14 @@ void ExInsStageXFunc14(Enemy *enemy, EclRawInstr *instr)
 
 void ExInsStageXFunc15(Enemy *enemy, EclRawInstr *instr)
 {
-    f32 bulletsAngle;
+    float bulletsAngle;
     Bullet *currentBullet;
-    f32 distance;
-    f32 enemyAngle;
-    i32 i;
+    float distance;
+    float enemyAngle;
+    int32_t i;
     Bullet *innerBullet;
-    i32 j;
-    i32 totalIterations;
+    int32_t j;
+    int32_t totalIterations;
 
     totalIterations = 0;
     currentBullet = g_BulletManager.bullets;
@@ -1181,8 +1181,8 @@ void ExInsStageXFunc15(Enemy *enemy, EclRawInstr *instr)
 
 void ExInsStageXFunc16(Enemy *enemy, EclRawInstr *instr)
 {
-    f32 rangeModifier;
-    i32 remainingLife;
+    float rangeModifier;
+    int32_t remainingLife;
 
     remainingLife = enemy->life;
     if (enemy->bossTimer >= MAX_BOSS_TIME)

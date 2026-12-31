@@ -5,7 +5,7 @@
 #include "ZunColor.hpp"
 #include "ZunMath.hpp"
 #include "ZunResult.hpp"
-#include "inttypes.hpp"
+#include <stdint.h>
 
 enum ParticleEffects
 {
@@ -32,8 +32,8 @@ enum ParticleEffects
 };
 struct EffectManager
 {
-    i32 nextIndex;
-    i32 activeEffects;
+    int32_t nextIndex;
+    int32_t activeEffects;
     Effect effects[513];
 
     EffectManager();
@@ -44,16 +44,16 @@ struct EffectManager
     static ZunResult AddedCallback(EffectManager *mgr);
     static ZunResult DeletedCallback(EffectManager *mgr);
 
-    static i32 EffectCallbackRandomSplash(Effect *);
-    static i32 EffectCallbackRandomSplashBig(Effect *);
-    static i32 EffectCallbackStill(Effect *);
-    static i32 EffectUpdateCallback4(Effect *);
-    static i32 EffectCallbackAttract(Effect *);
-    static i32 EffectCallbackAttractSlow(Effect *);
+    static int32_t EffectCallbackRandomSplash(Effect *);
+    static int32_t EffectCallbackRandomSplashBig(Effect *);
+    static int32_t EffectCallbackStill(Effect *);
+    static int32_t EffectUpdateCallback4(Effect *);
+    static int32_t EffectCallbackAttract(Effect *);
+    static int32_t EffectCallbackAttractSlow(Effect *);
 
     static ChainCallbackResult OnDraw(EffectManager *mgr);
     void Reset();
-    Effect *SpawnParticles(i32 effectIdx, const ZunVec3 *pos, i32 count, ZunColor color);
+    Effect *SpawnParticles(int32_t effectIdx, const ZunVec3 *pos, int32_t count, ZunColor color);
 };
 
 extern EffectManager g_EffectManager;

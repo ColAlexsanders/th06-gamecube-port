@@ -1,38 +1,38 @@
 #pragma once
 
-#include "inttypes.hpp"
+#include <stdint.h>
 
 struct Rng
 {
-    u16 seed;
-    u32 generationCount;
+    uint16_t seed;
+    uint32_t generationCount;
 
-    u16 GetRandomU16();
-    u32 GetRandomU32();
-    f32 GetRandomF32ZeroToOne();
+    uint16_t GetRandomU16();
+    uint32_t GetRandomU32();
+    float GetRandomF32ZeroToOne();
 
-    void Initialize(u16 seed)
+    void Initialize(uint16_t seed)
     {
         this->seed = seed;
         this->generationCount = 0;
     }
 
-    u16 GetRandomU16InRange(u16 range)
+    uint16_t GetRandomU16InRange(uint16_t range)
     {
         return range != 0 ? this->GetRandomU16() % range : 0;
     }
 
-    u32 GetRandomU32InRange(u32 range)
+    uint32_t GetRandomU32InRange(uint32_t range)
     {
         return range != 0 ? this->GetRandomU32() % range : 0;
     }
 
-    f32 GetRandomF32InRange(f32 range)
+    float GetRandomF32InRange(float range)
     {
         return this->GetRandomF32ZeroToOne() * range;
     }
 
-    void GetRandomF32InBounds(f32 *res, f32 min, f32 max)
+    void GetRandomF32InBounds(float *res, float min, float max)
     {
         *res += this->GetRandomF32InRange(max - min) + min;
     }

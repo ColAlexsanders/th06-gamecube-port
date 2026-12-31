@@ -10,10 +10,10 @@ void IPbg3Parser::Reset()
     this->crc = 0;
 }
 
-u32 IPbg3Parser::ReadVarInt()
+uint32_t IPbg3Parser::ReadVarInt()
 {
-    u32 res = 0;
-    i32 varintHdr = 0;
+    uint32_t res = 0;
+    int32_t varintHdr = 0;
 
     if (this->ReadBit())
     {
@@ -24,7 +24,7 @@ u32 IPbg3Parser::ReadVarInt()
         varintHdr |= 1;
     }
 
-    u32 intLen;
+    uint32_t intLen;
     switch (varintHdr)
     {
     case 0:
@@ -58,22 +58,22 @@ end:
     return res;
 }
 
-u32 IPbg3Parser::ReadMagic()
+uint32_t IPbg3Parser::ReadMagic()
 {
-    u32 b0 = this->ReadInt(8);
-    u32 b1 = b0 + (this->ReadInt(8) << 8);
-    u32 b2 = b1 + (this->ReadInt(8) << 16);
-    u32 b3 = b2 + (this->ReadInt(8) << 24);
+    uint32_t b0 = this->ReadInt(8);
+    uint32_t b1 = b0 + (this->ReadInt(8) << 8);
+    uint32_t b2 = b1 + (this->ReadInt(8) << 16);
+    uint32_t b3 = b2 + (this->ReadInt(8) << 24);
 
     return b3;
 }
 
-u32 IPbg3Parser::ReadString(char *out, u32 maxSize)
+uint32_t IPbg3Parser::ReadString(char *out, uint32_t maxSize)
 {
     if (out == NULL)
         return false;
 
-    for (u32 idx = 0; idx < maxSize; idx++)
+    for (uint32_t idx = 0; idx < maxSize; idx++)
     {
         out[idx] = this->ReadInt(8);
         if (out[idx] == '\0')

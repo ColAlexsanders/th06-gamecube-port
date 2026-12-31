@@ -9,10 +9,10 @@
 
 void ScreenEffect::Clear(ZunColor color)
 {
-    f32 a = (color >> 24) / 255.0f;
-    f32 r = ((color >> 16) & 0xFF) / 255.0f;
-    f32 g = ((color >> 8) & 0xFF) / 255.0f;
-    f32 b = (color & 0xFF) / 255.0f;
+    float a = (color >> 24) / 255.0f;
+    float r = ((color >> 16) & 0xFF) / 255.0f;
+    float g = ((color >> 8) & 0xFF) / 255.0f;
+    float b = (color & 0xFF) / 255.0f;
 
     g_GfxBackend->SetClearColor(r, g, b, a);
 
@@ -123,8 +123,8 @@ ChainCallbackResult ScreenEffect::CalcFadeOut(ScreenEffect *effect)
     return CHAIN_CALLBACK_RESULT_CONTINUE;
 }
 
-ScreenEffect *ScreenEffect::RegisterChain(i32 effect, u32 ticks, u32 effectParam1, u32 effectParam2,
-                                          u32 unusedEffectParam)
+ScreenEffect *ScreenEffect::RegisterChain(int32_t effect, uint32_t ticks, uint32_t effectParam1, uint32_t effectParam2,
+                                          uint32_t unusedEffectParam)
 {
     ChainElem *calcChainElem;
     ScreenEffect *createdEffect;
@@ -213,7 +213,7 @@ ChainCallbackResult ScreenEffect::DrawFadeOut(ScreenEffect *effect)
 
 ChainCallbackResult ScreenEffect::ShakeScreen(ScreenEffect *effect)
 {
-    f32 screenOffset;
+    float screenOffset;
 
     if (g_GameManager.isTimeStopped)
     {

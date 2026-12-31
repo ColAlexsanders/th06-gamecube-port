@@ -1,7 +1,7 @@
 #pragma once
 
 #include "ZunEndian.hpp"
-#include "inttypes.hpp"
+#include <stdint.h>
 #include <cmath>
 #include <cstring>
 
@@ -11,22 +11,22 @@
 
 #if __cplusplus >= 202002L
 #include <bit>
-inline u32 BitCeil(u32 n)
+inline uint32_t BitCeil(uint32_t n)
 {
     return std::bit_ceil(n);
 }
-inline u32 CountrZero(u32 n)
+inline uint32_t CountrZero(uint32_t n)
 {
     return std::countr_zero(n);
 }
-inline u16 RotateLeft16(u16 n, u8 s)
+inline uint16_t RotateLeft16(uint16_t n, uint8_t s)
 {
     return std::rotl(n, s);
 }
 #else
 
 #if __has_builtin(__builtin_clz)
-inline u32 BitCeil(u32 n)
+inline uint32_t BitCeil(uint32_t n)
 {
     // Check if n is a power of 2
     if (((n - 1) & n) == 0)
@@ -34,13 +34,13 @@ inline u32 BitCeil(u32 n)
         return n;
     }
 
-    u32 highestBit = 31 - __builtin_clz(n);
+    uint32_t highestBit = 31 - __builtin_clz(n);
 
     return 1 << (highestBit + 1);
 }
 #else
 // Shamelessly stolen from https://graphics.stanford.edu/%7Eseander/bithacks.html#RoundUpPowerOf2
-inline u32 BitCeil(u32 n)
+inline uint32_t BitCeil(uint32_t n)
 {
     n--;
     n |= n >> 1;
@@ -55,30 +55,30 @@ inline u32 BitCeil(u32 n)
 #endif
 
 #if __has_builtin(__builtin_ctz)
-inline u32 CountrZero(u32 n)
+inline uint32_t CountrZero(uint32_t n)
 {
     return __builtin_ctz(n);
 }
 #else
 // https://graphics.stanford.edu/%7Eseander/bithacks.html#ZerosOnRightMultLookup
-inline u32 CountrZero(u32 n)
+inline uint32_t CountrZero(uint32_t n)
 {
     static const int multiplyDeBruijnBitPosition[32] = {0,  1,  28, 2,  29, 14, 24, 3, 30, 22, 20, 15, 25, 17, 4,  8,
                                                         31, 27, 13, 23, 21, 19, 16, 7, 26, 12, 18, 6,  11, 5,  10, 9};
 
-    return multiplyDeBruijnBitPosition[((u32)((n & -n) * 0x077CB531U)) >> 27];
+    return multiplyDeBruijnBitPosition[((uint32_t)((n & -n) * 0x077CB531U)) >> 27];
 }
 #endif
 
 #if __has_builtin(__builtin_rotateleft16)
-inline u16 RotateLeft16(u16 n, u8 s)
+inline uint16_t RotateLeft16(uint16_t n, uint8_t s)
 {
     return __builtin_rotateleft16(n, s);
 }
 #else
-inline u16 RotateLeft16(u16 n, u8 s)
+inline uint16_t RotateLeft16(uint16_t n, uint8_t s)
 {
-    return (u32)n >> 16 - s | n << s;
+    return (uint32_t)n >> 16 - s | n << s;
 }
 #endif
 
@@ -88,35 +88,35 @@ inline u16 RotateLeft16(u16 n, u8 s)
 //   These were mostly added to C++ with C++17, but GNU bikeshedded so hard, they didn't add
 //   them to their headers until 2023. To allow compilation where the older headers are
 //   still used, these macros force the overloaded float version of the base math function.
-#define ZUN_SINF(angle) (std::sin((f32)(angle)))
-#define ZUN_COSF(angle) (std::cos((f32)(angle)))
-#define ZUN_TANF(angle) (std::tan((f32)(angle)))
-#define ZUN_SQRTF(n) (std::sqrt((f32)(n)))
-#define ZUN_FABSF(n) (std::fabs((f32)(n)))
-#define ZUN_FMODF(x, y) (std::fmod((f32)(x), (f32)(y)))
-#define ZUN_ATAN2F(x, y) (std::atan2((f32)(x), (f32)(y)))
-#define ZUN_POWF(x, y) (std::pow((f32)(x), (f32)(y)))
-#define ZUN_RINTF(n) (std::rintf((f32)(x)))
+#define ZUN_SINF(angle) (std::sin((float)(angle)))
+#define ZUN_COSF(angle) (std::cos((float)(angle)))
+#define ZUN_TANF(angle) (std::tan((float)(angle)))
+#define ZUN_SQRTF(n) (std::sqrt((float)(n)))
+#define ZUN_FABSF(n) (std::fabs((float)(n)))
+#define ZUN_FMODF(x, y) (std::fmod((float)(x), (float)(y)))
+#define ZUN_ATAN2F(x, y) (std::atan2((float)(x), (float)(y)))
+#define ZUN_POWF(x, y) (std::pow((float)(x), (float)(y)))
+#define ZUN_RINTF(n) (std::rintf((float)(x)))
 
 // sizeof checks kept in because technically, the standard does allow compilers to add more padding than is required
 
 struct ZunVec2Raw
 {
-    LE<f32> x;
-    LE<f32> y;
+    LE<float> x;
+    LE<float> y;
 };
 
 // Replacing all former uses of D3DXVECTOR2
 struct ZunVec2
 {
-    f32 x;
-    f32 y;
+    float x;
+    float y;
 
     ZunVec2()
     {
     }
 
-    ZunVec2(f32 x, f32 y)
+    ZunVec2(float x, float y)
     {
         this->x = x;
         this->y = y;
@@ -135,7 +135,7 @@ struct ZunVec2
         return *this;
     }
 
-    ZunVec2 operator*(const f32 mult) const
+    ZunVec2 operator*(const float mult) const
     {
         return ZunVec2(this->x * mult, this->y * mult);
     }
@@ -145,14 +145,14 @@ struct ZunVec2
         return ZunVec2(this->x * mult.x, this->y * mult.y);
     }
 
-    f32 VectorLength() const
+    float VectorLength() const
     {
-        return std::sqrt((f64)(this->x * this->x + this->y * this->y));
+        return std::sqrt((double)(this->x * this->x + this->y * this->y));
     }
 
-    f64 VectorLengthF64() const
+    double VectorLengthF64() const
     {
-        return (f64)this->VectorLength();
+        return (double)this->VectorLength();
     }
 };
 static_assert(sizeof(ZunVec2) == 0x08 && sizeof(ZunVec2Raw) == 0x08,
@@ -160,23 +160,23 @@ static_assert(sizeof(ZunVec2) == 0x08 && sizeof(ZunVec2Raw) == 0x08,
 
 struct ZunVec3Raw
 {
-    LE<f32> x;
-    LE<f32> y;
-    LE<f32> z;
+    LE<float> x;
+    LE<float> y;
+    LE<float> z;
 };
 
 // Replacing all former uses of D3DXVECTOR3
 struct ZunVec3
 {
-    f32 x;
-    f32 y;
-    f32 z;
+    float x;
+    float y;
+    float z;
 
     ZunVec3()
     {
     }
 
-    ZunVec3(f32 x, f32 y, f32 z)
+    ZunVec3(float x, float y, float z)
     {
         this->x = x;
         this->y = y;
@@ -225,12 +225,12 @@ struct ZunVec3
         return *this;
     }
 
-    ZunVec3 operator*(const f32 mult) const
+    ZunVec3 operator*(const float mult) const
     {
         return ZunVec3(this->x * mult, this->y * mult, this->z * mult);
     }
 
-    ZunVec3 &operator*=(const f32 mult)
+    ZunVec3 &operator*=(const float mult)
     {
         this->x *= mult;
         this->y *= mult;
@@ -239,12 +239,12 @@ struct ZunVec3
         return *this;
     }
 
-    ZunVec3 operator/(const f32 divisor) const
+    ZunVec3 operator/(const float divisor) const
     {
         return ZunVec3(this->x / divisor, this->y / divisor, this->z / divisor);
     }
 
-    ZunVec3 &operator/=(const f32 div)
+    ZunVec3 &operator/=(const float div)
     {
         this->x /= div;
         this->y /= div;
@@ -253,7 +253,7 @@ struct ZunVec3
         return *this;
     }
 
-    f32 getMagnitude() const
+    float getMagnitude() const
     {
         return ZUN_SQRTF(this->x * this->x + this->y * this->y + this->z * this->z);
     }
@@ -269,7 +269,7 @@ struct ZunVec3
                       this->x * vec.y - this->y * vec.x);
     }
 
-    f32 calcDot(const ZunVec3 &vec) const
+    float calcDot(const ZunVec3 &vec) const
     {
         return this->x * vec.x + this->y * vec.y + this->z * vec.z;
     }
@@ -288,23 +288,23 @@ static_assert(sizeof(ZunVec3) == 0x0C && sizeof(ZunVec3Raw) == 0x0C,
 
 struct ZunVec4
 {
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 w;
+    float x;
+    float y;
+    float z;
+    float w;
 
     ZunVec4()
     {
     }
 
-    ZunVec4(f32 x, f32 y, f32 z, f32 w)
+    ZunVec4(float x, float y, float z, float w)
     {
         this->x = x;
         this->y = y;
         this->z = z;
         this->w = w;
     }
-    ZunVec4(ZunVec3 vec, f32 w)
+    ZunVec4(ZunVec3 vec, float w)
     {
         this->x = vec.x;
         this->y = vec.y;
@@ -317,7 +317,7 @@ static_assert(sizeof(ZunVec4) == 0x10, "ZunVec4 has additional padding between s
 // Replacing all former uses of D3DXMATRIX
 struct ZunMatrix
 {
-    f32 m[4][4];
+    float m[4][4];
 
     ZunMatrix operator*(const ZunMatrix &b) const
     {
@@ -368,7 +368,7 @@ struct ZunMatrix
         m[0][0] = m[1][1] = m[2][2] = m[3][3] = 1.0f;
     }
 
-    void Translate(f32 x, f32 y, f32 z)
+    void Translate(float x, float y, float z)
     {
         ZunMatrix translateMatrix;
 
@@ -381,7 +381,7 @@ struct ZunMatrix
         *this = *this * translateMatrix;
     }
 
-    void Scale(f32 x, f32 y, f32 z)
+    void Scale(float x, float y, float z)
     {
         ZunMatrix scaleMatrix;
 
@@ -395,14 +395,14 @@ struct ZunMatrix
     }
 
     // Equivalent to glRotate, but left handed. Takes radians
-    void Rotate(f32 angle, f32 x, f32 y, f32 z)
+    void Rotate(float angle, float x, float y, float z)
     {
         // Rotation matrix takes a counter-clockwise angle
         // angle = -angle;
 
-        f32 angleCos = ZUN_COSF(angle);
-        f32 negativeCos = 1 - angleCos;
-        f32 angleSin = ZUN_SINF(angle);
+        float angleCos = ZUN_COSF(angle);
+        float negativeCos = 1 - angleCos;
+        float angleSin = ZUN_SINF(angle);
 
         ZunMatrix rotationMatrix;
 
@@ -455,12 +455,12 @@ static_assert(sizeof(ZunMatrix) == 0x40, "ZunMatrix has additional padding betwe
 // A viewport using D3D conventions (x, y is the top left corner of the viewport)
 struct ZunViewport
 {
-    i32 x;
-    i32 y;
-    i32 width;
-    i32 height;
-    f32 minZ;
-    f32 maxZ;
+    int32_t x;
+    int32_t y;
+    int32_t width;
+    int32_t height;
+    float minZ;
+    float maxZ;
 
     void Set() const;
 
@@ -469,29 +469,29 @@ struct ZunViewport
 
 #define ZUN_MIN(x, y) ((x) > (y) ? (y) : (x))
 #define ZUN_MAX(x, y) ((x) < (y) ? (y) : (x))
-#define ZUN_PI ((f32)(3.14159265358979323846))
-#define ZUN_2PI ((f32)(ZUN_PI * 2.0f))
+#define ZUN_PI ((float)(3.14159265358979323846))
+#define ZUN_2PI ((float)(ZUN_PI * 2.0f))
 
 #define RADIANS(degrees) ((degrees * ZUN_PI / 180.0f))
 
-inline void fsincos_wrapper(f32 *out_sine, f32 *out_cosine, f32 angle)
+inline void fsincos_wrapper(float *out_sine, float *out_cosine, float angle)
 {
     *out_sine = std::sin(angle);
     *out_cosine = std::cos(angle);
 }
 
-inline void sincosmul(ZunVec3 *out_vel, f32 input, f32 multiplier)
+inline void sincosmul(ZunVec3 *out_vel, float input, float multiplier)
 {
     out_vel->x = std::cos(input) * multiplier;
     out_vel->y = std::sin(input) * multiplier;
 }
 
-inline f32 invertf(f32 x)
+inline float invertf(float x)
 {
     return 1.f / x;
 }
 
-inline f32 mapRange(f32 in, f32 domainLow, f32 domainHigh, f32 rangeLow, f32 rangeHigh)
+inline float mapRange(float in, float domainLow, float domainHigh, float rangeLow, float rangeHigh)
 {
     // Shift domain to start at 0
     in -= domainLow;
@@ -543,7 +543,7 @@ inline ZunMatrix createViewMatrix(const ZunVec3 &camera, const ZunVec3 &target, 
 }
 
 // Sets matrix mode to projection and clobbers current matrix
-inline ZunMatrix perspectiveMatrixFromFOV(f32 verticalFOV, f32 aspectRatio, f32 nearPlane, f32 farPlane)
+inline ZunMatrix perspectiveMatrixFromFOV(float verticalFOV, float aspectRatio, float nearPlane, float farPlane)
 {
     // D3D has pixels at integer locations, but OpenGL uses half integer pixels. This may need correction
     // https://www.slideshare.net/slideshow/opengl-32-and-more/2172343
@@ -552,9 +552,9 @@ inline ZunMatrix perspectiveMatrixFromFOV(f32 verticalFOV, f32 aspectRatio, f32 
     // This should be uncommented if pixel off-by-one errors show up
     // g_glFuncTable.glTranslatef(0.5f / GAME_WINDOW_WIDTH, 0.5f / GAME_WINDOW_HEIGHT, 0.0f);
 
-    f32 vertical = ZUN_TANF(verticalFOV / 2) * nearPlane;
-    f32 horizontal = vertical * aspectRatio;
-    f32 zScale = (farPlane + nearPlane) / (farPlane - nearPlane);
+    float vertical = ZUN_TANF(verticalFOV / 2) * nearPlane;
+    float horizontal = vertical * aspectRatio;
+    float zScale = (farPlane + nearPlane) / (farPlane - nearPlane);
 
     ZunMatrix perspectiveMatrix;
 
@@ -581,7 +581,7 @@ inline void projectVec3(ZunVec3 &out, const ZunVec3 &inVec, const ZunViewport &v
     // WARNING: Runs into issues if matrices do things with W (Zun's never do)
 
     ZunVec3 eyeVector = view * world * inVec;
-    f32 wVal = eyeVector.z;
+    float wVal = eyeVector.z;
 
     ZunVec3 clipVector = projection * eyeVector;
 

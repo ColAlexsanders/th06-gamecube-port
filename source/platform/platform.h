@@ -6,7 +6,9 @@ extern "C" {
 #endif
 
 void platform_initDisplay(void);
-void platform_swapBuffers(void);
+void *platform_getFramebuffer(void);
+unsigned int platform_getFramebufferWidth(void);
+unsigned int platform_getEfbHeight(void);
 void platform_shutdownDisplay(void);
 void platform_initRenderer(void);
 void platform_pollInput(void);

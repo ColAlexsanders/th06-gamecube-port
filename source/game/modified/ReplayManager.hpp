@@ -3,11 +3,11 @@
 #include "Chain.hpp"
 #include "ChainPriorities.hpp"
 #include "ReplayData.hpp"
-#include "inttypes.hpp"
+#include <stdint.h>
 
 struct ReplayManager
 {
-    static ZunResult RegisterChain(i32 isDemo, const char *replayFile);
+    static ZunResult RegisterChain(int32_t isDemo, const char *replayFile);
     static ChainCallbackResult OnUpdate(ReplayManager *mgr);
     static ChainCallbackResult OnUpdateDemoHighPrio(ReplayManager *mgr);
     static ChainCallbackResult OnUpdateDemoLowPrio(ReplayManager *mgr);
@@ -17,23 +17,23 @@ struct ReplayManager
     static ZunResult DeletedCallback(ReplayManager *mgr);
     static void StopRecording();
     static void SaveReplay(const char *replay_path, char *param_2);
-    static ZunResult ValidateReplayData(const ReplayHeader *data, i32 fileSize);
+    static ZunResult ValidateReplayData(const ReplayHeader *data, int32_t fileSize);
 
     ReplayManager()
     {
     }
 
-    i32 IsDemo() const
+    int32_t IsDemo() const
     {
         return this->isDemo;
     }
 
-    i32 frameId;
+    int32_t frameId;
     ReplayData *replayData;
-    i32 isDemo;
+    int32_t isDemo;
     const char *replayFile;
-    u8 unk10[52];
-    u16 unk44;
+    uint8_t unk10[52];
+    uint16_t unk44;
     ReplayDataInput *replayInputs;
     const ReplayDataInput *replayInputStageBookmarks[7];
     ChainElem *calcChain;

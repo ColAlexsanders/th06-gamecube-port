@@ -3,7 +3,7 @@ Making this public because @niko1official got this ported out to the wii (https:
 
 I want to make this because 1. I want to play this game on actual hardware and 2. to actually make those retro aesthetic 'Touhou 6 on the gamecube!!11!!!' ads on the gamecube actually true (see https://youtu.be/KneEzQWOMOA?si=H5cHhoBsqL57gAqO for what I am talking about)
 
-I am using the code from https://github.com/GensokyoClub/th06/tree/portable for the actual game, so most of the code in this is stolen from GensokyoClub and their contributors (ty :). (See progress.md implementation backlog for what I am doing exactly)
+I am using the code from https://github.com/GensokyoClub/th06/tree/portable for the actual game, so most of the code in this is stolen from GensokyoClub and their contributors (ty :). (See docs/TODOS.md implementation backlog for what I am doing exactly)
 
 ---
 
@@ -41,9 +41,12 @@ make -j $(nproc)
 Supports asset embedding into the binary via bin2s (in makefile dw), making the DOL a whopping 8.7 MB. This is for testing on Dolphin because 1. I don't want to copy the .dol to my Gamecube's sdcard 24/7 and 2. Dolphin currently doesn't support emulation for file loading with fat for Gamecube. The logic for it does exist when I do start testing using Swiss.
 
 ## Known limitations
-- Nothing renders yet (video/GX layer is stubbed).
+- Title splash renders; title screen/menu verification is still in progress.
 - Fonts and audio are stubbed; text and sound don't work.
-- The desktop config editor under `source/game/modified/Config/` is not built and still contains SDL/SDL_ttf code.
 
 ## Repo-Specific Reference material
-- `progress.md` — dated devlog, SDL leftovers, implementation backlog
+- `docs/progress.md` — dated devlog, SDL leftovers, implementation backlog
+
+## Proof of rendering
+
+![](./resources/splash_screen.png)

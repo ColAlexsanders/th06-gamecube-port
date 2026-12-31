@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../inttypes.hpp"
+#include <stdint.h>
 #include "FileAbstraction.hpp"
 #include "IPbg3Parser.hpp"
 
@@ -8,16 +8,16 @@ class Pbg3Parser : public IPbg3Parser, public FileAbstraction
 {
   public:
     Pbg3Parser();
-    i32 OpenArchive(const char *path);
-    i32 ReadBit();
-    u32 ReadInt(u32 numBitsAsPowersOf2);
-    i32 ReadByteAssumeAligned();
-    i32 SeekToOffset(u32 fileOffset);
-    i32 SeekToNextByte();
-    i32 ReadByteAlignedData(u8 *data, u32 bytesToRead);
+    int32_t OpenArchive(const char *path);
+    int32_t ReadBit();
+    uint32_t ReadInt(uint32_t numBitsAsPowersOf2);
+    int32_t ReadByteAssumeAligned();
+    int32_t SeekToOffset(uint32_t fileOffset);
+    int32_t SeekToNextByte();
+    int32_t ReadByteAlignedData(uint8_t *data, uint32_t bytesToRead);
 
     void Close();
-    i32 ReadByte();
+    int32_t ReadByte();
 
     ~Pbg3Parser();
 };

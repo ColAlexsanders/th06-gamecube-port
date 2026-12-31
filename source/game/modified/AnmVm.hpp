@@ -4,21 +4,21 @@
 #include "ZunMath.hpp"
 #include "ZunResult.hpp"
 #include "ZunTimer.hpp"
-#include "inttypes.hpp"
+#include <stdint.h>
 #include <cstring>
 
 struct AnmLoadedSprite
 {
-    i32 sourceFileIndex;
+    int32_t sourceFileIndex;
     ZunVec2 startPixelInclusive;
     ZunVec2 endPixelInclusive;
-    f32 textureHeight;
-    f32 textureWidth;
+    float textureHeight;
+    float textureWidth;
     ZunVec2 uvStart;
     ZunVec2 uvEnd;
-    f32 heightPx;
-    f32 widthPx;
-    i32 spriteId;
+    float heightPx;
+    float widthPx;
+    int32_t spriteId;
 };
 
 #define AnmOpcode_Exit 0
@@ -56,10 +56,10 @@ struct AnmLoadedSprite
 
 struct AnmRawInstr
 {
-    LE<i16> time;
-    u8 opcode;
-    u8 argsCount;
-    u32 args[10];
+    LE<int16_t> time;
+    uint8_t opcode;
+    uint8_t argsCount;
+    uint32_t args[10];
 };
 
 enum AnmVmBlendMode
@@ -84,17 +84,17 @@ enum AnmVmAnchor
 
 struct AnmVmFlags
 {
-    u32 isVisible : 1;
-    u32 flag1 : 1;
-    u32 blendMode : 1;
-    u32 colorOp : 1;
-    u32 flag4 : 1;
-    u32 usePosOffset : 1;
-    u32 flip : 2;
-    u32 anchor : 2;
-    u32 posTime : 2;
-    u32 zWriteDisable : 1;
-    u32 isStopped : 1;
+    uint32_t isVisible : 1;
+    uint32_t flag1 : 1;
+    uint32_t blendMode : 1;
+    uint32_t colorOp : 1;
+    uint32_t flag4 : 1;
+    uint32_t usePosOffset : 1;
+    uint32_t flip : 2;
+    uint32_t anchor : 2;
+    uint32_t posTime : 2;
+    uint32_t zWriteDisable : 1;
+    uint32_t isStopped : 1;
 };
 
 struct AnmVm
@@ -138,29 +138,29 @@ struct AnmVm
 
     ZunVec3 rotation;
     ZunVec3 angleVel;
-    f32 scaleY;
-    f32 scaleX;
-    f32 scaleInterpFinalY;
-    f32 scaleInterpFinalX;
+    float scaleY;
+    float scaleX;
+    float scaleInterpFinalY;
+    float scaleInterpFinalX;
     ZunVec2 uvScrollPos;
     ZunTimer currentTimeInScript;
     ZunMatrix matrix;
     ZunColor color;
     AnmVmFlags flags;
 
-    i16 alphaInterpEndTime;
-    i16 scaleInterpEndTime;
-    i16 autoRotate;
-    i16 pendingInterrupt;
-    i16 posInterpEndTime;
+    int16_t alphaInterpEndTime;
+    int16_t scaleInterpEndTime;
+    int16_t autoRotate;
+    int16_t pendingInterrupt;
+    int16_t posInterpEndTime;
     // Two padding bytes
     ZunVec3 pos;
-    f32 scaleInterpInitialY;
-    f32 scaleInterpInitialX;
+    float scaleInterpInitialY;
+    float scaleInterpInitialX;
     ZunTimer scaleInterpTime;
-    i16 activeSpriteIndex;
-    i16 baseSpriteIndex;
-    i16 anmFileIndex;
+    int16_t activeSpriteIndex;
+    int16_t baseSpriteIndex;
+    int16_t anmFileIndex;
     // Two padding bytes
     const AnmRawInstr *beginingOfScript;
     const AnmRawInstr *currentInstruction;
@@ -171,9 +171,9 @@ struct AnmVm
     ZunVec3 posInterpFinal;
     ZunVec3 posOffset;
     ZunTimer posInterpTime;
-    i32 timeOfLastSpriteSet;
+    int32_t timeOfLastSpriteSet;
     ZunTimer alphaInterpTime;
-    u8 fontWidth;
-    u8 fontHeight;
+    uint8_t fontWidth;
+    uint8_t fontHeight;
     // Two final padding bytes
 };

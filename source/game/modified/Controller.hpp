@@ -1,7 +1,6 @@
 #pragma once
 
-#include "inttypes.hpp"
-#include <gccore.h>
+#include <stdint.h>
 
 enum TouhouButton
 {
@@ -34,12 +33,12 @@ enum TouhouButton
 
 namespace Controller
 {
-u16 GetJoystickCaps(void);
-u32 GetActiveControllerChannel();
-u32 SetButtonFromControllerInputs(u16 *outButtons, i16 controllerButtonToTest, enum TouhouButton touhouButton, int chan);
+uint16_t GetJoystickCaps(void);
+uint32_t GetActiveControllerChannel();
+uint32_t SetButtonFromControllerInputs(uint16_t *outButtons, int16_t controllerButtonToTest, enum TouhouButton touhouButton, int chan);
 
-u16 GetControllerInput(u16 buttons);
-const u8 *GetControllerState();
-u16 GetInput(void);
+uint16_t GetControllerInput(uint16_t buttons);
+const uint8_t *GetControllerState();
+uint16_t GetInput(void);
 void ResetKeyboard(void);
 }; // namespace Controller

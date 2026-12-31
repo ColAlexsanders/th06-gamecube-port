@@ -4,7 +4,7 @@ Pbg3Parser::Pbg3Parser() : IPbg3Parser(), FileAbstraction()
 {
 }
 
-i32 Pbg3Parser::OpenArchive(const char *path)
+int32_t Pbg3Parser::OpenArchive(const char *path)
 {
     this->Close();
     this->Reset();
@@ -22,7 +22,7 @@ void Pbg3Parser::Close()
     this->Reset();
 }
 
-i32 Pbg3Parser::ReadBit()
+int32_t Pbg3Parser::ReadBit()
 {
     if (!this->HasNonNullHandle())
     {
@@ -40,7 +40,7 @@ i32 Pbg3Parser::ReadBit()
         this->crc += this->curByte;
     }
 
-    i32 res = this->curByte & this->bitIdxInCurByte;
+    int32_t res = this->curByte & this->bitIdxInCurByte;
     this->bitIdxInCurByte >>= 1;
     if (this->bitIdxInCurByte == 0)
     {
@@ -49,10 +49,10 @@ i32 Pbg3Parser::ReadBit()
     return res != 0;
 }
 
-u32 Pbg3Parser::ReadInt(u32 numBitsAsPowersOf2)
+uint32_t Pbg3Parser::ReadInt(uint32_t numBitsAsPowersOf2)
 {
-    u32 remainingBits = 1 << (numBitsAsPowersOf2 - 1);
-    u32 result = 0;
+    uint32_t remainingBits = 1 << (numBitsAsPowersOf2 - 1);
+    uint32_t result = 0;
 
     if (!this->HasNonNullHandle())
     {
@@ -71,7 +71,7 @@ u32 Pbg3Parser::ReadInt(u32 numBitsAsPowersOf2)
             this->offsetInFile += 1;
             this->crc += this->curByte;
         }
-        u32 bitIdx = this->bitIdxInCurByte;
+        uint32_t bitIdx = this->bitIdxInCurByte;
         if ((bitIdx & this->curByte) != 0)
         {
             result |= remainingBits;
@@ -87,7 +87,7 @@ u32 Pbg3Parser::ReadInt(u32 numBitsAsPowersOf2)
     return result;
 }
 
-i32 Pbg3Parser::ReadByteAssumeAligned()
+int32_t Pbg3Parser::ReadByteAssumeAligned()
 {
     if (this->offsetInFile < this->fileSize)
     {
@@ -97,7 +97,7 @@ i32 Pbg3Parser::ReadByteAssumeAligned()
     return FileAbstraction::ReadByte();
 }
 
-i32 Pbg3Parser::SeekToOffset(u32 fileOffset)
+int32_t Pbg3Parser::SeekToOffset(uint32_t fileOffset)
 {
     if (fileOffset >= this->fileSize)
     {
@@ -119,7 +119,7 @@ i32 Pbg3Parser::SeekToOffset(u32 fileOffset)
     return true;
 }
 
-i32 Pbg3Parser::SeekToNextByte()
+int32_t Pbg3Parser::SeekToNextByte()
 {
     if (!this->HasNonNullHandle())
     {
@@ -133,15 +133,15 @@ i32 Pbg3Parser::SeekToNextByte()
     return true;
 }
 
-i32 Pbg3Parser::ReadByteAlignedData(u8 *data, u32 bytesToRead)
+int32_t Pbg3Parser::ReadByteAlignedData(uint8_t *data, uint32_t bytesToRead)
 {
-    u32 numBytesRead;
+    uint32_t numBytesRead;
 
     this->SeekToNextByte();
     return FileAbstraction::Read(data, bytesToRead, &numBytesRead);
 }
 
-i32 Pbg3Parser::ReadByte()
+int32_t Pbg3Parser::ReadByte()
 {
     // MSVC generates an add -0x18 instruction to get the caller base here, while the original binary uses a sub 0x18?
     return Pbg3Parser::ReadByteAssumeAligned();

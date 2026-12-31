@@ -7,7 +7,7 @@ FileAbstraction::FileAbstraction()
     access = ACCESS_INVALID;
 }
 
-i32 FileAbstraction::Open(const char *filename, const char *mode)
+int32_t FileAbstraction::Open(const char *filename, const char *mode)
 {
     char openMode[] = "*b";
 
@@ -59,7 +59,7 @@ void FileAbstraction::Close()
     }
 }
 
-i32 FileAbstraction::Read(u8 *data, u32 dataLen, u32 *numBytesRead)
+int32_t FileAbstraction::Read(uint8_t *data, uint32_t dataLen, uint32_t *numBytesRead)
 {
     if (this->access != ACCESS_READ)
     {
@@ -71,7 +71,7 @@ i32 FileAbstraction::Read(u8 *data, u32 dataLen, u32 *numBytesRead)
     return !(dataLen != 0 && *numBytesRead < dataLen);
 }
 
-i32 FileAbstraction::Write(const u8 *data, u32 dataLen, u32 *outWritten)
+int32_t FileAbstraction::Write(const uint8_t *data, uint32_t dataLen, uint32_t *outWritten)
 {
     if (this->access != ACCESS_WRITE)
     {
@@ -83,10 +83,10 @@ i32 FileAbstraction::Write(const u8 *data, u32 dataLen, u32 *outWritten)
     return !(dataLen != 0 && *outWritten < dataLen);
 }
 
-i32 FileAbstraction::ReadByte()
+int32_t FileAbstraction::ReadByte()
 {
-    u8 data;
-    u32 outBytesRead;
+    uint8_t data;
+    uint32_t outBytesRead;
 
     if (!this->Read(&data, 1, &outBytesRead))
     {
@@ -102,10 +102,10 @@ i32 FileAbstraction::ReadByte()
     }
 }
 
-i32 FileAbstraction::WriteByte(u32 b)
+int32_t FileAbstraction::WriteByte(uint32_t b)
 {
-    u8 outByte;
-    u32 outBytesWritten;
+    uint8_t outByte;
+    uint32_t outBytesWritten;
 
     outByte = b;
     if (!this->Write(&outByte, 1, &outBytesWritten))
@@ -122,7 +122,7 @@ i32 FileAbstraction::WriteByte(u32 b)
     }
 }
 
-i32 FileAbstraction::Seek(u32 amount, u32 seekFrom)
+int32_t FileAbstraction::Seek(uint32_t amount, uint32_t seekFrom)
 {
     if (this->handle == NULL)
     {
@@ -133,7 +133,7 @@ i32 FileAbstraction::Seek(u32 amount, u32 seekFrom)
     return 1;
 }
 
-u32 FileAbstraction::Tell()
+uint32_t FileAbstraction::Tell()
 {
     if (this->handle == NULL)
     {
@@ -143,7 +143,7 @@ u32 FileAbstraction::Tell()
     return std::ftell(this->handle);
 }
 
-u32 FileAbstraction::GetSize()
+uint32_t FileAbstraction::GetSize()
 {
     if (this->handle == NULL)
     {
@@ -152,27 +152,27 @@ u32 FileAbstraction::GetSize()
 
     long curPos = std::ftell(this->handle);
     std::fseek(this->handle, 0, SEEK_END);
-    u32 fileLen = (u32)std::ftell(this->handle);
+    uint32_t fileLen = (uint32_t)std::ftell(this->handle);
     std::fseek(this->handle, curPos, SEEK_SET);
 
     return fileLen;
 }
 
-u8 *FileAbstraction::ReadWholeFile(u32 maxSize)
+uint8_t *FileAbstraction::ReadWholeFile(uint32_t maxSize)
 {
     if (this->access != ACCESS_READ)
     {
         return NULL;
     }
 
-    u32 dataLen = this->GetSize();
-    u32 outDataLen;
+    uint32_t dataLen = this->GetSize();
+    uint32_t outDataLen;
     if (dataLen <= maxSize)
     {
-        u8 *data = new u8[dataLen];
+        uint8_t *data = new uint8_t[dataLen];
         if (data != NULL)
         {
-            u32 oldLocation = this->Tell();
+            uint32_t oldLocation = this->Tell();
             // Pretty sure the plan here was to seek to 0, but woops the code
             // is buggy.
             if (this->Seek(oldLocation, SEEK_SET) != 0)

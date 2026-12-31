@@ -35,7 +35,7 @@ Player::Player()
 {
 }
 
-ZunResult Player::RegisterChain(u8 unk)
+ZunResult Player::RegisterChain(uint8_t unk)
 {
     Player *p = &g_Player;
     std::memset(p, 0, sizeof(Player));
@@ -73,13 +73,13 @@ void Player::CutChain()
 ZunResult Player::AddedCallback(Player *p)
 {
     PlayerBullet *curBullet;
-    i32 idx;
+    int32_t idx;
 
     switch (g_GameManager.character)
     {
     case CHARA_REIMU:
         // This is likely an inline function from g_Supervisor returning an i32.
-        if ((i32)(g_Supervisor.curState != SUPERVISOR_STATE_GAMEMANAGER_REINIT) &&
+        if ((int32_t)(g_Supervisor.curState != SUPERVISOR_STATE_GAMEMANAGER_REINIT) &&
             g_AnmManager->LoadAnm(ANM_FILE_PLAYER, "data/player00.anm", ANM_OFFSET_PLAYER) != ZUN_SUCCESS)
         {
             return ZUN_ERROR;
@@ -87,7 +87,7 @@ ZunResult Player::AddedCallback(Player *p)
         g_AnmManager->SetAndExecuteScriptIdx(&p->playerSprite, ANM_SCRIPT_PLAYER_IDLE);
         break;
     case CHARA_MARISA:
-        if ((i32)(g_Supervisor.curState != SUPERVISOR_STATE_GAMEMANAGER_REINIT) &&
+        if ((int32_t)(g_Supervisor.curState != SUPERVISOR_STATE_GAMEMANAGER_REINIT) &&
             g_AnmManager->LoadAnm(ANM_FILE_PLAYER, "data/player01.anm", ANM_OFFSET_PLAYER) != ZUN_SUCCESS)
         {
             return ZUN_ERROR;
@@ -141,7 +141,7 @@ ZunResult Player::AddedCallback(Player *p)
 
 ZunResult Player::DeletedCallback(Player *p)
 {
-    if ((i32)(g_Supervisor.curState != SUPERVISOR_STATE_GAMEMANAGER_REINIT))
+    if ((int32_t)(g_Supervisor.curState != SUPERVISOR_STATE_GAMEMANAGER_REINIT))
     {
         g_AnmManager->ReleaseAnm(ANM_FILE_PLAYER);
     }
@@ -150,8 +150,8 @@ ZunResult Player::DeletedCallback(Player *p)
 
 ChainCallbackResult Player::OnUpdate(Player *p)
 {
-    f32 scaleFactor1, scaleFactor2;
-    i32 idx;
+    float scaleFactor1, scaleFactor2;
+    int32_t idx;
     ZunVec3 lastEnemyHit;
 
     if (g_GameManager.isTimeStopped)
@@ -230,7 +230,7 @@ ChainCallbackResult Player::OnUpdate(Player *p)
             p->playerSprite.scaleY = 3.0f * scaleFactor1 + 1.0f;
             p->playerSprite.scaleX = 1.0f - 1.0f * scaleFactor1;
             p->playerSprite.color =
-                TH06_COLOR_SET_ALPHA(TH06_COLOR_WHITE, (u32)(255.0f - p->invulnerabilityTimer.AsFramesFloat() * 255.0f / 30.0f));
+                TH06_COLOR_SET_ALPHA(TH06_COLOR_WHITE, (uint32_t)(255.0f - p->invulnerabilityTimer.AsFramesFloat() * 255.0f / 30.0f));
             p->playerSprite.flags.blendMode = AnmVmBlendMode_One;
             p->previousHorizontalSpeed = 0.0f;
             p->previousVerticalSpeed = 0.0f;
@@ -338,12 +338,12 @@ ChainCallbackResult Player::OnUpdate(Player *p)
     return CHAIN_CALLBACK_RESULT_CONTINUE;
 }
 
-i32 Player::CalcDamageToEnemy(const ZunVec3 *enemyPos, const ZunVec3 *enemyHitboxSize, bool *hitWithLazerDuringBomb)
+int32_t Player::CalcDamageToEnemy(const ZunVec3 *enemyPos, const ZunVec3 *enemyHitboxSize, bool *hitWithLazerDuringBomb)
 {
     ZunVec3 bulletTopLeft;
-    i32 damage;
+    int32_t damage;
     ZunVec3 enemyTopLeft;
-    i32 idx;
+    int32_t idx;
     PlayerBullet *bullet;
 
     ZunVec3 bulletBottomRight;
@@ -470,8 +470,8 @@ void Player::UpdatePlayerBullets(Player *player)
 {
     ZunVec2 vector;
     PlayerBullet *bullet;
-    f32 vecLength;
-    i32 idx;
+    float vecLength;
+    int32_t idx;
 
     for (idx = 0; idx < ARRAY_SIZE_SIGNED(player->laserTimer); idx++)
     {
@@ -603,13 +603,13 @@ ChainCallbackResult Player::OnDrawHighPrio(Player *p)
         {
             p->orbsSprite[0].pos = p->orbsPosition[0];
             p->orbsSprite[1].pos = p->orbsPosition[1];
-            f32 *x1 = &p->orbsSprite[0].pos.x;
+            float *x1 = &p->orbsSprite[0].pos.x;
             *x1 += g_GameManager.arcadeRegionTopLeftPos.x;
-            f32 *y1 = &p->orbsSprite[0].pos.y;
+            float *y1 = &p->orbsSprite[0].pos.y;
             *y1 += g_GameManager.arcadeRegionTopLeftPos.y;
-            f32 *x2 = &p->orbsSprite[1].pos.x;
+            float *x2 = &p->orbsSprite[1].pos.x;
             *x2 += g_GameManager.arcadeRegionTopLeftPos.x;
-            f32 *y2 = &p->orbsSprite[1].pos.y;
+            float *y2 = &p->orbsSprite[1].pos.y;
             *y2 += g_GameManager.arcadeRegionTopLeftPos.y;
             p->orbsSprite[0].pos.z = 0.491;
             p->orbsSprite[1].pos.z = 0.491;
@@ -938,7 +938,7 @@ ZunResult Player::HandlePlayerInputs()
 
 void Player::DrawBullets(Player *p)
 {
-    i32 bulletIdx;
+    int32_t bulletIdx;
     PlayerBullet *bullets;
 
     bullets = p->bullets;
@@ -958,7 +958,7 @@ void Player::DrawBullets(Player *p)
 
 void Player::DrawBulletExplosions(Player *p)
 {
-    i32 bulletIdx;
+    int32_t bulletIdx;
     PlayerBullet *bullets;
 
     bullets = p->bullets;
@@ -1008,10 +1008,10 @@ ZunResult Player::UpdateFireBulletsTimer(Player *p)
     return ZUN_SUCCESS;
 }
 
-f32 Player::AngleFromPlayer(const ZunVec3 *pos) const
+float Player::AngleFromPlayer(const ZunVec3 *pos) const
 {
-    f32 relX;
-    f32 relY;
+    float relX;
+    float relY;
 
     relX = pos->x - this->positionCenter.x;
     relY = pos->y - this->positionCenter.y;
@@ -1023,10 +1023,10 @@ f32 Player::AngleFromPlayer(const ZunVec3 *pos) const
     return ZUN_ATAN2F(relY, relX);
 }
 
-f32 Player::AngleToPlayer(const ZunVec3 *pos) const
+float Player::AngleToPlayer(const ZunVec3 *pos) const
 {
-    f32 relX;
-    f32 relY;
+    float relX;
+    float relY;
 
     relX = this->positionCenter.x - pos->x;
     relY = this->positionCenter.y - pos->y;
@@ -1040,12 +1040,12 @@ f32 Player::AngleToPlayer(const ZunVec3 *pos) const
     return ZUN_ATAN2F(relY, relX);
 }
 
-void Player::SpawnBullets(Player *p, u32 timer)
+void Player::SpawnBullets(Player *p, uint32_t timer)
 {
     FireBulletResult bulletResult;
     PlayerBullet *curBullet;
-    i32 curBulletIdx;
-    u32 idx;
+    int32_t curBulletIdx;
+    uint32_t idx;
 
     idx = 0;
     curBullet = p->bullets;
@@ -1088,14 +1088,14 @@ void Player::SpawnBullets(Player *p, u32 timer)
     }
 }
 
-FireBulletResult Player::FireSingleBullet(Player *player, PlayerBullet *bullet, i32 bulletIdx,
-                                          i32 framesSinceLastBullet, const CharacterPowerData *powerData)
+FireBulletResult Player::FireSingleBullet(Player *player, PlayerBullet *bullet, int32_t bulletIdx,
+                                          int32_t framesSinceLastBullet, const CharacterPowerData *powerData)
 {
     const CharacterPowerBulletData *bulletData;
-    f32 *pfVar4;
-    i32 bulletFrame;
-    i32 unused;
-    i32 unused2;
+    float *pfVar4;
+    int32_t bulletFrame;
+    int32_t unused;
+    int32_t unused2;
 
     while (g_GameManager.currentPower >= powerData->power)
     {
@@ -1170,38 +1170,38 @@ FireBulletResult Player::FireSingleBullet(Player *player, PlayerBullet *bullet, 
     }
 }
 
-FireBulletResult Player::FireBulletReimuA(Player *player, PlayerBullet *bullet, u32 bulletIdx,
-                                          u32 framesSinceLastBullet)
+FireBulletResult Player::FireBulletReimuA(Player *player, PlayerBullet *bullet, uint32_t bulletIdx,
+                                          uint32_t framesSinceLastBullet)
 {
     return player->FireSingleBullet(player, bullet, bulletIdx, framesSinceLastBullet, g_CharacterPowerDataReimuA);
 }
 
-FireBulletResult Player::FireBulletReimuB(Player *player, PlayerBullet *bullet, u32 bulletIdx,
-                                          u32 framesSinceLastBullet)
+FireBulletResult Player::FireBulletReimuB(Player *player, PlayerBullet *bullet, uint32_t bulletIdx,
+                                          uint32_t framesSinceLastBullet)
 {
     return player->FireSingleBullet(player, bullet, bulletIdx, framesSinceLastBullet, g_CharacterPowerDataReimuB);
 }
 
-FireBulletResult Player::FireBulletMarisaA(Player *player, PlayerBullet *bullet, u32 bulletIdx,
-                                           u32 framesSinceLastBullet)
+FireBulletResult Player::FireBulletMarisaA(Player *player, PlayerBullet *bullet, uint32_t bulletIdx,
+                                           uint32_t framesSinceLastBullet)
 {
     return player->FireSingleBullet(player, bullet, bulletIdx, framesSinceLastBullet, g_CharacterPowerDataMarisaA);
 }
 
-FireBulletResult Player::FireBulletMarisaB(Player *player, PlayerBullet *bullet, u32 bulletIdx,
-                                           u32 framesSinceLastBullet)
+FireBulletResult Player::FireBulletMarisaB(Player *player, PlayerBullet *bullet, uint32_t bulletIdx,
+                                           uint32_t framesSinceLastBullet)
 {
     return player->FireSingleBullet(player, bullet, bulletIdx, framesSinceLastBullet, g_CharacterPowerDataMarisaB);
 }
 
-i32 Player::CheckGraze(const ZunVec3 *center, const ZunVec3 *size) const
+int32_t Player::CheckGraze(const ZunVec3 *center, const ZunVec3 *size) const
 {
     ZunVec3 bombBottomRight;
     const PlayerRect *bombProjectile;
     ZunVec3 bombTopLeft;
     ZunVec3 bulletBottomRight;
     ZunVec3 bulletTopLeft;
-    i32 i;
+    int32_t i;
 
     bulletTopLeft.x = center->x - size->x / 2.0f - 20.0f;
     bulletTopLeft.y = center->y - size->y / 2.0f - 20.0f;
@@ -1244,13 +1244,13 @@ i32 Player::CheckGraze(const ZunVec3 *center, const ZunVec3 *size) const
     return 1;
 }
 
-i32 Player::CalcKillBoxCollision(const ZunVec3 *bulletCenter, const ZunVec3 *bulletSize)
+int32_t Player::CalcKillBoxCollision(const ZunVec3 *bulletCenter, const ZunVec3 *bulletSize)
 {
     PlayerRect *curBombProjectile;
-    f32 bulletLeft, bulletTop, bulletRight, bulletBottom;
-    f32 bombProjectileLeft, bombProjectileTop, bombProjectileRight, bombProjectileBottom;
-    i32 curBombIdx;
-    i32 padding1, padding2, padding3, padding4;
+    float bulletLeft, bulletTop, bulletRight, bulletBottom;
+    float bombProjectileLeft, bombProjectileTop, bombProjectileRight, bombProjectileBottom;
+    int32_t curBombIdx;
+    int32_t padding1, padding2, padding3, padding4;
 
     curBombProjectile = this->bombProjectiles;
     bulletLeft = bulletCenter->x - bulletSize->x / 2.0f;
@@ -1289,8 +1289,8 @@ i32 Player::CalcKillBoxCollision(const ZunVec3 *bulletCenter, const ZunVec3 *bul
     }
 }
 
-i32 Player::CalcLaserHitbox(const ZunVec3 *laserCenter, const ZunVec3 *laserSize, const ZunVec3 *rotation, f32 angle,
-                            i32 canGraze)
+int32_t Player::CalcLaserHitbox(const ZunVec3 *laserCenter, const ZunVec3 *laserSize, const ZunVec3 *rotation, float angle,
+                            int32_t canGraze)
 {
     ZunVec3 laserTopLeft;
     ZunVec3 laserBottomRight;
@@ -1345,7 +1345,7 @@ LASER_COLLISION:
     return 1;
 }
 
-i32 Player::CalcItemBoxCollision(const ZunVec3 *itemCenter, const ZunVec3 *itemSize) const
+int32_t Player::CalcItemBoxCollision(const ZunVec3 *itemCenter, const ZunVec3 *itemSize) const
 {
     if (this->playerState != PLAYER_STATE_ALIVE && this->playerState != PLAYER_STATE_INVULNERABLE)
     {

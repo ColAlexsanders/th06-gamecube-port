@@ -1,7 +1,7 @@
-#ifdef DEBUG
 #include <cstdarg>
 #include <cstdio>
-#endif
+
+#include "platform_utils.h"
 
 #include "ZunMath.hpp"
 #include "i18n.hpp"
@@ -11,7 +11,6 @@ namespace utils
 {
 void DebugPrint(const char *fmt, ...)
 {
-#ifdef DEBUG
     char tmpBuffer[512];
     std::va_list args;
 
@@ -19,13 +18,13 @@ void DebugPrint(const char *fmt, ...)
     std::vsnprintf(tmpBuffer, 511, fmt, args);
     va_end(args);
 
-    std::printf("DEBUG2: %s\n", tmpBuffer);
-#endif
+    /* Send debug output through the platform debug channel. */
+    platform_debugPrint(tmpBuffer);
 }
 
-f32 AddNormalizeAngle(f32 a, f32 b)
+float AddNormalizeAngle(float a, float b)
 {
-    i32 i;
+    int32_t i;
 
     i = 0;
     a += b;
@@ -44,10 +43,10 @@ f32 AddNormalizeAngle(f32 a, f32 b)
     return a;
 }
 
-void Rotate(ZunVec3 *outVector, const ZunVec3 *point, f32 angle)
+void Rotate(ZunVec3 *outVector, const ZunVec3 *point, float angle)
 {
-    f32 sinOut;
-    f32 cosOut;
+    float sinOut;
+    float cosOut;
 
     sinOut = ZUN_SINF(angle);
     cosOut = ZUN_COSF(angle);
@@ -57,7 +56,6 @@ void Rotate(ZunVec3 *outVector, const ZunVec3 *point, f32 angle)
 
 void DebugPrint2(const char *fmt, ...)
 {
-#ifdef DEBUG
     char tmpBuffer[512];
     std::va_list args;
 
@@ -65,7 +63,6 @@ void DebugPrint2(const char *fmt, ...)
     std::vsnprintf(tmpBuffer, 511, fmt, args);
     va_end(args);
 
-    std::printf("DEBUG2: %s\n", tmpBuffer);
-#endif
+    platform_debugPrint(tmpBuffer);
 }
 }; // namespace utils

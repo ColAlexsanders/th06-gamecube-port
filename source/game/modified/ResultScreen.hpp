@@ -3,7 +3,7 @@
 #include "AnmVm.hpp"
 #include "ReplayData.hpp"
 #include "ZunResult.hpp"
-#include "inttypes.hpp"
+#include <stdint.h>
 
 #define TH6K_MAGIC 'K6HT'
 #define HSCR_MAGIC 'RCSH'
@@ -62,74 +62,74 @@ struct Th6k
 {
     Th6k *ShiftOneByte() const
     {
-        return (Th6k *)(((u8 *)this) + 1);
+        return (Th6k *)(((uint8_t *)this) + 1);
     };
 
-    Th6k *ShiftBytes(i32 value) const
+    Th6k *ShiftBytes(int32_t value) const
     {
-        return (Th6k *)(((u8 *)this) + value);
+        return (Th6k *)(((uint8_t *)this) + value);
     };
 
-    u32 magic;
-    u16 th6kLen;
-    u16 unkLen;
-    u8 version;
-    u8 unk_9;
+    uint32_t magic;
+    uint16_t th6kLen;
+    uint16_t unkLen;
+    uint8_t version;
+    uint8_t unk_9;
 };
 
 struct Catk
 {
     Th6k base;
-    i32 captureScore;
-    u16 idx;
-    u8 nameCsum;
-    u8 characterShotType;
-    u32 unk_14;
+    int32_t captureScore;
+    uint16_t idx;
+    uint8_t nameCsum;
+    uint8_t characterShotType;
+    uint32_t unk_14;
     char name[32];
-    u32 unk_38;
-    u16 numAttempts;
-    u16 numSuccess;
+    uint32_t unk_38;
+    uint16_t numAttempts;
+    uint16_t numSuccess;
 };
 
 struct Clrd
 {
     Th6k base;
-    u8 difficultyClearedWithRetries[5];
-    u8 difficultyClearedWithoutRetries[5];
-    u8 characterShotType;
+    uint8_t difficultyClearedWithRetries[5];
+    uint8_t difficultyClearedWithoutRetries[5];
+    uint8_t characterShotType;
 };
 
 struct Pscr
 {
     Pscr *ShiftOneByte() const
     {
-        return (Pscr *)(((u8 *)this) + 1);
+        return (Pscr *)(((uint8_t *)this) + 1);
     };
 
-    Pscr *ShiftBytes(i32 value) const
+    Pscr *ShiftBytes(int32_t value) const
     {
-        return (Pscr *)(((u8 *)this) + value);
+        return (Pscr *)(((uint8_t *)this) + value);
     };
 
     Th6k base;
-    i32 score;
-    u8 character;
-    u8 difficulty;
-    u8 stage;
+    int32_t score;
+    uint8_t character;
+    uint8_t difficulty;
+    uint8_t stage;
 };
 
 struct Hscr
 {
-    Hscr *ShiftBytes(i32 value) const
+    Hscr *ShiftBytes(int32_t value) const
     {
-        return (Hscr *)(((u8 *)this) + value);
+        return (Hscr *)(((uint8_t *)this) + value);
     };
 
     Th6k base;
-    u32 score;
-    u8 character;
-    u8 difficulty;
-    u8 stage;
+    uint32_t score;
+    uint8_t character;
+    uint8_t difficulty;
+    uint8_t stage;
     char name[9];
 };
 
@@ -151,21 +151,21 @@ struct ScoreRaw
 {
     Th6k *ShiftOneByte() const
     {
-        return (Th6k *)(((u8 *)this) + 1);
+        return (Th6k *)(((uint8_t *)this) + 1);
     };
 
-    Th6k *ShiftBytes(i32 value) const
+    Th6k *ShiftBytes(int32_t value) const
     {
-        return (Th6k *)(((u8 *)this) + value);
+        return (Th6k *)(((uint8_t *)this) + value);
     };
 
-    u8 xorseed[2];
-    u16 csum;
-    u16 unk_8;
-    u8 unk[2];
-    u32 dataOffset;
-    u32 padding; // Originally used as space for a ScoreListNode pointer, but that caused obvious ABI issues
-    u32 fileLen;
+    uint8_t xorseed[2];
+    uint16_t csum;
+    uint16_t unk_8;
+    uint8_t unk[2];
+    uint32_t dataOffset;
+    uint32_t padding; // Originally used as space for a ScoreListNode pointer, but that caused obvious ABI issues
+    uint32_t fileLen;
 };
 
 struct ScoreDat
@@ -183,7 +183,7 @@ struct ResultScreen
         free(sd);
     };
 
-    static ZunResult RegisterChain(i32 unk);
+    static ZunResult RegisterChain(int32_t unk);
     static ChainCallbackResult OnUpdate(ResultScreen *r);
     static ChainCallbackResult OnDraw(ResultScreen *r);
     static ZunResult AddedCallback(ResultScreen *r);
@@ -195,38 +195,38 @@ struct ResultScreen
     static ZunResult ParsePscr(ScoreDat *s, Pscr *out);
 
     static void WriteScore(ResultScreen *r);
-    void FreeScore(i32 difficulty, i32 character);
-    static u32 GetHighScore(ScoreDat *s, ScoreListNode *node, u32 character, u32 difficulty);
+    void FreeScore(int32_t difficulty, int32_t character);
+    static uint32_t GetHighScore(ScoreDat *s, ScoreListNode *node, uint32_t character, uint32_t difficulty);
     static void ReleaseScoreDat(ScoreDat *s);
 
-    static void MoveCursor(ResultScreen *r, i32 len);
-    static bool MoveCursorHorizontally(ResultScreen *r, i32 len);
+    static void MoveCursor(ResultScreen *r, int32_t len);
+    static bool MoveCursorHorizontally(ResultScreen *r, int32_t len);
 
     static void FreeAllScores(ScoreListNode *scores);
 
-    i32 HandleResultKeyboard();
-    i32 HandleReplaySaveKeyboard();
+    int32_t HandleResultKeyboard();
+    int32_t HandleReplaySaveKeyboard();
     ZunResult CheckConfirmButton();
 
-    static i32 LinkScore(ScoreListNode *, Hscr *);
-    i32 LinkScoreEx(Hscr *out, i32 difficulty, i32 character);
-    u32 DrawFinalStats() const;
+    static int32_t LinkScore(ScoreListNode *, Hscr *);
+    int32_t LinkScoreEx(Hscr *out, int32_t difficulty, int32_t character);
+    uint32_t DrawFinalStats() const;
 
     ScoreDat *scoreDat;
-    i32 frameTimer;
-    i32 resultScreenState;
-    i32 lastResultScreenState;
-    i32 cursor;
-    i32 lastBestScoresCursor;
-    i32 previousCursor;
-    i32 replayNumber;
-    i32 selectedCharacter;
-    i32 charUsed;
-    i32 lastSpellcardSelected;
-    i32 diffSelected;
-    i32 cheatCodeStep;
+    int32_t frameTimer;
+    int32_t resultScreenState;
+    int32_t lastResultScreenState;
+    int32_t cursor;
+    int32_t lastBestScoresCursor;
+    int32_t previousCursor;
+    int32_t replayNumber;
+    int32_t selectedCharacter;
+    int32_t charUsed;
+    int32_t lastSpellcardSelected;
+    int32_t diffSelected;
+    int32_t cheatCodeStep;
     char replayName[8];
-    i32 unk_3c;
+    int32_t unk_3c;
     AnmVm unk_40[38];
     AnmVm unk_28a0[16];
     AnmVm unk_39a0;

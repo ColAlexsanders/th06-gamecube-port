@@ -11,14 +11,7 @@
 #include "ZunEndian.hpp"
 #include "ZunResult.hpp"
 #include "ZunTimer.hpp"
-#include "inttypes.hpp"
-
-#define TEX_FMT_UNKNOWN 0u
-#define TEX_FMT_A8R8G8B8 1u
-#define TEX_FMT_A1R5G5B5 2u
-#define TEX_FMT_R5G6B5 3u
-#define TEX_FMT_R8G8B8 4u
-#define TEX_FMT_A4R4G4B4 5u
+#include <stdint.h>
 
 struct TextureData
 {
@@ -26,19 +19,19 @@ struct TextureData
     const void *fileData;
 
     // Fields needed to compensate for inability to read back texture for alpha loading
-    u8 *textureData;
-    u32 width;
-    u32 height;
-    i32 format;
+    uint8_t *textureData;
+    uint32_t width;
+    uint32_t height;
+    int32_t format;
 };
 
 // Endian-neutral version of ZunColor, for use with OpenGL
 struct ColorData
 {
-    u8 r;
-    u8 g;
-    u8 b;
-    u8 a;
+    uint8_t r;
+    uint8_t g;
+    uint8_t b;
+    uint8_t a;
 
     ColorData()
     {
@@ -118,37 +111,37 @@ enum DirtyRenderStateBitShifts
 
 struct AnmRawSprite
 {
-    LE<u32> id;
+    LE<uint32_t> id;
     ZunVec2Raw offset;
     ZunVec2Raw size;
 };
 
 struct AnmRawScript
 {
-    LE<u32> id;
-    LE<u32> firstInstruction;
+    LE<uint32_t> id;
+    LE<uint32_t> firstInstruction;
 };
 
 struct AnmRawEntry
 {
-    LE<i32> numSprites;
-    LE<i32> numScripts;
-    u32 textureIdx;
-    LE<i32> width;
-    LE<i32> height;
-    LE<u32> format;
-    LE<u32> colorKey;
-    LE<u32> nameOffset;
-    u32 spriteIdxOffset;
-    LE<u32> alphaNameOffset;
-    LE<u32> version;
-    LE<u32> unk1;
-    LE<u32> textureOffset;
-    LE<u32> hasData;
-    LE<u32> nextOffset;
-    LE<u32> unk2;
+    LE<int32_t> numSprites;
+    LE<int32_t> numScripts;
+    uint32_t textureIdx;
+    LE<int32_t> width;
+    LE<int32_t> height;
+    LE<uint32_t> format;
+    LE<uint32_t> colorKey;
+    LE<uint32_t> nameOffset;
+    uint32_t spriteIdxOffset;
+    LE<uint32_t> alphaNameOffset;
+    LE<uint32_t> version;
+    LE<uint32_t> unk1;
+    LE<uint32_t> textureOffset;
+    LE<uint32_t> hasData;
+    LE<uint32_t> nextOffset;
+    LE<uint32_t> unk2;
     // These last two are actually flexible sizes based off the first 2 variables
-    LE<u32> spriteOffsets[10];
+    LE<uint32_t> spriteOffsets[10];
     AnmRawScript scripts[10];
 };
 
@@ -168,30 +161,29 @@ struct AnmManager
     void FlushVertexBuffer();
     void ClearVertexBuffer();
 
-    u32 spritesToDraw;
+    uint32_t spritesToDraw;
     VertexTex1Xyzrhw *vertexBufferStartPtr;
     VertexTex1Xyzrhw *vertexBufferEndPtr;
     VertexTex1Xyzrhw vertexBuffer[0x18000];
 
-    u32 renderStateChangesThisFrame;
-    u32 flushesThisFrame;
+    uint32_t renderStateChangesThisFrame;
+    uint32_t flushesThisFrame;
     ZunResult AddSpriteToDrawBuffer(VertexTex1Xyzrhw *vertices);
 
-    ZunResult CreateEmptyTexture(i32 textureIdx, u32 width, u32 height, i32 textureFormat);
-    ZunResult LoadTexture(i32 textureIdx, const char *textureName, i32 textureFormat, ZunColor colorKey);
-    ZunResult LoadTextureAlphaChannel(i32 textureIdx, const char *textureName, i32 textureFormat, ZunColor colorKey);
-    void ReleaseTexture(i32 textureIdx);
-    void TakeScreenshotIfRequested();
-    void TakeScreenshot(i32 textureId, i32 left, i32 top, i32 width, i32 height);
+    ZunResult CreateEmptyTexture(int32_t textureIdx, uint32_t width, uint32_t height, int32_t textureFormat);
+    ZunResult LoadTexture(int32_t textureIdx, const char *textureName, int32_t textureFormat, ZunColor colorKey);
+    ZunResult LoadTextureAlphaChannel(int32_t textureIdx, const char *textureName, int32_t textureFormat, ZunColor colorKey);
+    void ReleaseTexture(int32_t textureIdx);
 
     void SetAndExecuteScript(AnmVm *vm, const AnmRawInstr *beginingOfScript);
-    void SetAndExecuteScriptIdx(AnmVm *vm, i32 anmFileIdx)
+    
+    void SetAndExecuteScriptIdx(AnmVm *vm, int32_t anmFileIdx)
     {
         vm->anmFileIndex = anmFileIdx;
         this->SetAndExecuteScript(vm, this->scripts[anmFileIdx]);
     }
 
-    void InitializeAndSetSprite(AnmVm *vm, i32 spriteIdx)
+    void InitializeAndSetSprite(AnmVm *vm, int32_t spriteIdx)
     {
         vm->Initialize();
         this->SetActiveSprite(vm, spriteIdx);
@@ -211,7 +203,7 @@ struct AnmManager
     //   we'd be constantly setting the dirty flag. The other global state sets are done less often
     //   and so they don't need the checks until UpdateDirtyStates.
 
-    void SetVertexAttributes(u8 vertexShader)
+    void SetVertexAttributes(uint8_t vertexShader)
     {
         this->dirtyEnabledVertexAttributes = vertexShader;
 
@@ -238,7 +230,7 @@ struct AnmManager
         dirtyFlags |= (1 << DIRTY_COLOR_OP);
     }
 
-    void SetCurrentBlendMode(u8 blendMode)
+    void SetCurrentBlendMode(uint8_t blendMode)
     {
         this->currentBlendMode = blendMode;
     }
@@ -317,7 +309,7 @@ struct AnmManager
         this->SetTransformMatrix(MATRIX_PROJECTION, this->perspectiveMatrixBackup[MATRIX_PROJECTION]);
     }
 
-    void SetFogRange(f32 nearPlane, f32 farPlane)
+    void SetFogRange(float nearPlane, float farPlane)
     {
         this->FlushVertexBuffer();
         this->dirtyFogNear = nearPlane;
@@ -371,35 +363,48 @@ struct AnmManager
         this->dirtyFlags |= 1 << (DIRTY_MODEL_MATRIX + (DirtyRenderStateBitShifts)type);
     }
 
-    i32 ExecuteScript(AnmVm *vm);
+    int32_t ExecuteScript(AnmVm *vm);
     ZunResult Draw(const AnmVm *vm);
-    void DrawTextToSprite(u32 spriteDstIndex, i32 xPos, i32 yPos, i32 spriteWidth, i32 spriteHeight, i32 fontWidth,
-                          i32 fontHeight, ZunColor textColor, ZunColor shadowColor, const char *strToPrint);
+    void DrawTextToSprite
+    (
+            uint32_t spriteDstIndex, 
+            int32_t xPos, 
+            int32_t yPos, 
+            int32_t spriteWidth, 
+            int32_t spriteHeight, 
+            int32_t fontWidth,
+            int32_t fontHeight, 
+            ZunColor textColor, 
+            ZunColor shadowColor, 
+            const char *strToPrint
+    );
+    
     void DrawStringFormat(AnmVm *vm, ZunColor textColor, ZunColor shadowColor, const char *fmt, ...);
     void DrawStringFormat2(AnmVm *vm, ZunColor textColor, ZunColor shadowColor, const char *fmt, ...);
     void DrawVmTextFmt(AnmVm *vm, ZunColor textColor, ZunColor shadowColor, const char *fmt, ...);
+    
     ZunResult DrawNoRotation(const AnmVm *vm);
     ZunResult DrawOrthographic(const AnmVm *vm, bool roundToPixel);
     ZunResult DrawFacingCamera(const AnmVm *vm);
     ZunResult Draw2(const AnmVm *vm);
     ZunResult Draw3(const AnmVm *vm);
 
-    void LoadSprite(u32 spriteIdx, const AnmLoadedSprite *sprite);
-    ZunResult SetActiveSprite(AnmVm *vm, u32 spriteIdx);
+    void LoadSprite(uint32_t spriteIdx, const AnmLoadedSprite *sprite);
+    
+    ZunResult SetActiveSprite(AnmVm *vm, uint32_t spriteIdx);
 
     void ReleaseSurfaces(void);
-    ZunResult LoadSurface(i32 surfaceIdx, const char *path);
-    void ReleaseSurface(i32 surfaceIdx);
-    void CopySurfaceToBackBuffer(i32 surfaceIdx, i32 left, i32 top, i32 x, i32 y);
-    void CopySurfaceRectToBackBuffer(i32 surfaceIdx, i32 rectX, i32 rectY, i32 rectLeft, i32 rectTop, i32 width,
-                                     i32 height);
+    ZunResult LoadSurface(int32_t surfaceIdx, const char *path);
+    void ReleaseSurface(int32_t surfaceIdx);
+    void CopySurfaceToBackBuffer(int32_t surfaceIdx, int32_t left, int32_t top, int32_t x, int32_t y);
+    void CopySurfaceRectToBackBuffer(int32_t surfaceIdx, int32_t rectX, int32_t rectY, int32_t rectLeft, int32_t rectTop, int32_t width, int32_t height);
 
-    void TranslateRotation(VertexTex1Xyzrhw *param_1, float x, float y, float sine, float cosine, float xOffset,
-                           float yOffset);
+    void TranslateRotation(VertexTex1Xyzrhw *param_1, float x, float y, float sine, float cosine, float xOffset, float yOffset);
 
-    void ReleaseAnm(i32 anmIdx);
-    ZunResult LoadAnm(i32 anmIdx, const char *path, i32 spriteIdxOffset);
-    void ExecuteAnmIdx(AnmVm *vm, i32 anmFileIdx)
+    void ReleaseAnm(int32_t anmIdx);
+    ZunResult LoadAnm(int32_t anmIdx, const char *path, int32_t spriteIdxOffset);
+    
+    void ExecuteAnmIdx(AnmVm *vm, int32_t anmFileIdx)
     {
         vm->anmFileIndex = anmFileIdx;
         vm->pos = ZunVec3(0, 0, 0);
@@ -412,17 +417,8 @@ struct AnmManager
 
     void SetRenderStateForVm(const AnmVm *vm);
 
-    void RequestScreenshot()
-    {
-        this->screenshotTextureId = 3;
-        this->screenshotLeft = GAME_REGION_LEFT;
-        this->screenshotTop = GAME_REGION_TOP;
-        this->screenshotWidth = GAME_REGION_WIDTH;
-        this->screenshotHeight = GAME_REGION_HEIGHT;
-    }
-
-    static Surface *LoadToSurfaceWithFormat(const char *filename, u32 format, u8 **fileData);
-    static u8 *ExtractSurfacePixels(Surface *src, u8 pixelDepth);
+    static Surface *LoadToSurfaceWithFormat(const char *filename, uint32_t format, uint8_t **fileData);
+    static uint8_t *ExtractSurfacePixels(Surface *src, uint8_t pixelDepth);
     static void FlipSurface(Surface *surface);
     void ApplySurfaceToColorBuffer(Surface *src, const Rect &srcRect, const Rect &dstRect);
     // Creates, binds, and set parameters for a new texture
@@ -434,49 +430,45 @@ struct AnmManager
     //    GLuint textures[264];
     //    void *imageDataArray[256];
     TextureData textures[264];
-    i32 maybeLoadedSpriteCount;
+    int32_t maybeLoadedSpriteCount;
     const AnmRawInstr *scripts[2048];
-    i32 spriteIndices[2048];
+    int32_t spriteIndices[2048];
     AnmRawEntry *anmFiles[128];
-    u32 anmFilesSpriteIndexOffsets[128];
+    uint32_t anmFilesSpriteIndexOffsets[128];
     Surface *surfaces[32];
     //    SDL_Surface *surfacesBis[32];
     //    D3DXIMAGE_INFO surfaceSourceInfo[32];
     // GLuint currentTextureHandle;
     GfxTextureHandle currentTextureHandle;
     GfxTextureHandle dummyTextureHandle;
-    u8 currentBlendMode;
+    uint8_t currentBlendMode;
     ProjectionMode projectionMode;
     const AnmLoadedSprite *currentSprite;
     //    IDirect3DVertexBuffer8 *vertexBuffer;
     RenderVertexInfo vertexBufferContents[4];
-    i32 screenshotTextureId;
-    i32 screenshotLeft;
-    i32 screenshotTop;
-    i32 screenshotWidth;
-    i32 screenshotHeight;
+    Surface *SurfaceConvertFormat(Surface *src, uint32_t format);
 
     // GfxInterface *gfxBackend;
 
   private:
-    u32 dirtyFlags;
-    f32 fogNear;
-    f32 fogFar;
+    uint32_t dirtyFlags;
+    float fogNear;
+    float fogFar;
     ZunColor fogColor;
     bool depthMask;
     DepthFunc depthFunc;
-    u8 enabledVertexAttributes;
+    uint8_t enabledVertexAttributes;
     VertexAttribArrayState attribArrays[3];
     ColorOp colorOps[2];
     ZunColor textureFactor;
     ZunMatrix transformMatrices[4];
 
-    f32 dirtyFogNear;
-    f32 dirtyFogFar;
+    float dirtyFogNear;
+    float dirtyFogFar;
     ZunColor dirtyFogColor;
     bool dirtyDepthMask;
     DepthFunc dirtyDepthFunc;
-    u8 dirtyEnabledVertexAttributes;
+    uint8_t dirtyEnabledVertexAttributes;
     VertexAttribArrayState dirtyAttribArrays[3];
     ColorOp dirtyColorOps[2];
     ZunColor dirtytTextureFactor;
