@@ -13,7 +13,7 @@
 #include "Stage.hpp"
 #include "utils.hpp"
 
-static const i32 g_SpellcardScore[64] = {
+static const int32_t g_SpellcardScore[64] = {
     200000, 200000, 200000, 200000, 200000, 200000, 200000, 250000, 250000, 250000, 250000, 250000, 250000,
     250000, 300000, 300000, 300000, 300000, 300000, 300000, 300000, 300000, 300000, 300000, 300000, 300000,
     300000, 300000, 300000, 300000, 300000, 300000, 400000, 400000, 400000, 400000, 400000, 400000, 400000,
@@ -34,7 +34,7 @@ static const ExInsn g_EclExInsn[17] = {
 
 ZunResult EclManager::Load(const char *eclPath)
 {
-    i32 idx;
+    int32_t idx;
 
     this->eclFile = (EclRawHeader *)FileSystem::OpenPath(eclPath, false);
 
@@ -44,13 +44,13 @@ ZunResult EclManager::Load(const char *eclPath)
         return ZUN_ERROR;
     }
 
-    this->timelinePtrs[0] = (EclTimelineInstr *)(((u8 *)this->eclFile) + this->eclFile->timelineOffsets[0]);
+    this->timelinePtrs[0] = (EclTimelineInstr *)(((uint8_t *)this->eclFile) + this->eclFile->timelineOffsets[0]);
 
     this->subTable = (EclRawInstr **)malloc(sizeof(EclRawInstr *) * this->eclFile->subCount);
 
     for (idx = 0; idx < this->eclFile->subCount; idx++)
     {
-        this->subTable[idx] = (EclRawInstr *)(((u8 *)this->eclFile) + this->eclFile->subOffsets[idx]);
+        this->subTable[idx] = (EclRawInstr *)(((uint8_t *)this->eclFile) + this->eclFile->subOffsets[idx]);
     }
 
     this->timeline = this->timelinePtrs[0];
@@ -68,7 +68,7 @@ void EclManager::Unload()
     return;
 }
 
-ZunResult EclManager::CallEclSub(EnemyEclContext *ctx, i16 subId) const
+ZunResult EclManager::CallEclSub(EnemyEclContext *ctx, int16_t subId) const
 {
     ctx->currentInstr = this->subTable[subId];
     ctx->time.InitializeForPopup();
@@ -81,9 +81,9 @@ ZunResult EclManager::RunEcl(Enemy *enemy)
     EclRawInstr *instruction;
     EclRawInstrArgs *args;
     ZunVec3 local_8;
-    i32 local_14, local_24, local_28, local_2c, *local_3c, *local_40, local_44, local_48, local_68, local_74, csum,
+    int32_t local_14, local_24, local_28, local_2c, *local_3c, *local_40, local_44, local_48, local_68, local_74, csum,
         scoreIncrease, local_84, local_88, local_8c, local_b8, local_c0;
-    f32 local_18, local_30, local_34, local_38, local_4c, local_50, local_bc;
+    float local_18, local_30, local_34, local_38, local_4c, local_50, local_bc;
     Catk *local_70, *local_80;
     EclRawInstrBulletArgs *local_54;
     EnemyBulletShooter *local_58;
@@ -96,7 +96,7 @@ ZunResult EclManager::RunEcl(Enemy *enemy)
     Enemy *local_b4;
     EclVarId tmpVarId1;
     EclVarId tmpVarId2;
-    i32 tmpi32;
+    int32_t tmpi32;
     ZunVec3 tmpVec3;
 
     for (;;)
@@ -129,7 +129,7 @@ ZunResult EclManager::RunEcl(Enemy *enemy)
             case ECL_OPCODE_JUMP:
             HANDLE_JUMP:
                 enemy->currentContext.time.current = instruction->args.jump.time;
-                instruction = (EclRawInstr *)(((u8 *)instruction) + args->jump.offset);
+                instruction = (EclRawInstr *)(((uint8_t *)instruction) + args->jump.offset);
                 goto YOLO;
             case ECL_OPCODE_SETINT:
             case ECL_OPCODE_SETFLOAT:
@@ -138,7 +138,7 @@ ZunResult EclManager::RunEcl(Enemy *enemy)
                 break;
             case ECL_OPCODE_MATHNORMANGLE:
                 tmpVarId1 = instruction->args.alu.res;
-                local_18 = *(f32 *)EnemyEclInstr::GetVar(enemy, &tmpVarId1, NULL);
+                local_18 = *(float *)EnemyEclInstr::GetVar(enemy, &tmpVarId1, NULL);
                 local_18 = utils::AddNormalizeAngle(local_18, 0.0f);
                 EnemyEclInstr::SetVar(enemy, instruction->args.alu.res, &local_18);
                 break;
@@ -256,13 +256,13 @@ ZunResult EclManager::RunEcl(Enemy *enemy)
             case ECL_OPCODE_CALL:
             HANDLE_CALL:
                 local_14 = instruction->args.call.eclSub;
-                enemy->currentContext.currentInstr = (EclRawInstr *)((u8 *)instruction + instruction->offsetToNext);
+                enemy->currentContext.currentInstr = (EclRawInstr *)((uint8_t *)instruction + instruction->offsetToNext);
                 if (enemy->flags.unk14 == 0)
                 {
                     memcpy(&enemy->savedContextStack[enemy->stackDepth], &enemy->currentContext,
                            sizeof(EnemyEclContext));
                 }
-                g_EclManager.CallEclSub(&enemy->currentContext, (u16)local_14);
+                g_EclManager.CallEclSub(&enemy->currentContext, (uint16_t)local_14);
                 if (enemy->flags.unk14 == 0 && enemy->stackDepth < 7)
                 {
                     enemy->stackDepth++;
@@ -688,7 +688,7 @@ ZunResult EclManager::RunEcl(Enemy *enemy)
                 enemy->flags.unk10 = instruction->args.setInt;
                 break;
             case ECL_OPCODE_EFFECTSOUND:
-                g_SoundPlayer.PlaySoundByIdx((SoundIdx)(i32)instruction->args.setInt);
+                g_SoundPlayer.PlaySoundByIdx((SoundIdx)(int32_t)instruction->args.setInt);
                 break;
             case ECL_OPCODE_ENEMYFLAGDEATH:
                 enemy->flags.unk11 = instruction->args.setInt;
@@ -702,7 +702,7 @@ ZunResult EclManager::RunEcl(Enemy *enemy)
             case ECL_OPCODE_ENEMYINTERRUPT:
                 enemy->runInterrupt = instruction->args.setInt;
             HANDLE_INTERRUPT:
-                enemy->currentContext.currentInstr = (EclRawInstr *)((u8 *)instruction + instruction->offsetToNext);
+                enemy->currentContext.currentInstr = (EclRawInstr *)((uint8_t *)instruction + instruction->offsetToNext);
                 if (enemy->flags.unk14 == 0)
                 {
                     memcpy(&enemy->savedContextStack[enemy->stackDepth], &enemy->currentContext,
@@ -744,7 +744,7 @@ ZunResult EclManager::RunEcl(Enemy *enemy)
                     {
                         csum += local_70->name[--local_74];
                     }
-                    if (local_70->nameCsum != (u8)csum)
+                    if (local_70->nameCsum != (uint8_t)csum)
                     {
                         local_70->numSuccess = 0;
                         local_70->numAttempts = 0;
@@ -782,7 +782,7 @@ ZunResult EclManager::RunEcl(Enemy *enemy)
                                 // memmove(&local_80->nameCsum, &local_80->characterShotType, 4);
                                 for (local_84 = 4; 0 < local_84; local_84 = local_84 + -1)
                                 {
-                                    ((u8 *)&local_80->nameCsum)[local_84 + 1] = ((u8 *)&local_80->nameCsum)[local_84];
+                                    ((uint8_t *)&local_80->nameCsum)[local_84 + 1] = ((uint8_t *)&local_80->nameCsum)[local_84];
                                 }
                                 local_80->characterShotType = g_GameManager.CharacterShotType();
                             }
@@ -937,7 +937,7 @@ ZunResult EclManager::RunEcl(Enemy *enemy)
                 break;
             }
         NEXT_INSN:
-            instruction = (EclRawInstr *)((u8 *)instruction + instruction->offsetToNext);
+            instruction = (EclRawInstr *)((uint8_t *)instruction + instruction->offsetToNext);
             goto YOLO;
         }
         else

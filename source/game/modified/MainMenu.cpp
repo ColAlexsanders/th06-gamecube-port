@@ -18,13 +18,14 @@
 #include "i18n.hpp"
 #include "utils.hpp"
 
+#include <cstdlib>
 #include <cstring>
 
 static const char *const g_ShortCharacterList[4] = {"ReimuA ", "ReimuB ", "MarisaA", "MarisaB"};
 static const char *const g_DifficultyList[5] = {"Easy   ", "Normal ", "Hard   ", "Lunatic", "Extra  "};
 static const char *const g_StageList[7] = {"Stage1", "Stage2", "Stage3", "Stage4", "Stage5", "Stage6", "Extra "};
 
-static i16 g_LastJoystickInput;
+static int16_t g_LastJoystickInput;
 
 MainMenu::MainMenu()
 {
@@ -34,28 +35,28 @@ MainMenu::MainMenu()
 
 ChainCallbackResult MainMenu::OnUpdate(MainMenu *menu)
 {
-    i32 i;
+    int32_t i;
     AnmVm *vmList;
-    u32 time;
-    i32 deltaTime;
-    f32 deltaTimeAsFrames;
-    f32 deltaTimeAsMs;
-    i16 mapping;
+    uint32_t time;
+    int32_t deltaTime;
+    float deltaTimeAsFrames;
+    float deltaTimeAsMs;
+    int16_t mapping;
     ZunResult startedUp;
-    i16 sVar1;
-    const u8 *controllerData;
+    int16_t sVar1;
+    const uint8_t *controllerData;
     ControllerMapping mappingData;
-    f32 refreshRate;
-    f32 local_48;
-    i32 local_4c;
-    u32 chosenStage;
+    float refreshRate;
+    float local_48;
+    int32_t local_4c;
+    uint32_t chosenStage;
     ZunVec3 pos1;
     ZunVec3 pos2;
     ZunVec3 pos3;
     ZunVec3 pos4;
     ZunVec3 pos5;
     const AnmVm *vm;
-    u32 hasLoadedSprite;
+    uint32_t hasLoadedSprite;
 
     if (menu->timeRelatedArrSize < ARRAY_SIZE_SIGNED(menu->timeRelatedArr))
     {
@@ -875,7 +876,7 @@ ChainCallbackResult MainMenu::OnUpdate(MainMenu *menu)
     return CHAIN_CALLBACK_RESULT_CONTINUE;
 }
 
-CursorMovement MainMenu::MoveCursor(MainMenu *menu, i32 menuLength)
+CursorMovement MainMenu::MoveCursor(MainMenu *menu, int32_t menuLength)
 {
     if (WAS_PRESSED_PERIODIC(TH_BUTTON_UP))
     {
@@ -910,7 +911,7 @@ CursorMovement MainMenu::MoveCursor(MainMenu *menu, i32 menuLength)
     return CURSOR_DONT_MOVE;
 }
 
-void MainMenu::SwapMapping(MainMenu *menu, i16 btnPressed, i16 oldMapping, bool unk)
+void MainMenu::SwapMapping(MainMenu *menu, int16_t btnPressed, int16_t oldMapping, bool unk)
 {
     if (unk == 0 && menu->controlMapping[0] == btnPressed)
     {
@@ -950,8 +951,8 @@ void MainMenu::SwapMapping(MainMenu *menu, i16 btnPressed, i16 oldMapping, bool 
     }
 }
 
-void MainMenu::DrawMenuItem(AnmVm *vm, i32 itemNumber, i32 cursor, ZunColor currentItemColor, ZunColor otherItemColor,
-                            i32 vm_amount)
+void MainMenu::DrawMenuItem(AnmVm *vm, int32_t itemNumber, int32_t cursor, ZunColor currentItemColor, ZunColor otherItemColor,
+                            int32_t vm_amount)
 {
     ZunVec3 otherItemPos;
     ZunVec3 currentItemPos;
@@ -995,7 +996,7 @@ void MainMenu::DrawMenuItem(AnmVm *vm, i32 itemNumber, i32 cursor, ZunColor curr
 ZunResult MainMenu::BeginStartup()
 {
     ZunVec3 vector3Ptr;
-    u32 time;
+    uint32_t time;
     int i;
 
     if (LoadTitleAnm(this) != ZUN_SUCCESS)
@@ -1037,7 +1038,7 @@ ZunResult MainMenu::BeginStartup()
 
 bool MainMenu::WeirdSecondInputCheck()
 {
-    i32 vm;
+    int32_t vm;
     ZunVec3 d3dVec;
 
     if (this->stateTimer < 0x1e)
@@ -1078,7 +1079,7 @@ bool MainMenu::WeirdSecondInputCheck()
 
 ZunResult MainMenu::DrawStartMenu(void)
 {
-    i32 i;
+    int32_t i;
     i = MoveCursor(this, 8);
     if ((this->cursor == 1) && !g_GameManager.HasReachedMaxClears(0, 0) && !g_GameManager.HasReachedMaxClears(0, 1) &&
         !g_GameManager.HasReachedMaxClears(1, 0) && !g_GameManager.HasReachedMaxClears(1, 1))
@@ -1242,16 +1243,16 @@ ZunResult MainMenu::DrawStartMenu(void)
     return ZUN_SUCCESS;
 }
 
-i32 MainMenu::ReplayHandling()
+int32_t MainMenu::ReplayHandling()
 {
     AnmVm *anmVm;
-    i32 cur;
+    int32_t cur;
     //    HANDLE replayFileHandle;
-    u32 replayFileIdx;
+    uint32_t replayFileIdx;
     ReplayHeader *replayData;
     char replayFilePath[32];
     //    WIN32_FIND_DATA replayFileInfo;
-    u8 padding[0x20]; // idk
+    uint8_t padding[0x20]; // idk
 
     switch (this->gameState)
     {
@@ -1363,7 +1364,7 @@ i32 MainMenu::ReplayHandling()
                     if (this->currentReplay->header->stageReplayDataOffsets[cur] != 0)
                     {
                         this->currentReplay->stageReplayData[cur] =
-                            (StageReplayData *)(((u8 *)this->currentReplay->header) +
+                            (StageReplayData *)(((uint8_t *)this->currentReplay->header) +
                                                 (this->currentReplay->header->stageReplayDataOffsets[cur]));
                     }
                     else
@@ -1472,8 +1473,8 @@ i32 MainMenu::ReplayHandling()
 
 ZunResult MainMenu::DrawReplayMenu() const
 {
-    i32 replayAmount;
-    i32 i;
+    int32_t replayAmount;
+    int32_t i;
     const AnmVm *vmRef;
     bool isSelected;
     bool isSelected2;
@@ -1573,7 +1574,7 @@ ZunResult MainMenu::DrawReplayMenu() const
     return ZUN_SUCCESS;
 }
 
-void MainMenu::ColorMenuItem(AnmVm *vm, i32 item, i32 subItem, i32 subItemSelected) const
+void MainMenu::ColorMenuItem(AnmVm *vm, int32_t item, int32_t subItem, int32_t subItemSelected) const
 {
     if (subItem != subItemSelected)
     {
@@ -1634,11 +1635,11 @@ void MainMenu::ColorMenuItem(AnmVm *vm, i32 item, i32 subItem, i32 subItemSelect
     }
 }
 
-u32 MainMenu::OnUpdateOptionsMenu()
+uint32_t MainMenu::OnUpdateOptionsMenu()
 {
 
     AnmVm *optionsVm;
-    i32 i;
+    int32_t i;
 
     MoveCursor(this, 9);
     optionsVm = &this->vm[8];
@@ -1885,9 +1886,9 @@ ZunResult MainMenu::ChoosePracticeLevel() const
     if (this->gameState == STATE_PRACTICE_LVL_SELECT)
     {
         ZunVec3 textPos(320.0, 200.0, 0.0);
-        u32 color = (this->stateTimer < 30) ? this->stateTimer * 0xFF / 30 : 0xff;
-        i32 charShotType = (g_GameManager.character << 1) + g_GameManager.shotType;
-        i32 selectedStage =
+        uint32_t color = (this->stateTimer < 30) ? this->stateTimer * 0xFF / 30 : 0xff;
+        int32_t charShotType = (g_GameManager.character << 1) + g_GameManager.shotType;
+        int32_t selectedStage =
             (g_GameManager.clrd[charShotType].difficultyClearedWithoutRetries[g_GameManager.difficulty] > 6)
                 ? 6
                 : g_GameManager.clrd[charShotType].difficultyClearedWithoutRetries[g_GameManager.difficulty];
@@ -1897,7 +1898,7 @@ ZunResult MainMenu::ChoosePracticeLevel() const
             selectedStage = 5;
         }
 
-        i32 stageNum;
+        int32_t stageNum;
         for (stageNum = 0; stageNum < selectedStage; stageNum++)
         {
             if (stageNum == this->cursor)
@@ -1924,9 +1925,9 @@ ChainCallbackResult MainMenu::OnDraw(MainMenu *menu)
     const ZunVec3 *offset;
     bool shouldDraw;
     AnmVm *curVm;
-    i32 vmIdx;
+    int32_t vmIdx;
     ZunRect window;
-    i32 targetOpacity;
+    int32_t targetOpacity;
     AnmManager *mgr;
 
     curVm = menu->vm;
@@ -1946,7 +1947,7 @@ ChainCallbackResult MainMenu::OnDraw(MainMenu *menu)
         // This is confusing. framesActive/framesInactive appear to be unsigned,
         // due to how they get loaded. But this comparison is signed somehow.
         // Why?
-        if (menu->numFramesSinceActive < (i32)menu->framesActive)
+        if (menu->numFramesSinceActive < (int32_t)menu->framesActive)
         {
             menu->numFramesSinceActive += 1;
         }
@@ -2005,7 +2006,7 @@ ChainCallbackResult MainMenu::OnDraw(MainMenu *menu)
 
 ZunResult MainMenu::LoadTitleAnm(MainMenu *menu)
 {
-    i32 i;
+    int32_t i;
 
     g_Supervisor.LoadPbg3(3, TH_TL_DAT_FILE);
     for (i = ANM_FILE_SELECT01; i <= ANM_FILE_REPLAY; i++)
@@ -2056,7 +2057,7 @@ ZunResult MainMenu::LoadTitleAnm(MainMenu *menu)
 ZunResult MainMenu::LoadDiffCharSelect(MainMenu *menu)
 {
     AnmVm *vm;
-    i32 i;
+    int32_t i;
 
     for (i = ANM_FILE_TITLE01; i <= ANM_FILE_TITLE04; i++)
     {
@@ -2125,7 +2126,7 @@ ZunResult MainMenu::LoadDiffCharSelect(MainMenu *menu)
 ZunResult MainMenu::LoadReplayMenu(MainMenu *menu)
 {
     AnmVm *vm;
-    i32 fileIdx;
+    int32_t fileIdx;
 
     for (fileIdx = ANM_FILE_TITLE01; fileIdx <= ANM_FILE_TITLE04; fileIdx++)
     {
@@ -2164,7 +2165,7 @@ ZunResult MainMenu::LoadReplayMenu(MainMenu *menu)
     return ZUN_SUCCESS;
 }
 
-ZunResult MainMenu::RegisterChain(u32 isDemo)
+ZunResult MainMenu::RegisterChain(uint32_t isDemo)
 {
     MainMenu *menu = &g_MainMenu;
 
@@ -2192,7 +2193,7 @@ ZunResult MainMenu::RegisterChain(u32 isDemo)
 
 ZunResult MainMenu::AddedCallback(MainMenu *m)
 {
-    i32 i;
+    int32_t i;
     ScoreDat *scoredat;
     AnmManager *anmmgr;
 
@@ -2270,7 +2271,7 @@ ZunResult MainMenu::DeletedCallback(MainMenu *menu)
 {
     AnmManager *mgr;
     void *replay;
-    i32 i1, i2;
+    int32_t i1, i2;
 
     MainMenu::ReleaseTitleAnm();
     for (i1 = ANM_FILE_SELECT01; i1 <= ANM_FILE_REPLAY; i1++)
@@ -2299,7 +2300,7 @@ void MainMenu::ReleaseTitleAnm()
     // There's a bit of an off-by-one error here, where it frees
     // ANM_FILE_SELECT01 in addition to the titles. I'm pretty sure this is
     // unintentional.
-    for (i32 i = ANM_FILE_TITLE01; i <= ANM_FILE_SELECT01; i++)
+    for (int32_t i = ANM_FILE_TITLE01; i <= ANM_FILE_SELECT01; i++)
     {
         g_AnmManager->ReleaseAnm(i);
     }

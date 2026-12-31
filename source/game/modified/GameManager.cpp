@@ -19,7 +19,7 @@
 // #include <d3d8types.h>
 // #include <d3dx8math.h>
 
-static const u32 g_ExtraLivesScores[5] = {10000000, 20000000, 40000000, 60000000, 1900000000};
+static const uint32_t g_ExtraLivesScores[5] = {10000000, 20000000, 40000000, 60000000, 1900000000};
 
 static const char *const g_EclFiles[9] = {"dummy",
                                           "data/ecldata1.ecl",
@@ -49,9 +49,9 @@ static const AnmStageFiles g_AnmStageFiles[8] = {
 };
 struct DifficultyInfo
 {
-    u32 rank;
-    u32 minRank;
-    u32 maxRank;
+    uint32_t rank;
+    uint32_t minRank;
+    uint32_t maxRank;
 };
 
 static const DifficultyInfo g_DifficultyInfoForReplay[5] = {
@@ -88,7 +88,7 @@ static ChainElem g_GameManagerDrawChain;
 
 #define MAX_LIVES 8
 
-i32 GameManager::IsInBounds(f32 x, f32 y, f32 width, f32 height) const
+int32_t GameManager::IsInBounds(float x, float y, float width, float height) const
 {
     if (width / 2.0f + x < 0.0f)
     {
@@ -112,8 +112,8 @@ i32 GameManager::IsInBounds(f32 x, f32 y, f32 width, f32 height) const
 
 ChainCallbackResult GameManager::OnUpdate(GameManager *gameManager)
 {
-    u32 isInMenu;
-    u32 scoreIncrement;
+    uint32_t isInMenu;
+    uint32_t scoreIncrement;
 
     if (gameManager->demoMode)
     {
@@ -269,12 +269,12 @@ ZunResult GameManager::RegisterChain()
 ZunResult GameManager::AddedCallback(GameManager *mgr)
 {
     ScoreDat *scoredat;
-    u32 clrdIdx;
-    u32 catkCursor;
-    i32 i;
+    uint32_t clrdIdx;
+    uint32_t catkCursor;
+    int32_t i;
     Catk *catk;
     bool failedToLoadReplay;
-    i32 padding[3];
+    int32_t padding[3];
 
     failedToLoadReplay = false;
     //    g_Supervisor.d3dDevice->ResourceManagerDiscardBytes(0);
@@ -316,9 +316,9 @@ ZunResult GameManager::AddedCallback(GameManager *mgr)
         for (catk = mgr->catk, i = 0; i < ARRAY_SIZE_SIGNED(mgr->catk); i++, catk++)
         {
             // Randomize catk content.
-            for (catkCursor = 0; catkCursor < sizeof(Catk) / sizeof(u16); catkCursor++)
+            for (catkCursor = 0; catkCursor < sizeof(Catk) / sizeof(uint16_t); catkCursor++)
             {
-                ((u16 *)catk)[catkCursor] = g_Rng.GetRandomU16();
+                ((uint16_t *)catk)[catkCursor] = g_Rng.GetRandomU16();
             }
             catk->base.magic = CATK_MAGIC;
             catk->base.unkLen = sizeof(Catk);
@@ -470,7 +470,7 @@ ZunResult GameManager::AddedCallback(GameManager *mgr)
 
 ZunResult GameManager::DeletedCallback(GameManager *mgr)
 {
-    i32 padding1, padding2, padding3;
+    int32_t padding1, padding2, padding3;
 
     //    g_Supervisor.d3dDevice->ResourceManagerDiscardBytes(0);
     if (!g_GameManager.demoMode)
@@ -496,22 +496,22 @@ void GameManager::CutChain()
     g_Chain.Cut(&g_GameManagerDrawChain);
 }
 
-void GameManager::SetupCameraStageBackground(f32 extraRenderDistance)
+void GameManager::SetupCameraStageBackground(float extraRenderDistance)
 {
     ZunVec3 eyeVec;
     ZunVec3 atVec;
     ZunVec3 upVec;
-    f32 fov;
-    f32 aspectRatio;
-    f32 viewportMiddleWidth;
-    f32 viewportMiddleHeight;
-    f32 cameraDistance;
+    float fov;
+    float aspectRatio;
+    float viewportMiddleWidth;
+    float viewportMiddleHeight;
+    float cameraDistance;
 
     g_AnmManager->SetProjectionMode(PROJECTION_MODE_PERSPECTIVE);
 
     viewportMiddleWidth = g_Supervisor.viewport.width / 2.0f;
     viewportMiddleHeight = g_Supervisor.viewport.height / 2.0f;
-    aspectRatio = (f32)g_Supervisor.viewport.width / (f32)g_Supervisor.viewport.height;
+    aspectRatio = (float)g_Supervisor.viewport.width / (float)g_Supervisor.viewport.height;
     fov = ZUN_PI * (30.0f / 180.0f);
     cameraDistance = viewportMiddleHeight / ZUN_TANF(fov / 2);
     upVec.x = 0.0f;
@@ -535,37 +535,37 @@ void GameManager::SetupCameraStageBackground(f32 extraRenderDistance)
     return;
 }
 
-void GameManager::SetupCamera(f32 extraRenderDistance)
+void GameManager::SetupCamera(float extraRenderDistance)
 {
     ZunVec3 eyeVec;
     ZunVec3 atVec;
     ZunVec3 upVec;
-    f32 fov;
-    f32 aspectRatio;
-    f32 viewportMiddleWidth;
-    f32 viewportMiddleHeight;
-    f32 cameraDistance;
+    float fov;
+    float aspectRatio;
+    float viewportMiddleWidth;
+    float viewportMiddleHeight;
+    float cameraDistance;
 
-    f32 atVecY;
-    f32 atVecX;
-    f32 eyeVecZ;
+    float atVecY;
+    float atVecX;
+    float eyeVecZ;
 
     g_AnmManager->SetProjectionMode(PROJECTION_MODE_PERSPECTIVE);
 
     viewportMiddleWidth = g_Supervisor.viewport.width / 2.0f;
     viewportMiddleHeight = g_Supervisor.viewport.height / 2.0f;
-    aspectRatio = (f32)g_Supervisor.viewport.width / (f32)g_Supervisor.viewport.height;
+    aspectRatio = (float)g_Supervisor.viewport.width / (float)g_Supervisor.viewport.height;
     fov = ZUN_PI * (30.0f / 180.0f);
     cameraDistance = viewportMiddleHeight / ZUN_TANF(fov / 2);
     upVec.x = 0.0f;
     upVec.y = 1.0f;
     upVec.z = 0.0f;
-    atVecY = -viewportMiddleHeight + (f32)g_GameManager.stageCameraFacingDir.y;
-    atVecX = viewportMiddleWidth + (f32)g_GameManager.stageCameraFacingDir.x;
+    atVecY = -viewportMiddleHeight + (float)g_GameManager.stageCameraFacingDir.y;
+    atVecX = viewportMiddleWidth + (float)g_GameManager.stageCameraFacingDir.x;
     atVec.x = atVecX;
     atVec.y = atVecY;
     atVec.z = 0;
-    eyeVecZ = -cameraDistance * (f32)g_GameManager.stageCameraFacingDir.z;
+    eyeVecZ = -cameraDistance * (float)g_GameManager.stageCameraFacingDir.z;
     eyeVec.x = viewportMiddleWidth;
     eyeVec.y = -viewportMiddleHeight;
     eyeVec.z = eyeVecZ;
@@ -583,7 +583,7 @@ void GameManager::SetupCamera(f32 extraRenderDistance)
     return;
 }
 
-void GameManager::IncreaseSubrank(i32 amount)
+void GameManager::IncreaseSubrank(int32_t amount)
 {
     this->subRank = this->subRank + amount;
     while (this->subRank >= 100)
@@ -597,7 +597,7 @@ void GameManager::IncreaseSubrank(i32 amount)
     }
 }
 
-void GameManager::DecreaseSubrank(i32 amount)
+void GameManager::DecreaseSubrank(int32_t amount)
 {
     this->subRank = this->subRank - amount;
     while (this->subRank < 0)
@@ -622,7 +622,7 @@ GameManager::GameManager()
     (this->arcadeRegionSize).y = GAME_REGION_HEIGHT;
 }
 
-i32 GameManager::HasReachedMaxClears(i32 character, i32 shottype) const
+int32_t GameManager::HasReachedMaxClears(int32_t character, int32_t shottype) const
 {
     return (this->clrd[shottype + character * 2].difficultyClearedWithRetries[1] == MAX_CLEARS ||
             this->clrd[shottype + character * 2].difficultyClearedWithRetries[2] == MAX_CLEARS ||

@@ -3,18 +3,18 @@
 #include "AnmVm.hpp"
 #include "Chain.hpp"
 #include "ZunTimer.hpp"
-#include "inttypes.hpp"
+#include <stdint.h>
 // #include "zwave.hpp"
 // #include <d3d8.h>
 // #include <d3dx8math.h>
 
 struct RawStageHeader
 {
-    LE<i16> nbObjects;
-    LE<i16> nbFaces;
-    LE<i32> facesOffset;
-    LE<i32> scriptOffset;
-    LE<i32> unk_c;
+    LE<int16_t> nbObjects;
+    LE<int16_t> nbFaces;
+    LE<int32_t> facesOffset;
+    LE<int32_t> scriptOffset;
+    LE<int32_t> unk_c;
     char stageName[128];
     char songNames[4][128];
     char songPaths[4][128];
@@ -22,19 +22,19 @@ struct RawStageHeader
 
 struct RawStageQuadBasic
 {
-    LE<i16> type;
-    LE<i16> byteSize;
-    LE<i16> anmScript;
-    LE<i16> vmIdx;
+    LE<int16_t> type;
+    LE<int16_t> byteSize;
+    LE<int16_t> anmScript;
+    LE<int16_t> vmIdx;
     ZunVec3Raw position;
     ZunVec2Raw size;
 };
 
 struct RawStageObject
 {
-    LE<i16> id;
-    i8 zLevel;
-    i8 flags;
+    LE<int16_t> id;
+    int8_t zLevel;
+    int8_t flags;
     ZunVec3Raw position;
     ZunVec3Raw size;
     RawStageQuadBasic firstQuad;
@@ -42,23 +42,23 @@ struct RawStageObject
 
 struct RawStageObjectInstance
 {
-    LE<i16> id;
-    LE<i16> unk2;
+    LE<int16_t> id;
+    LE<int16_t> unk2;
     ZunVec3Raw position;
 };
 
 struct RawStageInstr
 {
-    LE<i32> frame;
-    LE<i16> opcode;
-    LE<i16> size;
-    i32 args[3];
+    LE<int32_t> frame;
+    LE<int16_t> opcode;
+    LE<int16_t> size;
+    int32_t args[3];
 };
 
 struct StageCameraSky
 {
-    f32 nearPlane;
-    f32 farPlane;
+    float nearPlane;
+    float farPlane;
     ZunColor color;
 };
 
@@ -88,7 +88,7 @@ enum StageOpcode
 struct Stage
 {
     Stage();
-    static ZunResult RegisterChain(u32 stage);
+    static ZunResult RegisterChain(uint32_t stage);
     static void CutChain();
     static ChainCallbackResult OnUpdate(Stage *stage);
     static ChainCallbackResult OnDrawHighPrio(Stage *stage);
@@ -98,39 +98,39 @@ struct Stage
 
     ZunResult LoadStageData(const char *anmpath, const char *stdpath);
     ZunResult UpdateObjects();
-    ZunResult RenderObjects(i32 zLevel);
+    ZunResult RenderObjects(int32_t zLevel);
 
     AnmVm *quadVms;
     const RawStageHeader *stdData;
-    i32 quadCount;
-    i32 objectsCount;
+    int32_t quadCount;
+    int32_t objectsCount;
     RawStageObject **objects;
     const RawStageObjectInstance *objectInstances;
     const RawStageInstr *beginningOfScript;
     ZunTimer scriptTime;
-    i32 instructionIndex;
+    int32_t instructionIndex;
     ZunTimer timer;
-    u32 stage;
+    uint32_t stage;
     ZunVec3 position;
     StageCameraSky skyFog;
     StageCameraSky skyFogInterpInitial;
     StageCameraSky skyFogInterpFinal;
-    i32 skyFogInterpDuration;
+    int32_t skyFogInterpDuration;
     ZunTimer skyFogInterpTimer;
-    i8 skyFogNeedsSetup;
+    int8_t skyFogNeedsSetup;
     SpellcardState spellcardState;
-    i32 ticksSinceSpellcardStarted;
+    int32_t ticksSinceSpellcardStarted;
     AnmVm spellcardBackground;
     AnmVm unk2;
-    u8 unpauseFlag;
+    uint8_t unpauseFlag;
     ZunVec3 facingDirInterpInitial;
     ZunVec3 facingDirInterpFinal;
-    i32 facingDirInterpDuration;
+    int32_t facingDirInterpDuration;
     ZunTimer facingDirInterpTimer;
     ZunVec3 positionInterpFinal;
-    i32 positionInterpEndTime;
+    int32_t positionInterpEndTime;
     ZunVec3 positionInterpInitial;
-    i32 positionInterpStartTime;
+    int32_t positionInterpStartTime;
 };
 
 extern Stage g_Stage;

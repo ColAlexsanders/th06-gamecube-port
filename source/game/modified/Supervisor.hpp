@@ -1,6 +1,5 @@
 #pragma once
 
-#include <gccore.h>
 #include "GCButtons.hpp"
 #include "Surface.hpp"
 #include "Chain.hpp"
@@ -8,7 +7,7 @@
 #include "MidiOutput.hpp"
 #include "ZunMath.hpp"
 #include "ZunResult.hpp"
-#include "inttypes.hpp"
+#include <stdint.h>
 #include "pbg3/Pbg3Archive.hpp"
 
 #define GAME_VERSION 0x102
@@ -31,15 +30,15 @@ enum GameConfigOptsShifts
 
 struct ControllerMapping
 {
-    i16 shootButton;
-    i16 bombButton;
-    i16 focusButton;
-    i16 menuButton;
-    i16 upButton;
-    i16 downButton;
-    i16 leftButton;
-    i16 rightButton;
-    i16 skipButton;
+    int16_t shootButton;
+    int16_t bombButton;
+    int16_t focusButton;
+    int16_t menuButton;
+    int16_t upButton;
+    int16_t downButton;
+    int16_t leftButton;
+    int16_t rightButton;
+    int16_t skipButton;
 };
 
 enum MusicMode
@@ -53,23 +52,23 @@ struct GameConfiguration
 {
     ControllerMapping controllerMapping;
     // Always 0x102 for 1.02
-    i32 version;
-    u8 lifeCount;
-    u8 bombCount;
-    u8 colorMode16bit;
-    u8 musicMode;
-    u8 playSounds;
-    u8 defaultDifficulty;
-    u8 windowed;
+    int32_t version;
+    uint8_t lifeCount;
+    uint8_t bombCount;
+    uint8_t colorMode16bit;
+    uint8_t musicMode;
+    uint8_t playSounds;
+    uint8_t defaultDifficulty;
+    uint8_t windowed;
     // 0 = fullspeed, 1 = 1/2 speed, 2 = 1/4 speed.
-    u8 frameskipConfig;
-    i16 padXAxis;
-    i16 padYAxis;
-    i8 unk[16];
+    uint8_t frameskipConfig;
+    int16_t padXAxis;
+    int16_t padYAxis;
+    int8_t unk[16];
     // GameConfigOpts bitfield.
-    u32 opts;
+    uint32_t opts;
 
-    u32 IsSoftwareTexturing()
+    uint32_t IsSoftwareTexturing()
     {
         return (this->opts >> GCOS_NO_COLOR_COMP & 1) | (this->opts >> GCOS_USE_D3D_HW_TEXTURE_BLENDING & 1);
     }
@@ -107,27 +106,27 @@ struct Supervisor
     static ZunResult DeletedCallback(Supervisor *s);
     static void DrawFpsCounter();
 
-    bool ReadMidiFile(u32 midiFileIdx, const char *path);
-    ZunResult PlayMidiFile(i32 midiFileIdx);
+    bool ReadMidiFile(uint32_t midiFileIdx, const char *path);
+    ZunResult PlayMidiFile(int32_t midiFileIdx);
     ZunResult PlayAudio(const char *path);
     ZunResult StopAudio();
-    ZunResult FadeOutMusic(f32 fadeOutSeconds);
+    ZunResult FadeOutMusic(float fadeOutSeconds);
 
     static ZunResult SetupDInput(Supervisor *s);
 
-    i32 LoadPbg3(i32 pbg3FileIdx, const char *filename);
-    void ReleasePbg3(i32 pbg3FileIdx);
+    int32_t LoadPbg3(int32_t pbg3FileIdx, const char *filename);
+    void ReleasePbg3(int32_t pbg3FileIdx);
 
     ZunResult LoadConfig(const char *path);
 
-    void TickTimer(i32 *frames, f32 *subframes);
+    void TickTimer(int32_t *frames, float *subframes);
 
-    f32 FramerateMultiplier() const
+    float FramerateMultiplier() const
     {
         return this->effectiveFramerateMultiplier;
     }
 
-    u32 RedrawWholeFrame() const
+    uint32_t RedrawWholeFrame() const
     {
         // SDL makes no guarantees about frame state after buffer swap,
         //   and Wayland will "reuse" old framebuffers in a nondeterministic
@@ -136,7 +135,7 @@ struct Supervisor
                (this->cfg.opts >> GCOS_DISPLAY_MINIMUM_GRAPHICS & 1) | 1;
     }
 
-    u32 ShouldRunAt60Fps() const
+    uint32_t ShouldRunAt60Fps() const
     {
         return (this->cfg.opts >> GCOS_FORCE_60FPS & 1) || this->vsyncEnabled;
     }
@@ -156,41 +155,40 @@ struct Supervisor
     //    D3DPRESENT_PARAMETERS presentParameters;
     GameConfiguration cfg;
     GameConfiguration defaultConfig;
-    i32 calcCount;
-    i32 wantedState;
-    i32 curState;
-    i32 wantedState2;
+    int32_t calcCount;
+    int32_t wantedState;
+    int32_t curState;
+    int32_t wantedState2;
 
-    i32 unk194;
-    i32 unk198;
+    int32_t unk194;
+    int32_t unk198;
     bool isInEnding;
 
-    i32 vsyncEnabled;
-    u32 lastFrameTime;
-    f32 effectiveFramerateMultiplier;
-    f32 framerateMultiplier;
+    int32_t vsyncEnabled;
+    uint32_t lastFrameTime;
+    float effectiveFramerateMultiplier;
+    float framerateMultiplier;
 
-    // MidiOutput for audio/MIDI playback (stubbed for GameCube)
+    /* MidiOutput for audio/MIDI playback (stubbed for GameCube) */
     MidiOutput *midiOutput;
 
-    f32 unk1b4;
-    f32 unk1b8;
+    float unk1b4;
+    float unk1b8;
 
     Pbg3Archive *pbg3Archives[16];
     Pbg3ArchiveName pbg3ArchiveNames[16];
 
-    u8 hasD3dHardwareVertexProcessing;
-    u8 lockableBackbuffer;
-    u8 colorMode16Bits;
+    uint8_t hasD3dHardwareVertexProcessing;
+    uint8_t colorMode16Bits;
 
-    u32 startupTimeBeforeMenuMusic;
+    uint32_t startupTimeBeforeMenuMusic;
     //    D3DCAPS8 d3dCaps;
 };
 
 extern ControllerMapping g_ControllerMapping;
 extern Supervisor g_Supervisor;
-extern u16 g_LastFrameInput;
-extern u16 g_CurFrameInput;
-extern u16 g_IsEigthFrameOfHeldInput;
+extern uint16_t g_LastFrameInput;
+extern uint16_t g_CurFrameInput;
+extern uint16_t g_IsEigthFrameOfHeldInput;
 extern Surface *g_TextBufferSurface;
-extern u16 g_NumOfFramesInputsWereHeld;
+extern uint16_t g_NumOfFramesInputsWereHeld;

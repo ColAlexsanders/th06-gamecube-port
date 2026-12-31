@@ -17,8 +17,9 @@
 #include "SoundPlayer.hpp"
 #include "TextHelper.hpp"
 #include "i18n.hpp"
-#include "inttypes.hpp"
+#include <stdint.h>
 #include "platform.h"
+#include "platform_controller.h"
 #include "utils.hpp"
 
 #include <cstdio>
@@ -27,21 +28,21 @@
 
 Supervisor g_Supervisor;
 ControllerMapping g_ControllerMapping = {
-    (i16)GCButton::A,
-    (i16)GCButton::B,
-    (i16)GCButton::L,
-    (i16)GCButton::Start,
-    (i16)GCButton::DPadUp,
-    (i16)GCButton::DPadDown,
-    (i16)GCButton::DPadLeft,
-    (i16)GCButton::DPadRight,
-    (i16)GCButton::R,
+    (int16_t)GCButton::A,
+    (int16_t)GCButton::B,
+    (int16_t)GCButton::L,
+    (int16_t)GCButton::Start,
+    (int16_t)GCButton::DPadUp,
+    (int16_t)GCButton::DPadDown,
+    (int16_t)GCButton::DPadLeft,
+    (int16_t)GCButton::DPadRight,
+    (int16_t)GCButton::R,
 };
 Surface *g_TextBufferSurface;
-u16 g_LastFrameInput;
-u16 g_CurFrameInput;
-u16 g_IsEigthFrameOfHeldInput;
-u16 g_NumOfFramesInputsWereHeld;
+uint16_t g_LastFrameInput;
+uint16_t g_CurFrameInput;
+uint16_t g_IsEigthFrameOfHeldInput;
+uint16_t g_NumOfFramesInputsWereHeld;
 
 ChainCallbackResult Supervisor::OnUpdate(Supervisor *s)
 {
@@ -295,9 +296,9 @@ ZunResult Supervisor::RegisterChain()
 
 ZunResult Supervisor::AddedCallback(Supervisor *s)
 {
-    i32 i;
+    int32_t i;
 
-    for (i = 0; i < (i32)(sizeof(s->pbg3Archives) / sizeof(s->pbg3Archives[0])); i++)
+    for (i = 0; i < (int32_t)(sizeof(s->pbg3Archives) / sizeof(s->pbg3Archives[0])); i++)
     {
         s->pbg3Archives[i] = NULL;
     }
@@ -333,7 +334,7 @@ ZunResult Supervisor::AddedCallback(Supervisor *s)
     s->midiOutput = new MidiOutput();
 
     // Replacing a seeding method that used win32 timeGetTime
-    g_Rng.Initialize((u16)std::time(NULL));
+    g_Rng.Initialize((uint16_t)std::time(NULL));
 
     g_SoundPlayer.InitSoundBuffers();
     if (g_AnmManager->LoadAnm(ANM_FILE_TEXT, "data/text.anm", ANM_OFFSET_TEXT) != 0)
@@ -432,17 +433,21 @@ ZunResult Supervisor::SetupDInput(Supervisor *supervisor)
     //    supervisor->keyboard->Acquire();
     g_GameErrorContext.Log(TH_ERR_DIRECTINPUT_INITIALIZED);
 
-    // On GameCube, we use PAD_ScanPads() for controller input
-    // SDL_NumJoysticks() -> Check for controllers via PAD_ScanPads()
-    // For now, just set up channel 0 as the default controller
+    /*
+     * On GameCube, we use PAD_ScanPads() for controller input
+     * SDL_NumJoysticks() -> Check for controllers via PAD_ScanPads()
+     * For now, just set up channel 0 as the default controller
+     */
     supervisor->gameControllerChannel = 0;
 
-    // Check if any controller is connected on channel 0
-    // SDL_IsGameController(i) -> Check via PAD_ButtonsDown()
-    u32 padStatus = PAD_ScanPads();
-    if (padStatus & (1 << (31 - supervisor->gameControllerChannel)))
+    /*
+     * Check if any controller is connected on channel 0
+     * SDL_IsGameController(i) -> Check via PAD_ButtonsDown()
+     */
+    uint32_t padStatus = platform_controller_scan();
+    if (padStatus & (1u << supervisor->gameControllerChannel))
     {
-        // Controller is connected, button mappings are set via g_ControllerMapping
+        /* Controller is connected, button mappings are set via g_ControllerMapping */
     }
 
     //    supervisor->dinputIface->EnumDevices(DI8DEVCLASS_GAMECTRL, Supervisor::EnumGameControllersCb, NULL,
@@ -480,7 +485,7 @@ ZunResult Supervisor::SetupDInput(Supervisor *supervisor)
 
 ZunResult Supervisor::DeletedCallback(Supervisor *s)
 {
-    i32 pbg3Idx;
+    int32_t pbg3Idx;
 
     //    g_AnmManager->ReleaseVertexBuffer();
     for (pbg3Idx = 0; pbg3Idx < ARRAY_SIZE_SIGNED(s->pbg3Archives); pbg3Idx += 1)
@@ -511,7 +516,7 @@ ZunResult Supervisor::DeletedCallback(Supervisor *s)
     //    {
     //        s->controller->Unacquire();
     //    }
-    // SDL_GameControllerClose is not needed on GameCube
+    /* SDL_GameControllerClose is not needed on GameCube */
     //    if (s->dinputIface != NULL)
     //    {
     //        s->dinputIface->Release();
@@ -522,19 +527,19 @@ ZunResult Supervisor::DeletedCallback(Supervisor *s)
 
 void Supervisor::DrawFpsCounter()
 {
-    u32 curTime;
+    uint32_t curTime;
     float fps;
     ZunVec3 fpsCounterPos;
 
-    static u32 g_NumFramesSinceLastTime = 0;
-    static u32 g_LastTime = 0;
+    static uint32_t g_NumFramesSinceLastTime = 0;
+    static uint32_t g_LastTime = 0;
     static char g_FpsCounterBuffer[256];
 
-    // Initialize g_LastTime on first call
+    /* Initialize g_LastTime on first call */
     if (g_LastTime == 0)
     {
         g_LastTime = platform_getTicks();
-        // Add visible debug text that appears on screen
+        /* Add visible debug text that appears on screen */
         ZunVec3 debugPos = {10.0f, 20.0f, 0.0f};
         char debugText[128];
         sprintf(debugText, "TH06 GC Port v0.1");
@@ -542,7 +547,7 @@ void Supervisor::DrawFpsCounter()
     }
     
     curTime = platform_getTicks();
-    g_NumFramesSinceLastTime = g_NumFramesSinceLastTime + 1 + (u32)g_Supervisor.cfg.frameskipConfig;
+    g_NumFramesSinceLastTime = g_NumFramesSinceLastTime + 1 + (uint32_t)g_Supervisor.cfg.frameskipConfig;
     if (500 <= curTime - g_LastTime)
     {
         float elapsed = (curTime - g_LastTime) / 1000.f;
@@ -556,7 +561,7 @@ void Supervisor::DrawFpsCounter()
     return;
 }
 
-void Supervisor::TickTimer(i32 *frames, f32 *subframes)
+void Supervisor::TickTimer(int32_t *frames, float *subframes)
 {
     if (this->framerateMultiplier <= 0.99f)
     {
@@ -573,7 +578,7 @@ void Supervisor::TickTimer(i32 *frames, f32 *subframes)
     }
 }
 
-void Supervisor::ReleasePbg3(i32 pbg3FileIdx)
+void Supervisor::ReleasePbg3(int32_t pbg3FileIdx)
 {
     if (this->pbg3Archives[pbg3FileIdx] == NULL)
     {
@@ -594,7 +599,7 @@ void Supervisor::ReleasePbg3(i32 pbg3FileIdx)
     this->pbg3Archives[pbg3FileIdx] = NULL;
 }
 
-i32 Supervisor::LoadPbg3(i32 pbg3FileIdx, const char *filename)
+int32_t Supervisor::LoadPbg3(int32_t pbg3FileIdx, const char *filename)
 {
     if (this->pbg3Archives[pbg3FileIdx] == NULL || strcmp(filename, this->pbg3ArchiveNames[pbg3FileIdx]) != 0)
     {
@@ -607,7 +612,7 @@ i32 Supervisor::LoadPbg3(i32 pbg3FileIdx, const char *filename)
 
             char verPath[128];
             std::sprintf(verPath, "ver%.4x.dat", GAME_VERSION);
-            i32 res = this->pbg3Archives[pbg3FileIdx]->FindEntry(verPath);
+            int32_t res = this->pbg3Archives[pbg3FileIdx]->FindEntry(verPath);
             if (res < 0)
             {
                 g_GameErrorContext.Fatal("error : データのバージョンが違います\n");
@@ -752,15 +757,14 @@ ZunResult Supervisor::LoadConfig(const char *path)
     }
     if (FileSystem::WriteDataToFile(path, &g_Supervisor.cfg, sizeof(GameConfiguration)) != 0)
     {
-        g_GameErrorContext.Fatal(TH_ERR_FILE_CANNOT_BE_EXPORTED, path);
-        g_GameErrorContext.Fatal(TH_ERR_FOLDER_HAS_WRITE_PROTECT_OR_DISK_FULL);
-        return ZUN_ERROR;
+        /* No writable filesystem: settings just won't persist. Not fatal. */
+        utils::DebugPrint("WARNING: could not save config (no writable filesystem)");
     }
 
     return ZUN_SUCCESS;
 }
 
-bool Supervisor::ReadMidiFile(u32 midiFileIdx, const char *path)
+bool Supervisor::ReadMidiFile(uint32_t midiFileIdx, const char *path)
 {
     // Return conventions seem opposite of normal? But they're never used anyway
     if (g_Supervisor.cfg.musicMode == MIDI)
@@ -776,7 +780,7 @@ bool Supervisor::ReadMidiFile(u32 midiFileIdx, const char *path)
     return true;
 }
 
-ZunResult Supervisor::PlayMidiFile(i32 midiFileIdx)
+ZunResult Supervisor::PlayMidiFile(int32_t midiFileIdx)
 {
     if (g_Supervisor.cfg.musicMode == MIDI)
     {
@@ -861,7 +865,7 @@ ZunResult Supervisor::StopAudio()
     return ZUN_SUCCESS;
 }
 
-ZunResult Supervisor::FadeOutMusic(f32 fadeOutSeconds)
+ZunResult Supervisor::FadeOutMusic(float fadeOutSeconds)
 {
     if (g_Supervisor.cfg.musicMode == MIDI)
     {

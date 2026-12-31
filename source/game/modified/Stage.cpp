@@ -33,17 +33,17 @@ Stage::Stage()
 }
 
 #define StdVec3Arg (*(ZunVec3Raw *)curInsn->args)
-#define StdF32Arg(index) (*(LE<f32> *)&curInsn->args[index])
-#define StdU32Arg(index) (*(LE<u32> *)&curInsn->args[index])
-#define StdI32Arg(index) (*(LE<i32> *)&curInsn->args[index])
+#define StdF32Arg(index) (*(LE<float> *)&curInsn->args[index])
+#define StdU32Arg(index) (*(LE<uint32_t> *)&curInsn->args[index])
+#define StdI32Arg(index) (*(LE<int32_t> *)&curInsn->args[index])
 
 ChainCallbackResult Stage::OnUpdate(Stage *stage)
 {
-    f32 posInterpRatio;
-    f32 facingDirInterpRatio;
+    float posInterpRatio;
+    float facingDirInterpRatio;
     ZunVec3 pos;
-    i32 idx;
-    f32 skyFogInterpRatio;
+    int32_t idx;
+    float skyFogInterpRatio;
     const RawStageInstr *curInsn;
 
     if (stage->stdData == NULL)
@@ -190,10 +190,10 @@ ChainCallbackResult Stage::OnUpdate(Stage *stage)
             for (idx = 0; idx < 4; idx++)
             {
                 TH06_COLOR_SET_COMPONENT(stage->skyFog.color, idx,
-                                    (u8)(((f32)TH06_COLOR_GET_COMPONENT(stage->skyFogInterpFinal.color, idx) -
-                                          (f32)TH06_COLOR_GET_COMPONENT(stage->skyFogInterpInitial.color, idx)) *
+                                    (uint8_t)(((float)TH06_COLOR_GET_COMPONENT(stage->skyFogInterpFinal.color, idx) -
+                                          (float)TH06_COLOR_GET_COMPONENT(stage->skyFogInterpInitial.color, idx)) *
                                              skyFogInterpRatio +
-                                         (f32)TH06_COLOR_GET_COMPONENT(stage->skyFogInterpInitial.color, idx)));
+                                         (float)TH06_COLOR_GET_COMPONENT(stage->skyFogInterpInitial.color, idx)));
             }
             stage->skyFog.nearPlane =
                 (stage->skyFogInterpFinal.nearPlane - stage->skyFogInterpInitial.nearPlane) * skyFogInterpRatio +
@@ -264,7 +264,7 @@ ChainCallbackResult Stage::OnDrawHighPrio(Stage *stage)
 
 ChainCallbackResult Stage::OnDrawLowPrio(Stage *stage)
 {
-    i32 stageToSpellcardBackgroundAlpha;
+    int32_t stageToSpellcardBackgroundAlpha;
     ZunRect gameRegion;
 
     if (stage->spellcardState <= RUNNING)
@@ -352,7 +352,7 @@ ZunResult Stage::AddedCallback(Stage *stage)
     return ZUN_SUCCESS;
 }
 
-ZunResult Stage::RegisterChain(u32 stage)
+ZunResult Stage::RegisterChain(uint32_t stage)
 {
 
     Stage *stg = &g_Stage;
@@ -424,10 +424,10 @@ ZunResult Stage::LoadStageData(const char *anmpath, const char *stdpath)
 {
     RawStageObject *curObj;
     RawStageQuadBasic *curQuad;
-    i32 idx;
-    i32 vmIdx;
-    u32 sizeVmArr;
-    u32 padding1, padding2, padding3, padding4, padding5, padding6;
+    int32_t idx;
+    int32_t vmIdx;
+    uint32_t sizeVmArr;
+    uint32_t padding1, padding2, padding3, padding4, padding5, padding6;
 
     if (g_AnmManager->LoadAnm(ANM_FILE_STAGEBG, anmpath, ANM_OFFSET_STAGEBG) != ZUN_SUCCESS)
     {
@@ -441,15 +441,15 @@ ZunResult Stage::LoadStageData(const char *anmpath, const char *stdpath)
     }
     this->objectsCount = this->stdData->nbObjects;
     this->quadCount = this->stdData->nbFaces;
-    this->objectInstances = (RawStageObjectInstance *)(this->stdData->facesOffset + ((u8 *)this->stdData));
-    this->beginningOfScript = (RawStageInstr *)(this->stdData->scriptOffset + ((u8 *)this->stdData));
-    const LE<u32> *objectOffsets = (LE<u32> *)(this->stdData + 1);
+    this->objectInstances = (RawStageObjectInstance *)(this->stdData->facesOffset + ((uint8_t *)this->stdData));
+    this->beginningOfScript = (RawStageInstr *)(this->stdData->scriptOffset + ((uint8_t *)this->stdData));
+    const LE<uint32_t> *objectOffsets = (LE<uint32_t> *)(this->stdData + 1);
 
     this->objects = (RawStageObject **)malloc(sizeof(RawStageObject *) * this->objectsCount);
 
     for (idx = 0; idx < this->objectsCount; idx++)
     {
-        this->objects[idx] = (RawStageObject *)(((u8 *)this->stdData) + objectOffsets[idx]);
+        this->objects[idx] = (RawStageObject *)(((uint8_t *)this->stdData) + objectOffsets[idx]);
     }
 
     sizeVmArr = this->quadCount * sizeof(AnmVm);
@@ -463,7 +463,7 @@ ZunResult Stage::LoadStageData(const char *anmpath, const char *stdpath)
         {
             g_AnmManager->ExecuteAnmIdx(&this->quadVms[vmIdx], curQuad->anmScript + ANM_OFFSET_STAGEBG);
             curQuad->vmIdx = vmIdx++;
-            curQuad = (RawStageQuadBasic *)((u8 *)curQuad + curQuad->byteSize);
+            curQuad = (RawStageQuadBasic *)((uint8_t *)curQuad + curQuad->byteSize);
         }
     }
     return ZUN_SUCCESS;
@@ -474,8 +474,8 @@ ZunResult Stage::UpdateObjects()
     AnmVm *vm;
     const RawStageQuadBasic *objQuad;
     const RawStageQuadBasic *objQuadType1;
-    i32 objIdx;
-    i32 vmsNotFinished;
+    int32_t objIdx;
+    int32_t vmsNotFinished;
     RawStageObject *obj;
 
     for (objIdx = 0; objIdx < this->objectsCount; objIdx++)
@@ -505,7 +505,7 @@ ZunResult Stage::UpdateObjects()
                 {
                     vmsNotFinished++;
                 }
-                objQuad = (RawStageQuadBasic *)(((i8 *)&objQuad->type) + objQuad->byteSize);
+                objQuad = (RawStageQuadBasic *)(((int8_t *)&objQuad->type) + objQuad->byteSize);
             }
             if (vmsNotFinished == 0)
             {
@@ -516,9 +516,9 @@ ZunResult Stage::UpdateObjects()
     return ZUN_SUCCESS;
 }
 
-ZunResult Stage::RenderObjects(i32 zLevel)
+ZunResult Stage::RenderObjects(int32_t zLevel)
 {
-    f32 quadWidth;
+    float quadWidth;
     ZunVec3 projectSrc;
     bool didDraw;
     const RawStageQuadBasic *curQuad;
@@ -527,9 +527,9 @@ ZunResult Stage::RenderObjects(i32 zLevel)
     RawStageObject *obj;
     ZunMatrix worldMatrix;
     const RawStageObjectInstance *instance;
-    i32 instancesDrawn;
+    int32_t instancesDrawn;
     AnmVm *curQuadVm;
-    i32 unk8;
+    int32_t unk8;
 
     instance = &this->objectInstances[0];
     instancesDrawn = 0;
@@ -704,7 +704,7 @@ ZunResult Stage::RenderObjects(i32 zLevel)
                     }
                     break;
                 }
-                curQuad = (RawStageQuadBasic *)(((u8 *)&curQuad->type) + curQuad->byteSize);
+                curQuad = (RawStageQuadBasic *)(((uint8_t *)&curQuad->type) + curQuad->byteSize);
             }
             instancesDrawn++;
         }

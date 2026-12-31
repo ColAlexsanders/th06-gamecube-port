@@ -15,13 +15,13 @@
 
 ReplayManager *g_ReplayManager;
 
-ZunResult ReplayManager::ValidateReplayData(const ReplayHeader *data, i32 fileSize)
+ZunResult ReplayManager::ValidateReplayData(const ReplayHeader *data, int32_t fileSize)
 {
-    u8 *checksumCursor;
-    u32 checksum;
-    u8 *obfuscateCursor;
-    u8 obfOffset;
-    i32 idx;
+    uint8_t *checksumCursor;
+    uint32_t checksum;
+    uint8_t *obfuscateCursor;
+    uint8_t obfOffset;
+    int32_t idx;
 
     if (data == NULL)
     {
@@ -29,15 +29,15 @@ ZunResult ReplayManager::ValidateReplayData(const ReplayHeader *data, i32 fileSi
     }
 
     /* "T6RP" magic bytes */
-    if (*(i32 *)data->magic != *(i32 *)"T6RP")
+    if (*(int32_t *)data->magic != *(int32_t *)"T6RP")
     {
         return ZUN_ERROR;
     }
 
     /* Deobfuscate the replay decryptedData */
-    obfuscateCursor = (u8 *)&data->rngValue3;
+    obfuscateCursor = (uint8_t *)&data->rngValue3;
     obfOffset = data->key;
-    for (idx = 0; idx < fileSize - (i32)offsetof(ReplayHeader, rngValue3); idx += 1, obfuscateCursor += 1)
+    for (idx = 0; idx < fileSize - (int32_t)offsetof(ReplayHeader, rngValue3); idx += 1, obfuscateCursor += 1)
     {
         *obfuscateCursor -= obfOffset;
         obfOffset += 7;
@@ -45,9 +45,9 @@ ZunResult ReplayManager::ValidateReplayData(const ReplayHeader *data, i32 fileSi
 
     /* Calculate the checksum */
     /* (0x3f000318 + key + sum(c for c in decryptedData)) % (2 ** 32) */
-    checksumCursor = (u8 *)&data->key;
+    checksumCursor = (uint8_t *)&data->key;
     checksum = 0x3f000318;
-    for (idx = 0; idx < fileSize - (i32)offsetof(ReplayHeader, key); idx += 1, checksumCursor += 1)
+    for (idx = 0; idx < fileSize - (int32_t)offsetof(ReplayHeader, key); idx += 1, checksumCursor += 1)
     {
         checksum += *checksumCursor;
     }
@@ -65,7 +65,7 @@ ZunResult ReplayManager::ValidateReplayData(const ReplayHeader *data, i32 fileSi
     return ZUN_SUCCESS;
 }
 
-ZunResult ReplayManager::RegisterChain(i32 isDemo, const char *replayFile)
+ZunResult ReplayManager::RegisterChain(int32_t isDemo, const char *replayFile)
 {
     ReplayManager *replayMgr;
 
@@ -133,7 +133,7 @@ ZunResult ReplayManager::RegisterChain(i32 isDemo, const char *replayFile)
 
 ChainCallbackResult ReplayManager::OnUpdate(ReplayManager *mgr)
 {
-    u16 inputs;
+    uint16_t inputs;
 
     if (!g_GameManager.isInMenu)
     {
@@ -205,7 +205,7 @@ ChainCallbackResult ReplayManager::OnDraw(ReplayManager *mgr)
     return CHAIN_CALLBACK_RESULT_CONTINUE;
 }
 
-inline StageReplayData *AllocateStageReplayData(i32 size)
+inline StageReplayData *AllocateStageReplayData(int32_t size)
 {
     return (StageReplayData *)std::malloc(size);
 }
@@ -224,7 +224,7 @@ ZunResult ReplayManager::AddedCallback(ReplayManager *mgr)
 {
     StageReplayData *stageReplayData;
     StageReplayData *oldStageReplayData;
-    i32 idx;
+    int32_t idx;
 
     mgr->frameId = 0;
     if (mgr->replayData == NULL)
@@ -272,7 +272,7 @@ ZunResult ReplayManager::AddedCallback(ReplayManager *mgr)
 
 ZunResult ReplayManager::AddedCallbackDemo(ReplayManager *mgr)
 {
-    i32 idx;
+    int32_t idx;
     StageReplayData *replayData;
 
     mgr->frameId = 0;
@@ -290,7 +290,7 @@ ZunResult ReplayManager::AddedCallbackDemo(ReplayManager *mgr)
             if (mgr->replayData->header->stageReplayDataOffsets[idx] != 0)
             {
                 mgr->replayData->stageReplayData[idx] =
-                    (StageReplayData *)(((u8 *)mgr->replayData->header) +
+                    (StageReplayData *)(((uint8_t *)mgr->replayData->header) +
                                         mgr->replayData->header->stageReplayDataOffsets[idx]);
             }
             else
@@ -359,16 +359,16 @@ void ReplayManager::SaveReplay(const char *replayPath, char *replayName)
 {
     ReplayManager *mgr;
     FILE *file;
-    const u8 *checksumCursor;
+    const uint8_t *checksumCursor;
     ReplayHeader replayCopy;
-    u8 *obfuscateCursor;
-    i32 obfStagePos;
-    u8 obfOffset;
-    u32 checksum;
-    i32 csumStagePos;
+    uint8_t *obfuscateCursor;
+    int32_t obfStagePos;
+    uint8_t obfOffset;
+    uint32_t checksum;
+    int32_t csumStagePos;
     size_t stageReplayPos;
-    f32 slowDown;
-    i32 stageIdx;
+    float slowDown;
+    int32_t stageIdx;
     std::time_t time;
     const std::tm *tm;
 
@@ -390,9 +390,9 @@ void ReplayManager::SaveReplay(const char *replayPath, char *replayName)
                 {
                     if (mgr->replayData->stageReplayData[stageIdx] != NULL)
                     {
-                        replayCopy.stageReplayDataOffsets[stageIdx] = (u32)stageReplayPos;
-                        stageReplayPos += (size_t)((u8 *)mgr->replayInputStageBookmarks[stageIdx] -
-                                                   (u8 *)mgr->replayData->stageReplayData[stageIdx]);
+                        replayCopy.stageReplayDataOffsets[stageIdx] = (uint32_t)stageReplayPos;
+                        stageReplayPos += (size_t)((uint8_t *)mgr->replayInputStageBookmarks[stageIdx] -
+                                                   (uint8_t *)mgr->replayData->stageReplayData[stageIdx]);
                     }
                 }
                 utils::DebugPrint2("%s write ...\n", replayPath);
@@ -418,7 +418,7 @@ void ReplayManager::SaveReplay(const char *replayPath, char *replayName)
                 replayCopy.rngValue2 = g_Rng.GetRandomU16InRange(256);
 
                 // Calculate the checksum.
-                checksumCursor = (u8 *)&replayCopy.key;
+                checksumCursor = (uint8_t *)&replayCopy.key;
                 checksum = 0x3f000318;
                 for (stageIdx = 0; stageIdx < sizeof(ReplayHeader) - offsetof(ReplayHeader, key);
                      stageIdx += 1, checksumCursor += 1)
@@ -429,9 +429,9 @@ void ReplayManager::SaveReplay(const char *replayPath, char *replayName)
                 {
                     if (mgr->replayData->stageReplayData[stageIdx] != NULL)
                     {
-                        checksumCursor = (u8 *)mgr->replayData->stageReplayData[stageIdx];
-                        for (csumStagePos = 0; csumStagePos < ((iptr)mgr->replayInputStageBookmarks[stageIdx]) -
-                                                                  ((iptr)mgr->replayData->stageReplayData[stageIdx]);
+                        checksumCursor = (uint8_t *)mgr->replayData->stageReplayData[stageIdx];
+                        for (csumStagePos = 0; csumStagePos < ((intptr_t)mgr->replayInputStageBookmarks[stageIdx]) -
+                                                                  ((intptr_t)mgr->replayData->stageReplayData[stageIdx]);
                              csumStagePos += 1, checksumCursor += 1)
                         {
                             checksum += *checksumCursor;
@@ -441,7 +441,7 @@ void ReplayManager::SaveReplay(const char *replayPath, char *replayName)
                 replayCopy.checksum = checksum;
 
                 // Obfuscate the data.
-                obfuscateCursor = (u8 *)&replayCopy.rngValue3;
+                obfuscateCursor = (uint8_t *)&replayCopy.rngValue3;
                 obfOffset = replayCopy.key;
                 for (stageIdx = 0; stageIdx < sizeof(ReplayHeader) - offsetof(ReplayHeader, rngValue3);
                      stageIdx += 1, obfuscateCursor += 1)
@@ -453,9 +453,9 @@ void ReplayManager::SaveReplay(const char *replayPath, char *replayName)
                 {
                     if (mgr->replayData->stageReplayData[stageIdx] != NULL)
                     {
-                        obfuscateCursor = (u8 *)mgr->replayData->stageReplayData[stageIdx];
-                        for (obfStagePos = 0; obfStagePos < ((iptr)mgr->replayInputStageBookmarks[stageIdx]) -
-                                                                ((iptr)mgr->replayData->stageReplayData[stageIdx]);
+                        obfuscateCursor = (uint8_t *)mgr->replayData->stageReplayData[stageIdx];
+                        for (obfStagePos = 0; obfStagePos < ((intptr_t)mgr->replayInputStageBookmarks[stageIdx]) -
+                                                                ((intptr_t)mgr->replayData->stageReplayData[stageIdx]);
                              obfStagePos += 1, obfuscateCursor += 1)
                         {
                             *obfuscateCursor += obfOffset;
@@ -472,8 +472,8 @@ void ReplayManager::SaveReplay(const char *replayPath, char *replayName)
                     if (mgr->replayData->stageReplayData[stageIdx] != NULL)
                     {
                         std::fwrite(mgr->replayData->stageReplayData[stageIdx], 1,
-                                    ((iptr)mgr->replayInputStageBookmarks[stageIdx]) -
-                                        ((iptr)mgr->replayData->stageReplayData[stageIdx]),
+                                    ((intptr_t)mgr->replayInputStageBookmarks[stageIdx]) -
+                                        ((intptr_t)mgr->replayData->stageReplayData[stageIdx]),
                                     file);
                     }
                 }
@@ -483,8 +483,8 @@ void ReplayManager::SaveReplay(const char *replayPath, char *replayName)
             {
                 if (g_ReplayManager->replayData->stageReplayData[stageIdx] != NULL)
                 {
-                    utils::DebugPrint2("Replay Size %d\n", ((iptr)mgr->replayInputStageBookmarks[stageIdx]) -
-                                                               ((iptr)mgr->replayData->stageReplayData[stageIdx]));
+                    utils::DebugPrint2("Replay Size %d\n", ((intptr_t)mgr->replayInputStageBookmarks[stageIdx]) -
+                                                               ((intptr_t)mgr->replayData->stageReplayData[stageIdx]));
                     ReleaseStageReplayData(g_ReplayManager->replayData->stageReplayData[stageIdx]);
                 }
             }

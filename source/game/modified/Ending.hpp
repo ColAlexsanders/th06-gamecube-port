@@ -4,7 +4,7 @@
 #include "Chain.hpp"
 #include "ZunResult.hpp"
 #include "ZunTimer.hpp"
-#include "inttypes.hpp"
+#include <stdint.h>
 
 enum EndingFadeType
 {
@@ -56,7 +56,7 @@ struct Ending
     static ZunResult AddedCallback(Ending *ending);
     static ZunResult DeletedCallback(Ending *ending);
 
-    i32 ReadEndFileParameter();
+    int32_t ReadEndFileParameter();
 
     ZunResult ParseEndFile();
 
@@ -66,23 +66,23 @@ struct Ending
     ChainElem *calcChain;
     ChainElem *drawChain;
     ZunVec2 backgroundPos;
-    f32 backgroundScrollSpeed;
+    float backgroundScrollSpeed;
     AnmVm sprites[16];
     char *endFileData;
     bool hasSeenEnding;
     ZunTimer timer1;
     ZunTimer timer2;
     ZunTimer timer3;
-    i32 minWaitResetFrames;
-    i32 minWaitFrames;
-    i32 line2Delay;
-    i32 topLineDelay;
-    i32 unk_1150;
-    i32 timesFileParsed;
+    int32_t minWaitResetFrames;
+    int32_t minWaitFrames;
+    int32_t line2Delay;
+    int32_t topLineDelay;
+    int32_t unk_1150;
+    int32_t timesFileParsed;
     ZunColor textColor;
     ZunColor endingFadeColor;
-    i32 timeFading;
-    i32 fadeFrames;
+    int32_t timeFading;
+    int32_t fadeFrames;
     EndingFadeType fadeType;
     char *endFileDataPtr;
 };

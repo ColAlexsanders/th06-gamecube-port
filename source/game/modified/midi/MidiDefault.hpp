@@ -1,7 +1,7 @@
 #pragma once
 
 #include "../ZunResult.hpp"
-#include "../inttypes.hpp"
+#include <stdint.h>
 
 // The MIDI interface used if a specific platform MIDI API is not supported
 // Obviously can't do much, but something needs to be linked
@@ -13,9 +13,9 @@ struct MidiDevice
     ~MidiDevice();
 
     ZunResult Close();
-    bool OpenDevice(u32 uDeviceId);
-    bool SendShortMsg(u8 midiStatus, u8 firstByte, u8 secondByte);
-    bool SendLongMsg(const u8 *buf, u32 len);
+    bool OpenDevice(uint32_t uDeviceId);
+    bool SendShortMsg(uint8_t midiStatus, uint8_t firstByte, uint8_t secondByte);
+    bool SendLongMsg(const uint8_t *buf, uint32_t len);
 
   private:
     bool printedWarning;

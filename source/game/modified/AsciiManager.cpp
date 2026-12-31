@@ -30,7 +30,7 @@ ChainCallbackResult AsciiManager::OnUpdate(AsciiManager *mgr)
     if (!g_GameManager.isInGameMenu && !g_GameManager.isInRetryMenu)
     {
         AsciiManagerPopup *curPopup = &mgr->popups[0];
-        i32 i = 0;
+        int32_t i = 0;
         for (; i < ARRAY_SIZE_SIGNED(mgr->popups); i++, curPopup++)
         {
             if (!curPopup->inUse)
@@ -122,10 +122,6 @@ ZunResult AsciiManager::AddedCallback(AsciiManager *s)
     {
         return ZUN_ERROR;
     }
-    if (g_AnmManager->LoadAnm(ANM_FILE_CAPTURE, "data/capture.anm", ANM_OFFSET_CAPTURE) != ZUN_SUCCESS)
-    {
-        return ZUN_ERROR;
-    }
     s->InitializeVms();
     return ZUN_SUCCESS;
 }
@@ -156,7 +152,6 @@ ZunResult AsciiManager::DeletedCallback(AsciiManager *s)
 {
     g_AnmManager->ReleaseAnm(ANM_FILE_ASCII);
     g_AnmManager->ReleaseAnm(ANM_FILE_ASCIIS);
-    g_AnmManager->ReleaseAnm(ANM_FILE_CAPTURE);
     return ZUN_SUCCESS;
 }
 
@@ -208,14 +203,14 @@ void AsciiManager::AddFormatText(const ZunVec3 *position, const char *fmt, ...)
 
 void AsciiManager::DrawStrings(void)
 {
-    i32 padding_1;
-    i32 padding_2;
-    i32 padding_3;
-    i32 i;
+    int32_t padding_1;
+    int32_t padding_2;
+    int32_t padding_3;
+    int32_t i;
     bool guiString;
-    f32 charWidth;
+    float charWidth;
     AsciiManagerString *string;
-    u8 *text;
+    uint8_t *text;
 
     guiString = true;
     string = this->strings;
@@ -224,7 +219,7 @@ void AsciiManager::DrawStrings(void)
     for (i = 0; i < this->numStrings; i++, string++)
     {
         this->vm0.pos = string->position;
-        text = (u8 *)string->text;
+        text = (uint8_t *)string->text;
         this->vm0.scaleX = string->scale.x;
         this->vm0.scaleY = string->scale.y;
         charWidth = 14 * string->scale.x;
@@ -280,10 +275,10 @@ void AsciiManager::DrawStrings(void)
     }
 }
 
-void AsciiManager::CreatePopup1(const ZunVec3 *position, i32 value, ZunColor color)
+void AsciiManager::CreatePopup1(const ZunVec3 *position, int32_t value, ZunColor color)
 {
     AsciiManagerPopup *popup;
-    i32 characterCount;
+    int32_t characterCount;
 
     if (this->nextPopupIndex1 >= (ARRAY_SIZE_SIGNED(this->popups) - 3))
     {
@@ -321,10 +316,10 @@ void AsciiManager::CreatePopup1(const ZunVec3 *position, i32 value, ZunColor col
     this->nextPopupIndex1++;
 }
 
-void AsciiManager::CreatePopup2(const ZunVec3 *position, i32 value, ZunColor color)
+void AsciiManager::CreatePopup2(const ZunVec3 *position, int32_t value, ZunColor color)
 {
     AsciiManagerPopup *popup;
-    i32 characterCount;
+    int32_t characterCount;
 
     if (this->nextPopupIndex2 >= 3)
     {
@@ -387,9 +382,9 @@ enum UpdateGameMenuState
 #define GAME_MENU_SPRITES_COUNT_QUIT 3
 #define GAME_MENU_SPRITES_END_QUIT (GAME_MENU_SPRITES_START_QUIT + GAME_MENU_SPRITES_COUNT_QUIT)
 
-i32 StageMenu::OnUpdateGameMenu()
+int32_t StageMenu::OnUpdateGameMenu()
 {
-    i32 vmIdx;
+    int32_t vmIdx;
 
     if (WAS_PRESSED(TH_BUTTON_MENU))
     {
@@ -402,7 +397,6 @@ i32 StageMenu::OnUpdateGameMenu()
             }
         }
         this->numFrames = 0;
-        this->menuBackground.pendingInterrupt = 1;
     }
     if (WAS_PRESSED(TH_BUTTON_Q))
     {
@@ -429,14 +423,6 @@ i32 StageMenu::OnUpdateGameMenu()
         }
         this->curState++;
         this->numFrames = 0;
-        if (g_Supervisor.lockableBackbuffer)
-        {
-            g_AnmManager->RequestScreenshot();
-            g_AnmManager->SetAndExecuteScriptIdx(&this->menuBackground, ANM_SCRIPT_CAPTURE_PAUSE_BG);
-            this->menuBackground.pos.x = GAME_REGION_LEFT;
-            this->menuBackground.pos.y = GAME_REGION_TOP;
-            this->menuBackground.pos.z = 0.0f;
-        }
     case GAME_MENU_PAUSE_CURSOR_UNPAUSE:
         this->menuSprites[GAME_MENU_SPRITE_CURSOR_UNPAUSE].color = TH06_COLOR_LIGHT_RED;
         this->menuSprites[GAME_MENU_SPRITE_CURSOR_QUIT].color = TH06_COLOR_SET_ALPHA(TH06_COLOR_GREY, 0x80);
@@ -460,7 +446,6 @@ i32 StageMenu::OnUpdateGameMenu()
                 }
                 this->curState = GAME_MENU_PAUSE_SELECTED_UNPAUSE;
                 this->numFrames = 0;
-                this->menuBackground.pendingInterrupt = 1;
             }
         }
         break;
@@ -578,17 +563,13 @@ i32 StageMenu::OnUpdateGameMenu()
     {
         g_AnmManager->ExecuteScript(&this->menuSprites[vmIdx]);
     }
-    if (g_Supervisor.lockableBackbuffer)
-    {
-        g_AnmManager->ExecuteScript(&this->menuBackground);
-    }
     this->numFrames++;
     return 0;
 }
 
 void StageMenu::OnDrawGameMenu()
 {
-    i32 vmIdx;
+    int32_t vmIdx;
 
     if (g_GameManager.isInGameMenu)
     {
@@ -598,12 +579,6 @@ void StageMenu::OnDrawGameMenu()
         g_Supervisor.viewport.height = g_GameManager.arcadeRegionSize.y;
         g_AnmManager->SetProjectionMode(PROJECTION_MODE_PERSPECTIVE);
         g_Supervisor.viewport.Set();
-        if (g_Supervisor.lockableBackbuffer && this->curState != GAME_MENU_PAUSE_OPENING)
-        {
-            AnmVm menuBackground = this->menuBackground;
-            menuBackground.flags.zWriteDisable = 1;
-            g_AnmManager->DrawNoRotation(&menuBackground);
-        }
         for (vmIdx = 0; vmIdx < ARRAY_SIZE_SIGNED(this->menuSprites); vmIdx++)
         {
             if (this->menuSprites[vmIdx].flags.isVisible)
@@ -635,9 +610,9 @@ enum RetryGameMenuState
 #define RETRY_MENU_SPRITES_COUNT 4
 #define RETRY_MENU_SPRITES_END (RETRY_MENU_SPRITES_START + RETRY_MENU_SPRITES_COUNT)
 
-i32 StageMenu::OnUpdateRetryMenu()
+int32_t StageMenu::OnUpdateRetryMenu()
 {
-    i32 idx;
+    int32_t idx;
 
     if (g_GameManager.isInPracticeMode)
     {
@@ -677,14 +652,6 @@ i32 StageMenu::OnUpdateRetryMenu()
                 }
                 this->menuSprites[idx].pendingInterrupt = 1;
             }
-            if (g_Supervisor.lockableBackbuffer)
-            {
-                g_AnmManager->RequestScreenshot();
-                g_AnmManager->SetAndExecuteScriptIdx(&this->menuBackground, ANM_SCRIPT_CAPTURE_PAUSE_BG);
-                this->menuBackground.pos.x = GAME_REGION_LEFT;
-                this->menuBackground.pos.y = GAME_REGION_TOP;
-                this->menuBackground.pos.z = 0.0f;
-            }
         }
         if (this->numFrames > 8)
             break;
@@ -712,7 +679,6 @@ i32 StageMenu::OnUpdateRetryMenu()
                     this->menuSprites[idx].pendingInterrupt = 2;
                 }
                 this->curState = RETRY_MENU_SELECTED_YES;
-                this->menuBackground.pendingInterrupt = 1;
                 this->numFrames = 0;
             }
         }
@@ -791,10 +757,6 @@ i32 StageMenu::OnUpdateRetryMenu()
     {
         g_AnmManager->ExecuteScript(&this->menuSprites[idx]);
     }
-    if (g_Supervisor.lockableBackbuffer)
-    {
-        g_AnmManager->ExecuteScript(&this->menuBackground);
-    }
     this->numFrames++;
     return 0;
 }
@@ -812,10 +774,6 @@ void StageMenu::OnDrawRetryMenu()
         g_AnmManager->SetProjectionMode(PROJECTION_MODE_PERSPECTIVE);
         g_Supervisor.viewport.Set();
         //        g_Supervisor.d3dDevice->SetViewport(&g_Supervisor.viewport);
-        if (g_Supervisor.lockableBackbuffer && (this->curState != RETRY_MENU_OPENING || this->numFrames > 2))
-        {
-            g_AnmManager->DrawNoRotation(&this->menuBackground);
-        }
         if (this->curState == RETRY_MENU_CURSOR_YES || this->curState == RETRY_MENU_CURSOR_NO)
         {
             this->menuSprites[RETRY_MENU_SPRITE_RETRIES_NUMBER] = this->menuSprites[RETRY_MENU_SPRITE_RETRIES_LABEL];
@@ -839,10 +797,10 @@ void StageMenu::OnDrawRetryMenu()
 
 void AsciiManager::DrawPopupsWithHwVertexProcessing()
 {
-    const u8 *currentDigit;
+    const uint8_t *currentDigit;
     const AsciiManagerPopup *currentPopup;
-    i32 i;
-    i32 j;
+    int32_t i;
+    int32_t j;
 
     currentPopup = this->popups;
     g_Supervisor.viewport.x = g_GameManager.arcadeRegionTopLeftPos.x;
@@ -863,7 +821,7 @@ void AsciiManager::DrawPopupsWithHwVertexProcessing()
         this->vm1.pos.y = currentPopup->position.y;
         this->vm1.color = currentPopup->color;
 
-        currentDigit = (u8 *)currentPopup->digits + currentPopup->characterCount - 1;
+        currentDigit = (uint8_t *)currentPopup->digits + currentPopup->characterCount - 1;
         for (j = currentPopup->characterCount; 0 < j; j--)
         {
             this->vm1.sprite = g_AnmManager->sprites + *currentDigit;
@@ -890,10 +848,10 @@ void AsciiManager::DrawPopupsWithHwVertexProcessing()
 
 void AsciiManager::DrawPopupsWithoutHwVertexProcessing()
 {
-    const u8 *currentDigit;
+    const uint8_t *currentDigit;
     const AsciiManagerPopup *currentPopup;
-    i32 i;
-    i32 j;
+    int32_t i;
+    int32_t j;
 
     currentPopup = this->popups;
     g_Supervisor.viewport.x = g_GameManager.arcadeRegionTopLeftPos.x;
@@ -914,7 +872,7 @@ void AsciiManager::DrawPopupsWithoutHwVertexProcessing()
         this->vm1.pos.y = currentPopup->position.y;
         this->vm1.color = currentPopup->color;
 
-        currentDigit = (u8 *)currentPopup->digits + currentPopup->characterCount - 1;
+        currentDigit = (uint8_t *)currentPopup->digits + currentPopup->characterCount - 1;
         for (j = currentPopup->characterCount; 0 < j; j--)
         {
             this->vm1.sprite = g_AnmManager->sprites + *currentDigit;

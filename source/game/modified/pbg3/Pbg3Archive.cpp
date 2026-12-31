@@ -15,7 +15,7 @@ Pbg3Archive::Pbg3Archive()
     this->unk = NULL;
 }
 
-i32 Pbg3Archive::ParseHeader()
+int32_t Pbg3Archive::ParseHeader()
 {
     if (this->parser->ReadMagic() != 0x33474250)
     {
@@ -50,7 +50,7 @@ i32 Pbg3Archive::ParseHeader()
         return false;
     }
 
-    for (u32 idx = 0; idx < this->numOfEntries; idx += 1)
+    for (uint32_t idx = 0; idx < this->numOfEntries; idx += 1)
     {
         this->entries[idx].unk2 = this->parser->ReadVarInt();
         this->entries[idx].unk1 = this->parser->ReadVarInt();
@@ -77,7 +77,7 @@ i32 Pbg3Archive::ParseHeader()
     return true;
 }
 
-i32 Pbg3Archive::Release()
+int32_t Pbg3Archive::Release()
 {
     this->fileTableOffset = 0;
     this->numOfEntries = 0;
@@ -95,12 +95,12 @@ i32 Pbg3Archive::Release()
     return true;
 }
 
-i32 Pbg3Archive::FindEntry(const char *path)
+int32_t Pbg3Archive::FindEntry(const char *path)
 {
-    for (u32 entryIdx = 0; entryIdx < this->numOfEntries; entryIdx += 1)
+    for (uint32_t entryIdx = 0; entryIdx < this->numOfEntries; entryIdx += 1)
     {
         char *entryFilename = this->entries[entryIdx].filename;
-        i32 res = std::strcmp(path, entryFilename);
+        int32_t res = std::strcmp(path, entryFilename);
         if (res == 0)
         {
             return entryIdx;
@@ -109,7 +109,7 @@ i32 Pbg3Archive::FindEntry(const char *path)
     return -1;
 }
 
-u32 Pbg3Archive::GetEntrySize(u32 entryIdx)
+uint32_t Pbg3Archive::GetEntrySize(uint32_t entryIdx)
 {
     if (entryIdx >= this->numOfEntries)
     {
@@ -119,7 +119,7 @@ u32 Pbg3Archive::GetEntrySize(u32 entryIdx)
     return this->entries[entryIdx].uncompressedSize;
 }
 
-u8 *Pbg3Archive::ReadEntryRaw(u32 *outSize, u32 *outChecksum, i32 entryIdx)
+uint8_t *Pbg3Archive::ReadEntryRaw(uint32_t *outSize, uint32_t *outChecksum, int32_t entryIdx)
 {
     if (this->parser == NULL)
     {
@@ -138,7 +138,7 @@ u8 *Pbg3Archive::ReadEntryRaw(u32 *outSize, u32 *outChecksum, i32 entryIdx)
     if (!this->parser->SeekToOffset(this->entries[entryIdx].dataOffset))
         return NULL;
 
-    u32 size;
+    uint32_t size;
     if (entryIdx == this->numOfEntries - 1)
     {
         size = this->fileTableOffset - this->entries[entryIdx].dataOffset;
@@ -148,7 +148,7 @@ u8 *Pbg3Archive::ReadEntryRaw(u32 *outSize, u32 *outChecksum, i32 entryIdx)
         size = this->entries[entryIdx + 1].dataOffset - this->entries[entryIdx].dataOffset;
     }
 
-    u8 *data = (u8 *)malloc(size);
+    uint8_t *data = (uint8_t *)malloc(size);
     if (data == NULL)
         return NULL;
 
@@ -168,7 +168,7 @@ Pbg3Archive::~Pbg3Archive()
     this->Release();
 }
 
-i32 Pbg3Archive::Load(const char *path)
+int32_t Pbg3Archive::Load(const char *path)
 {
     if (!this->Release())
     {
@@ -214,7 +214,7 @@ i32 Pbg3Archive::Load(const char *path)
     if (inBitMask == 0x80)                                                                                             \
     {                                                                                                                  \
         currByte = *inCursor;                                                                                          \
-        if (inCursor - rawData >= (i32)size)                                                                           \
+        if (inCursor - rawData >= (int32_t)size)                                                                           \
         {                                                                                                              \
             currByte = 0;                                                                                              \
         }                                                                                                              \
@@ -244,20 +244,20 @@ i32 Pbg3Archive::Load(const char *path)
         DEC_NEXT_BIT();                                                                                                \
     }
 
-u8 *Pbg3Archive::ReadDecompressEntry(u32 entryIdx, const char *filename)
+uint8_t *Pbg3Archive::ReadDecompressEntry(uint32_t entryIdx, const char *filename)
 {
     if (entryIdx >= this->numOfEntries || this->parser == NULL)
         return NULL;
 
-    u32 size = this->GetEntrySize(entryIdx);
-    u8 *out = (u8 *)malloc(size);
+    uint32_t size = this->GetEntrySize(entryIdx);
+    uint8_t *out = (uint8_t *)malloc(size);
     if (out == NULL)
         return NULL;
 
-    u8 *outCursor = out;
+    uint8_t *outCursor = out;
 
-    u32 expectedCsum;
-    u8 *rawData = this->ReadEntryRaw(&size, &expectedCsum, entryIdx);
+    uint32_t expectedCsum;
+    uint8_t *rawData = this->ReadEntryRaw(&size, &expectedCsum, entryIdx);
 
     if (rawData == NULL)
     {
@@ -269,24 +269,24 @@ u8 *Pbg3Archive::ReadDecompressEntry(u32 entryIdx, const char *filename)
         return NULL;
     }
 
-    u8 *inCursor = rawData;
-    u8 inBitMask = 0x80;
-    u32 checksum = 0;
-    u32 dictHead = 1;
+    uint8_t *inCursor = rawData;
+    uint8_t inBitMask = 0x80;
+    uint32_t checksum = 0;
+    uint32_t dictHead = 1;
 
-    u8 dict[LZSS_DICTSIZE];
+    uint8_t dict[LZSS_DICTSIZE];
 
     // Memset doesn't produce matching assembly
-    for (i32 i = 0; i < LZSS_DICTSIZE; i++)
+    for (int32_t i = 0; i < LZSS_DICTSIZE; i++)
     {
         dict[i] = 0;
     }
 
-    u32 currByte;
-    u32 inBits;
-    u32 outBitMask;
-    u32 matchOffset;
-    u32 opcode;
+    uint32_t currByte;
+    uint32_t inBits;
+    uint32_t outBitMask;
+    uint32_t matchOffset;
+    uint32_t opcode;
 
     for (;;)
     {
@@ -311,9 +311,9 @@ u8 *Pbg3Archive::ReadDecompressEntry(u32 entryIdx, const char *filename)
 
             DEC_READ_BITS(4);
 
-            for (i32 i = 0; i <= (i32)inBits + 2; i++)
+            for (int32_t i = 0; i <= (int32_t)inBits + 2; i++)
             {
-                u32 c = dict[(matchOffset + i) & LZSS_DICTSIZE_MASK];
+                uint32_t c = dict[(matchOffset + i) & LZSS_DICTSIZE_MASK];
                 DEC_WRITE_BYTE(c);
             }
         }

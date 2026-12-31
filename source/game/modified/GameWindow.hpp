@@ -3,7 +3,7 @@
 #include "ZunResult.hpp"
 #include "graphics/GfxInterface.hpp"
 
-#include "inttypes.hpp"
+#include <stdint.h>
 
 // The internal resolution EoSD uses. 640x480. I can't think of any reason anyone sane
 //   would want to change this
@@ -30,17 +30,17 @@
 #if (GAME_WINDOW_WIDTH_REAL * 3) > (GAME_WINDOW_HEIGHT_REAL * 4)
 #undef VIEWPORT_WIDTH
 #undef VIEWPORT_OFF_X
-#define VIEWPORT_WIDTH ((u32)((GAME_WINDOW_HEIGHT_REAL / 3.0f) * 4.0f))
+#define VIEWPORT_WIDTH ((uint32_t)((GAME_WINDOW_HEIGHT_REAL / 3.0f) * 4.0f))
 #define VIEWPORT_OFF_X ((GAME_WINDOW_WIDTH_REAL - VIEWPORT_WIDTH) / 2)
 #elif (GAME_WINDOW_WIDTH_REAL * 3) < (GAME_WINDOW_HEIGHT_REAL * 4)
 #undef VIEWPORT_HEIGHT
 #undef VIEWPORT_OFF_Y
-#define VIEWPORT_HEIGHT ((u32)((GAME_WINDOW_WIDTH_REAL / 4.0f) * 3.0f))
+#define VIEWPORT_HEIGHT ((uint32_t)((GAME_WINDOW_WIDTH_REAL / 4.0f) * 3.0f))
 #define VIEWPORT_OFF_Y ((GAME_WINDOW_HEIGHT_REAL - VIEWPORT_HEIGHT) / 2)
 #endif
 
-#define WIDTH_RESOLUTION_SCALE (((f32)VIEWPORT_WIDTH) / GAME_WINDOW_WIDTH)
-#define HEIGHT_RESOLUTION_SCALE (((f32)VIEWPORT_HEIGHT) / GAME_WINDOW_HEIGHT)
+#define WIDTH_RESOLUTION_SCALE (((float)VIEWPORT_WIDTH) / GAME_WINDOW_WIDTH)
+#define HEIGHT_RESOLUTION_SCALE (((float)VIEWPORT_HEIGHT) / GAME_WINDOW_HEIGHT)
 
 enum RenderResult
 {
@@ -58,17 +58,17 @@ struct GameWindow
     static ZunResult InitD3dRendering();
     static void InitD3dDevice();
 
-    i32 isAppClosing;
-    i32 lastActiveAppValue;
-    i32 isAppActive;
-    u8 curFrame;
-    i32 screenSaveActive;
-    i32 lowPowerActive;
-    i32 powerOffActive;
-    u32 renderBackendIndex;
+    int32_t isAppClosing;
+    int32_t lastActiveAppValue;
+    int32_t isAppActive;
+    uint8_t curFrame;
+    int32_t screenSaveActive;
+    int32_t lowPowerActive;
+    int32_t powerOffActive;
+    uint32_t renderBackendIndex;
 };
 
 extern GameWindow g_GameWindow;
-extern i32 g_TickCountToEffectiveFramerate;
+extern int32_t g_TickCountToEffectiveFramerate;
 extern double g_LastFrameTime;
 extern GfxInterface *g_GfxBackend;

@@ -9,7 +9,7 @@
 #include "ZunMath.hpp"
 #include "ZunResult.hpp"
 #include "ZunTimer.hpp"
-#include "inttypes.hpp"
+#include <stdint.h>
 
 #define TEXT_RIGHT_ARROW 0x7f
 
@@ -21,9 +21,9 @@ struct AsciiManagerString
     ZunVec2 scale;
     // If true, we are drawing the currently selected element of the MainMenu
     // class.
-    u32 isSelected;
+    uint32_t isSelected;
     // If true, we are drawing an element of the Gui class.
-    u32 isGui;
+    uint32_t isGui;
 };
 
 struct AsciiManagerPopup
@@ -32,13 +32,13 @@ struct AsciiManagerPopup
     ZunVec3 position;
     ZunColor color;
     ZunTimer timer;
-    u8 inUse;
-    u8 characterCount;
+    uint8_t inUse;
+    uint8_t characterCount;
 };
 
 struct WeirdPadding
 {
-    u32 unk;
+    uint32_t unk;
 };
 
 // The AsciiManager is responsible for drawing various textual elements on the
@@ -68,8 +68,8 @@ struct AsciiManager
 
     void AddString(const ZunVec3 *position, const char *text);
     void AddFormatText(const ZunVec3 *position, const char *fmt, ...);
-    void CreatePopup1(const ZunVec3 *position, i32 value, ZunColor color);
-    void CreatePopup2(const ZunVec3 *position, i32 value, ZunColor color);
+    void CreatePopup1(const ZunVec3 *position, int32_t value, ZunColor color);
+    void CreatePopup2(const ZunVec3 *position, int32_t value, ZunColor color);
 
     void SetColor(ZunColor color)
     {
@@ -79,16 +79,16 @@ struct AsciiManager
     AnmVm vm0;
     AnmVm vm1;
     AsciiManagerString strings[256];
-    i32 numStrings;
+    int32_t numStrings;
     ZunColor color;
     ZunVec2 scale;
     // If true, we are drawing an element of the Gui class.
-    u32 isGui;
+    uint32_t isGui;
     // If true, we are drawing the currently selected element of the MainMenu
     // class.
     bool isSelected;
-    i32 nextPopupIndex1;
-    i32 nextPopupIndex2;
+    int32_t nextPopupIndex1;
+    int32_t nextPopupIndex2;
     // Seems unused
     WeirdPadding unk3;
     // Menu that shows up when the player presses the menu button while in-game.

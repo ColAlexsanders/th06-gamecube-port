@@ -18,9 +18,9 @@ extern const BombData g_BombData[4] = {
 
 void BombData::BombReimuACalc(Player *player)
 {
-    i32 i;
-    f32 vecLength;
-    i32 bombIdx;
+    int32_t i;
+    float vecLength;
+    int32_t bombIdx;
     ZunVec3 bombPivot;
     AnmVm *bombSprite;
     ZunVec2 angle;
@@ -182,7 +182,7 @@ void BombData::BombReimuACalc(Player *player)
 
 void BombData::BombReimuADraw(Player *player)
 {
-    i32 idx;
+    int32_t idx;
     AnmVm *bombSprite;
 
     BombData::DarkenViewport(player);
@@ -221,8 +221,8 @@ void BombData::BombReimuADraw(Player *player)
 void BombData::DarkenViewport(Player *player)
 {
     ZunRect viewport;
-    f32 darkeningTimeLeft;
-    i32 darknessLevel; // Controls alpha level of black rectangle drawn over view
+    float darkeningTimeLeft;
+    int32_t darknessLevel; // Controls alpha level of black rectangle drawn over view
 
     viewport.left = 32.0f;
     viewport.top = 16.0f;
@@ -232,12 +232,12 @@ void BombData::DarkenViewport(Player *player)
     if (player->bombInfo.timer < 60)
     {
         darkeningTimeLeft = (player->bombInfo.timer.AsFramesFloat() * 176.0f) / 60.0f;
-        darknessLevel = darkeningTimeLeft >= 176.0f ? 176 : (i32)darkeningTimeLeft;
+        darknessLevel = darkeningTimeLeft >= 176.0f ? 176 : (int32_t)darkeningTimeLeft;
     }
     else if (player->bombInfo.timer >= player->bombInfo.duration + -60)
     {
         darkeningTimeLeft = ((player->bombInfo.duration - player->bombInfo.timer.AsFramesFloat()) * 176.0f) / 60.0f;
-        darknessLevel = darkeningTimeLeft < 0.0f ? 0 : (i32)darkeningTimeLeft;
+        darknessLevel = darkeningTimeLeft < 0.0f ? 0 : (int32_t)darkeningTimeLeft;
     }
     else
     {
@@ -250,7 +250,7 @@ void BombData::DarkenViewport(Player *player)
 void BombData::BombReimuBCalc(Player *player)
 {
     AnmVm *bombSprite;
-    i32 i;
+    int32_t i;
     ZunVec3 unusedVector;
 
     if (player->bombInfo.timer >= player->bombInfo.duration)
@@ -329,7 +329,7 @@ void BombData::BombReimuBCalc(Player *player)
 void BombData::BombReimuBDraw(Player *player)
 {
     AnmVm *bombSprite;
-    i32 i;
+    int32_t i;
 
     BombData::DarkenViewport(player);
     bombSprite = player->bombInfo.sprites[0];
@@ -346,10 +346,10 @@ void BombData::BombReimuBDraw(Player *player)
 void BombData::BombMarisaACalc(Player *player)
 {
 
-    f32 starAngle;
-    i32 unused[3];
+    float starAngle;
+    int32_t unused[3];
     AnmVm *starSprite;
-    i32 i;
+    int32_t i;
 
     if (player->bombInfo.timer >= player->bombInfo.duration)
     {
@@ -413,7 +413,7 @@ void BombData::BombMarisaADraw(Player *player)
 {
 
     AnmVm *bombSprite;
-    i32 idx;
+    int32_t idx;
 
     BombData::DarkenViewport(player);
     bombSprite = &player->bombInfo.sprites[0][0];
@@ -455,7 +455,7 @@ void BombData::BombMarisaADraw(Player *player)
 void BombData::BombMarisaBCalc(Player *player)
 {
     AnmVm *bombSprite;
-    i32 i;
+    int32_t i;
 
     if (player->bombInfo.timer >= player->bombInfo.duration)
     {
@@ -519,8 +519,8 @@ void BombData::BombMarisaBCalc(Player *player)
 void BombData::BombMarisaBDraw(Player *player)
 {
     AnmVm *bombSprite;
-    i32 i;
-    f32 spriteAngle;
+    int32_t i;
+    float spriteAngle;
 
     BombData::DarkenViewport(player);
     bombSprite = player->bombInfo.sprites[0];

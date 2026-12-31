@@ -43,7 +43,11 @@ Supports asset embedding into the binary via bin2s (in makefile dw), making the 
 ## Known limitations
 - Nothing renders yet (video/GX layer is stubbed).
 - Fonts and audio are stubbed; text and sound don't work.
-- The desktop config editor under `source/game/modified/Config/` is not built and still contains SDL/SDL_ttf code.
 
 ## Repo-Specific Reference material
 - `progress.md` — dated devlog, SDL leftovers, implementation backlog
+
+## Proof of rendering
+
+![](./resources/splash_screen.png)
+

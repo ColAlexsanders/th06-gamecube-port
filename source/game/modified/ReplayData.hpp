@@ -1,46 +1,46 @@
 #pragma once
 
-#include "inttypes.hpp"
+#include <stdint.h>
 
 struct ReplayDataInput
 {
-    i32 frameNum;
-    u16 inputKey;
-    u16 padding;
+    int32_t frameNum;
+    uint16_t inputKey;
+    uint16_t padding;
 };
 
 struct StageReplayData
 {
-    i32 score;
-    i16 randomSeed;
-    i16 pointItemsCollected;
-    u8 power;
-    i8 livesRemaining;
-    i8 bombsRemaining;
-    u8 rank;
-    i8 powerItemCountForScore;
-    i8 padding[3];
+    int32_t score;
+    int16_t randomSeed;
+    int16_t pointItemsCollected;
+    uint8_t power;
+    int8_t livesRemaining;
+    int8_t bombsRemaining;
+    uint8_t rank;
+    int8_t powerItemCountForScore;
+    int8_t padding[3];
     ReplayDataInput replayInputs[53998];
 };
 
 struct ReplayHeader
 {
     char magic[4];
-    u16 version;
-    u8 shottypeChara;
-    u8 difficulty;
-    i32 checksum;
-    u8 rngValue1;
-    u8 rngValue2;
-    i8 key;
-    i8 rngValue3;
+    uint16_t version;
+    uint8_t shottypeChara;
+    uint8_t difficulty;
+    int32_t checksum;
+    uint8_t rngValue1;
+    uint8_t rngValue2;
+    int8_t key;
+    int8_t rngValue3;
     char date[9];
     char name[8];
-    i32 score;
-    f32 slowdownRate2;
-    f32 slowdownRate;
-    f32 slowdownRate3;
-    u32 stageReplayDataOffsets[7];
+    int32_t score;
+    float slowdownRate2;
+    float slowdownRate;
+    float slowdownRate3;
+    uint32_t stageReplayDataOffsets[7];
 };
 
 struct ReplayData

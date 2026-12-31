@@ -2,7 +2,7 @@
 
 #include "AnmVm.hpp"
 #include "ZunTimer.hpp"
-#include "inttypes.hpp"
+#include <stdint.h>
 
 // #include <d3dx8math.h>
 
@@ -25,23 +25,23 @@ struct Item
     ZunVec3 startPosition;
     ZunVec3 targetPosition;
     ZunTimer timer;
-    i8 itemType;
-    i8 isInUse;
-    i8 unk_142;
-    i8 state;
+    int8_t itemType;
+    int8_t isInUse;
+    int8_t unk_142;
+    int8_t state;
 };
 
 struct ItemManager
 {
     ItemManager();
-    void SpawnItem(const ZunVec3 *position, ItemType type, i32 state);
+    void SpawnItem(const ZunVec3 *position, ItemType type, int32_t state);
     void OnUpdate();
     void OnDraw();
     void RemoveAllItems();
 
     Item items[513];
-    i32 nextIndex;
-    u32 itemCount;
+    int32_t nextIndex;
+    uint32_t itemCount;
 };
 
 extern ItemManager g_ItemManager;

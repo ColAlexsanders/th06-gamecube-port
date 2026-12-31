@@ -3,7 +3,7 @@
 #include "AnmManager.hpp"
 #include "ZunColor.hpp"
 #include "ZunResult.hpp"
-#include "inttypes.hpp"
+#include <stdint.h>
 
 // #include <d3d8.h>
 
@@ -20,8 +20,8 @@ struct TextHelper
 {
     static ZunResult CreateTextBuffer();
     static void ReleaseTextBuffer();
-    static void RenderTextToTexture(i32 xPos, i32 yPos, i32 spriteWidth, i32 spriteHeight, i32 fontHeight,
-                                    i32 fontWidth, ZunColor textColor, ZunColor shadowColor, const char *string,
+    static void RenderTextToTexture(int32_t xPos, int32_t yPos, int32_t spriteWidth, int32_t spriteHeight, int32_t fontHeight,
+                                    int32_t fontWidth, ZunColor textColor, ZunColor shadowColor, const char *string,
                                     TextureData *outTexture);
 
     TextHelper();
@@ -30,16 +30,16 @@ struct TextHelper
     //    bool TryAllocateBuffer(i32 width, i32 height, D3DFORMAT format);
     //    FormatInfo *GetFormatInfo(D3DFORMAT format);
     //    bool ReleaseBuffer() const;
-    static bool InvertAlpha(i32 x, i32 y, i32 spriteWidth, i32 fontHeight);
+    static bool InvertAlpha(int32_t x, int32_t y, int32_t spriteWidth, int32_t fontHeight);
     //    bool CopyTextToSurface(IDirect3DSurface8 *outSurface);
 
     //    D3DFORMAT format;
-    i32 width;
-    i32 height;
-    u32 imageSizeInBytes;
-    i32 imageWidthInBytes;
+    int32_t width;
+    int32_t height;
+    uint32_t imageSizeInBytes;
+    int32_t imageWidthInBytes;
     //    HDC hdc;
     //    HGDIOBJ gdiObj;
     //    HGDIOBJ gdiObj2;
-    u8 *buffer;
+    uint8_t *buffer;
 };

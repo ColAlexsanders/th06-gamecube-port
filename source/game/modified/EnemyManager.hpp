@@ -4,15 +4,15 @@
 #include "EclManager.hpp"
 #include "Enemy.hpp"
 #include "ZunResult.hpp"
-#include "inttypes.hpp"
+#include <stdint.h>
 // #include <Windows.h>
 
 struct RunningSpellcardInfo
 {
     bool isCapturing;
-    u32 isActive;
-    i32 captureScore;
-    u32 idx;
+    uint32_t isActive;
+    int32_t captureScore;
+    uint32_t idx;
     bool usedBomb;
 };
 
@@ -28,19 +28,19 @@ struct EnemyManager
     static ZunResult DeletedCallback(EnemyManager *enemyManager);
 
     void RunEclTimeline();
-    Enemy *SpawnEnemy(i32 eclSubId, const ZunVec3 *pos, i16 life, i16 itemDrop, i32 score);
+    Enemy *SpawnEnemy(int32_t eclSubId, const ZunVec3 *pos, int16_t life, int16_t itemDrop, int32_t score);
 
     const char *stgEnmAnmFilename;
     const char *stgEnm2AnmFilename;
     Enemy enemyTemplate;
     Enemy enemies[257];
     Enemy *bosses[8];
-    u16 randomItemSpawnIndex;
-    u16 randomItemTableIndex;
-    i32 enemyCount;
-    i8 unk_ee5c0[4];
+    uint16_t randomItemSpawnIndex;
+    uint16_t randomItemTableIndex;
+    int32_t enemyCount;
+    int8_t unk_ee5c0[4];
     RunningSpellcardInfo spellcardInfo;
-    i32 unk_ee5d8;
+    int32_t unk_ee5d8;
     const EclTimelineInstr *timelineInstr;
     ZunTimer timelineTime;
 };

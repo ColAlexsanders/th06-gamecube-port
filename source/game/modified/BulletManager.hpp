@@ -2,7 +2,7 @@
 
 #include "AnmVm.hpp"
 #include "ZunResult.hpp"
-#include "inttypes.hpp"
+#include <stdint.h>
 
 struct EnemyBulletShooter;
 struct EnemyLaserShooter;
@@ -29,8 +29,8 @@ struct BulletTypeSprites
     AnmVm spriteSpawnEffectDonut;
 
     ZunVec3 grazeSize;
-    u8 unk_55c;
-    u8 bulletHeight;
+    uint8_t unk_55c;
+    uint8_t bulletHeight;
 };
 
 struct Bullet
@@ -39,24 +39,24 @@ struct Bullet
     ZunVec3 pos;
     ZunVec3 velocity;
     ZunVec3 ex4Acceleration;
-    f32 speed;
-    f32 ex5Float0;
-    f32 dirChangeSpeed;
-    f32 angle;
-    f32 ex5Float1;
-    f32 dirChangeRotation;
+    float speed;
+    float ex5Float0;
+    float dirChangeSpeed;
+    float angle;
+    float ex5Float1;
+    float dirChangeRotation;
     ZunTimer timer;
-    i32 ex5Int0;
-    i32 dirChangeInterval;
-    i32 dirChangeNumTimes;
-    i32 dirChangeMaxTimes;
-    u16 exFlags;
-    i16 spriteOffset;
-    u16 unk_5bc;
-    u16 state;
-    u16 unk_5c0;
-    u8 unk_5c2;
-    u8 isGrazed;
+    int32_t ex5Int0;
+    int32_t dirChangeInterval;
+    int32_t dirChangeNumTimes;
+    int32_t dirChangeMaxTimes;
+    uint16_t exFlags;
+    int16_t spriteOffset;
+    uint16_t unk_5bc;
+    uint16_t state;
+    uint16_t unk_5c0;
+    uint8_t unk_5c2;
+    uint8_t isGrazed;
 };
 
 struct Laser
@@ -64,22 +64,22 @@ struct Laser
     AnmVm vm0;
     AnmVm vm1;
     ZunVec3 pos;
-    f32 angle;
-    f32 startOffset;
-    f32 endOffset;
-    f32 startLength;
-    f32 width;
-    f32 speed;
-    i32 startTime;
-    i32 grazeDelay;
-    i32 duration;
-    i32 endTime;
-    i32 grazeInterval;
-    i32 inUse;
+    float angle;
+    float startOffset;
+    float endOffset;
+    float startLength;
+    float width;
+    float speed;
+    int32_t startTime;
+    int32_t grazeDelay;
+    int32_t duration;
+    int32_t endTime;
+    int32_t grazeInterval;
+    int32_t inUse;
     ZunTimer timer;
-    u16 flags;
-    i16 color;
-    u8 state;
+    uint16_t flags;
+    int16_t color;
+    uint8_t state;
 };
 
 struct BulletManager
@@ -100,18 +100,18 @@ struct BulletManager
 
     void TurnAllBulletsIntoPoints();
 
-    i32 DespawnBullets(i32 maxBonusScore, bool awardPoints);
+    int32_t DespawnBullets(int32_t maxBonusScore, bool awardPoints);
     ZunResult SpawnBulletPattern(const EnemyBulletShooter *bulletProps);
     Laser *SpawnLaserPattern(const EnemyLaserShooter *bulletProps);
-    u32 SpawnSingleBullet(const EnemyBulletShooter *bulletProps, i32 bulletIdx1, i32 bulletIdx2, f32 angle);
+    uint32_t SpawnSingleBullet(const EnemyBulletShooter *bulletProps, int32_t bulletIdx1, int32_t bulletIdx2, float angle);
     BulletTypeSprites bulletTypeTemplates[16];
     Bullet bullets[640];
     Laser lasers[64];
-    i32 nextBulletIndex;
-    i32 bulletCount;
+    int32_t nextBulletIndex;
+    int32_t bulletCount;
     ZunTimer time;
     const char *bulletAnmPath;
 };
 
-extern const u32 *g_EffectsColor;
+extern const uint32_t *g_EffectsColor;
 extern BulletManager g_BulletManager;

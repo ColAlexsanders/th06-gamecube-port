@@ -5,7 +5,7 @@
 #include "Enemy.hpp"
 #include "ZunEndian.hpp"
 #include "ZunTimer.hpp"
-#include "inttypes.hpp"
+#include <stdint.h>
 // #include <Windows.h>
 
 enum MsgOps
@@ -28,40 +28,40 @@ enum MsgOps
 
 struct MsgRawInstrArgPortraitAnmScript
 {
-    LE<i16> portraitIdx;
-    LE<i16> anmScriptIdx;
+    LE<int16_t> portraitIdx;
+    LE<int16_t> anmScriptIdx;
 };
 struct MsgRawInstrArgText
 {
-    LE<i16> textColor;
-    LE<i16> textLine;
+    LE<int16_t> textColor;
+    LE<int16_t> textLine;
     char text[1];
 };
 struct MsgRawInstrArgAnmInterrupt
 {
-    LE<i16> unk1;
-    u8 unk2;
+    LE<int16_t> unk1;
+    uint8_t unk2;
 };
 union MsgRawInstrArgs {
     MsgRawInstrArgPortraitAnmScript portraitAnmScript;
     MsgRawInstrArgText text;
-    LE<i32> dialogueSkippable;
-    LE<i32> wait;
+    LE<int32_t> dialogueSkippable;
+    LE<int32_t> wait;
     MsgRawInstrArgAnmInterrupt anmInterrupt;
-    LE<i32> music;
+    LE<int32_t> music;
 };
 struct MsgRawInstr
 {
-    LE<u16> time;
-    u8 opcode;
-    u8 argSize;
+    LE<uint16_t> time;
+    uint8_t opcode;
+    uint8_t argSize;
     MsgRawInstrArgs args;
 };
 
 struct MsgRawHeader
 {
-    LE<i32> numInstrs;
-    LE<u32> instrsOffsets[1];
+    LE<int32_t> numInstrs;
+    LE<uint32_t> instrsOffsets[1];
 };
 
 struct GuiMsgVm
@@ -69,24 +69,24 @@ struct GuiMsgVm
     const MsgRawHeader *msgFile;
     const MsgRawInstr **instrs;
     const MsgRawInstr *currentInstr;
-    i32 currentMsgIdx;
+    int32_t currentMsgIdx;
     ZunTimer timer;
-    i32 framesElapsedDuringPause;
+    int32_t framesElapsedDuringPause;
     AnmVm portraits[2];
     AnmVm dialogueLines[2];
     AnmVm introLines[2];
     ZunColor textColorsA[4];
     ZunColor textColorsB[4];
-    u32 fontSize;
-    u32 ignoreWaitCounter;
-    u8 dialogueSkippable;
+    uint32_t fontSize;
+    uint32_t ignoreWaitCounter;
+    uint8_t dialogueSkippable;
 };
 
 struct GuiFormattedText
 {
     ZunVec3 pos;
-    i32 fmtArg;
-    i32 isShown;
+    int32_t fmtArg;
+    int32_t isShown;
     ZunTimer timer;
 };
 
@@ -95,10 +95,10 @@ struct GuiImpl
     GuiImpl();
     ZunResult RunMsg();
     ZunResult DrawDialogue() const;
-    void MsgRead(i32 msgIdx);
+    void MsgRead(int32_t msgIdx);
 
     AnmVm vms[26];
-    u8 bossHealthBarState;
+    uint8_t bossHealthBarState;
     AnmVm stageNameSprite;
     AnmVm songNameSprite;
     AnmVm playerSpellcardPortrait;
@@ -109,19 +109,19 @@ struct GuiImpl
     AnmVm enemySpellcardBackground;
     AnmVm loadingScreenSprite;
     GuiMsgVm msg;
-    u32 finishedStage;
-    u32 stageScore;
+    uint32_t finishedStage;
+    uint32_t stageScore;
     GuiFormattedText bonusScore;
     GuiFormattedText fullPowerMode;
     GuiFormattedText spellCardBonus;
 };
 struct GuiFlags
 {
-    u32 flag0 : 2;
-    u32 flag1 : 2;
-    u32 flag2 : 2;
-    u32 flag3 : 2;
-    u32 flag4 : 2;
+    uint32_t flag0 : 2;
+    uint32_t flag1 : 2;
+    uint32_t flag2 : 2;
+    uint32_t flag3 : 2;
+    uint32_t flag4 : 2;
 };
 
 struct Gui
@@ -145,20 +145,20 @@ struct Gui
     void DrawStageElements() const;
     void DrawGameScene();
 
-    void MsgRead(i32 msgIdx) const;
+    void MsgRead(int32_t msgIdx) const;
     bool MsgWait() const;
 
-    void ShowSpellcard(i32 spellcardSprite, const char *spellcardName);
-    void ShowSpellcardBonus(u32 spellcardScore) const;
-    void ShowBombNamePortrait(u32 sprite, const char *bombName);
-    void ShowBonusScore(u32 bonusScore) const;
+    void ShowSpellcard(int32_t spellcardSprite, const char *spellcardName);
+    void ShowSpellcardBonus(uint32_t spellcardScore) const;
+    void ShowBombNamePortrait(uint32_t sprite, const char *bombName);
+    void ShowBonusScore(uint32_t bonusScore) const;
     void EndEnemySpellcard() const;
     void EndPlayerSpellcard() const;
     bool IsDialogueSkippable() const;
 
-    void ShowFullPowerMode(i32 fmtArg) const;
+    void ShowFullPowerMode(int32_t fmtArg) const;
 
-    void SetBossHealthBar(f32 val)
+    void SetBossHealthBar(float val)
     {
         this->bossHealthBar1 = val;
     }
@@ -168,12 +168,12 @@ struct Gui
         return this->bossPresent;
     }
 
-    void SetSpellcardSeconds(i32 val)
+    void SetSpellcardSeconds(int32_t val)
     {
         this->spellcardSecondsRemaining = val;
     }
 
-    i32 SpellcardSecondsRemaining() const
+    int32_t SpellcardSecondsRemaining() const
     {
         return this->spellcardSecondsRemaining;
     }
@@ -185,15 +185,15 @@ struct Gui
 
     GuiFlags flags;
     GuiImpl *impl;
-    f32 bombSpellcardBarLength;
-    f32 blueSpellcardBarLength;
-    u32 bossUIOpacity;
-    i32 eclSetLives;
-    i32 spellcardSecondsRemaining;
-    i32 lastSpellcardSecondsRemaining;
+    float bombSpellcardBarLength;
+    float blueSpellcardBarLength;
+    uint32_t bossUIOpacity;
+    int32_t eclSetLives;
+    int32_t spellcardSecondsRemaining;
+    int32_t lastSpellcardSecondsRemaining;
     bool bossPresent;
-    f32 bossHealthBar1;
-    f32 bossHealthBar2;
+    float bossHealthBar1;
+    float bossHealthBar2;
 };
 
 extern Gui g_Gui;

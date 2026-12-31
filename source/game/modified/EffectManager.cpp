@@ -48,7 +48,7 @@ void EffectManager::Reset()
     memset(this, 0, sizeof(*this));
 }
 
-i32 EffectManager::EffectCallbackRandomSplash(Effect *effect)
+int32_t EffectManager::EffectCallbackRandomSplash(Effect *effect)
 {
     if (effect->timer == 0 && effect->timer.HasTicked())
     {
@@ -65,7 +65,7 @@ i32 EffectManager::EffectCallbackRandomSplash(Effect *effect)
     return EFFECT_CALLBACK_RESULT_DONE;
 }
 
-i32 EffectManager::EffectCallbackRandomSplashBig(Effect *effect)
+int32_t EffectManager::EffectCallbackRandomSplashBig(Effect *effect)
 {
     if (effect->timer == 0 && effect->timer.HasTicked())
     {
@@ -82,7 +82,7 @@ i32 EffectManager::EffectCallbackRandomSplashBig(Effect *effect)
     return EFFECT_CALLBACK_RESULT_DONE;
 }
 
-i32 EffectManager::EffectCallbackStill(Effect *effect)
+int32_t EffectManager::EffectCallbackStill(Effect *effect)
 {
     effect->pos1 += effect->unk_11c * g_Supervisor.effectiveFramerateMultiplier;
     effect->unk_11c += effect->unk_128 * g_Supervisor.effectiveFramerateMultiplier;
@@ -90,15 +90,15 @@ i32 EffectManager::EffectCallbackStill(Effect *effect)
     return EFFECT_CALLBACK_RESULT_DONE;
 }
 
-i32 EffectManager::EffectUpdateCallback4(Effect *effect)
+int32_t EffectManager::EffectUpdateCallback4(Effect *effect)
 {
-    f32 posMagnitude;
+    float posMagnitude;
     ZunVec3 posOffset;
-    f32 verticalAngle;
+    float verticalAngle;
     ZunMatrix local_54;
-    f32 horizontalAngle;
+    float horizontalAngle;
     ZunVec3 normalizedPos;
-    f32 alpha;
+    float alpha;
 
     effect->pos2.getNormalized(normalizedPos);
 
@@ -147,7 +147,7 @@ i32 EffectManager::EffectUpdateCallback4(Effect *effect)
         }
 
         alpha = 1.0f - effect->unk_17b / 16.0f;
-        effect->vm.color = TH06_COLOR_SET_ALPHA3(effect->vm.color, (i32)(alpha * 255.0f));
+        effect->vm.color = TH06_COLOR_SET_ALPHA3(effect->vm.color, (int32_t)(alpha * 255.0f));
 
         effect->vm.scaleY = 2.0f - alpha;
         effect->vm.scaleX = effect->vm.scaleY;
@@ -156,9 +156,9 @@ i32 EffectManager::EffectUpdateCallback4(Effect *effect)
     return EFFECT_CALLBACK_RESULT_DONE;
 }
 
-i32 EffectManager::EffectCallbackAttract(Effect *effect)
+int32_t EffectManager::EffectCallbackAttract(Effect *effect)
 {
-    f32 angle;
+    float angle;
 
     if (effect->timer == 0 && effect->timer.HasTicked())
     {
@@ -177,9 +177,9 @@ i32 EffectManager::EffectCallbackAttract(Effect *effect)
     return EFFECT_CALLBACK_RESULT_DONE;
 }
 
-i32 EffectManager::EffectCallbackAttractSlow(Effect *effect)
+int32_t EffectManager::EffectCallbackAttractSlow(Effect *effect)
 {
-    f32 angle;
+    float angle;
 
     if (effect->timer == 0 && effect->timer.HasTicked())
     {
@@ -198,9 +198,9 @@ i32 EffectManager::EffectCallbackAttractSlow(Effect *effect)
     return EFFECT_CALLBACK_RESULT_DONE;
 }
 
-Effect *EffectManager::SpawnParticles(i32 effectIdx, const ZunVec3 *pos, i32 count, ZunColor color)
+Effect *EffectManager::SpawnParticles(int32_t effectIdx, const ZunVec3 *pos, int32_t count, ZunColor color)
 {
-    i32 idx;
+    int32_t idx;
     Effect *effect;
 
     effect = &this->effects[this->nextIndex];
@@ -255,7 +255,7 @@ Effect *EffectManager::SpawnParticles(i32 effectIdx, const ZunVec3 *pos, i32 cou
 
 ChainCallbackResult EffectManager::OnUpdate(EffectManager *mgr)
 {
-    i32 effectIdx;
+    int32_t effectIdx;
     Effect *effect;
 
     effect = &mgr->effects[0];

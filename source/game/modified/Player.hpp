@@ -7,7 +7,7 @@
 #include "GameManager.hpp"
 #include "ZunMath.hpp"
 #include "ZunResult.hpp"
-#include "inttypes.hpp"
+#include <stdint.h>
 
 struct Player;
 
@@ -69,10 +69,10 @@ enum BulletState
 };
 struct PlayerRect
 {
-    f32 posX;
-    f32 posY;
-    f32 sizeX;
-    f32 sizeY;
+    float posX;
+    float posY;
+    float sizeX;
+    float sizeY;
 };
 
 struct PlayerBullet
@@ -81,22 +81,22 @@ struct PlayerBullet
     ZunVec3 position;
     ZunVec3 size;
     ZunVec2 velocity;
-    f32 sidewaysMotion;
+    float sidewaysMotion;
     ZunVec3 unk_134;
     ZunTimer unk_140;
-    i16 damage;
-    i16 bulletState;
-    i16 bulletType;
-    i16 unk_152;
-    i16 spawnPositionIdx;
+    int16_t damage;
+    int16_t bulletState;
+    int16_t bulletType;
+    int16_t unk_152;
+    int16_t spawnPositionIdx;
 
-    void MoveHorizontal(f32 *position)
+    void MoveHorizontal(float *position)
     {
         *position += this->velocity.x * g_Supervisor.effectiveFramerateMultiplier;
         this->sprite.pos.x = *position;
     }
 
-    void MoveVertical(f32 *position)
+    void MoveVertical(float *position)
     {
         *position += this->velocity.y * g_Supervisor.effectiveFramerateMultiplier;
         this->sprite.pos.y = *position;
@@ -105,52 +105,52 @@ struct PlayerBullet
 
 struct PlayerBombInfo
 {
-    u32 isInUse;
-    i32 duration;
+    uint32_t isInUse;
+    int32_t duration;
     ZunTimer timer;
     void (*calc)(Player *p);
     void (*draw)(Player *p);
-    i32 reimuABombProjectilesState[8];
-    f32 reimuABombProjectilesRelated[8];
+    int32_t reimuABombProjectilesState[8];
+    float reimuABombProjectilesRelated[8];
     ZunVec3 bombRegionPositions[8];
     ZunVec3 bombRegionVelocities[8];
     AnmVm sprites[8][4];
 };
 
-typedef i32 FireBulletResult;
+typedef int32_t FireBulletResult;
 #define FBR_STOP_SPAWNING (-2)
 #define FBR_SPAWN_MORE (-1)
 
-typedef FireBulletResult (*FireBulletCallback)(Player *, PlayerBullet *, u32, u32);
+typedef FireBulletResult (*FireBulletCallback)(Player *, PlayerBullet *, uint32_t, uint32_t);
 struct CharacterData
 {
-    f32 orthogonalMovementSpeed;
-    f32 orthogonalMovementSpeedFocus;
-    f32 diagonalMovementSpeed;
-    f32 diagonalMovementSpeedFocus;
+    float orthogonalMovementSpeed;
+    float orthogonalMovementSpeedFocus;
+    float diagonalMovementSpeed;
+    float diagonalMovementSpeedFocus;
     FireBulletCallback fireBulletCallback;
     FireBulletCallback fireBulletFocusCallback;
 };
 
 struct CharacterPowerBulletData
 {
-    i16 waitBetweenBullets;
-    i16 bulletFrame;
+    int16_t waitBetweenBullets;
+    int16_t bulletFrame;
     ZunVec2 motion;
     ZunVec2 size;
-    f32 direction;
-    f32 velocity;
-    u16 unk_1c;
-    u8 spawnPositionIdx;
-    u8 bulletType;
-    i16 anmFileIdx;
-    i16 bulletSoundIdx;
+    float direction;
+    float velocity;
+    uint16_t unk_1c;
+    uint8_t spawnPositionIdx;
+    uint8_t bulletType;
+    int16_t anmFileIdx;
+    int16_t bulletSoundIdx;
 };
 
 struct CharacterPowerData
 {
-    i32 numBullets;
-    i32 power;
+    int32_t numBullets;
+    int32_t power;
     const CharacterPowerBulletData *bullets;
 };
 
@@ -158,7 +158,7 @@ struct Player
 {
     Player();
 
-    static ZunResult RegisterChain(u8 unk);
+    static ZunResult RegisterChain(uint8_t unk);
     static void CutChain();
     static ChainCallbackResult OnUpdate(Player *p);
     static ChainCallbackResult OnDrawHighPrio(Player *p);
@@ -166,31 +166,31 @@ struct Player
     static ZunResult AddedCallback(Player *p);
     static ZunResult DeletedCallback(Player *p);
 
-    static FireBulletResult FireSingleBullet(Player *, PlayerBullet *bullet, i32 bullet_idx, i32 framesSinceLastBullet,
+    static FireBulletResult FireSingleBullet(Player *, PlayerBullet *bullet, int32_t bullet_idx, int32_t framesSinceLastBullet,
                                              const CharacterPowerData *powerData);
 
-    static FireBulletResult FireBulletReimuA(Player *, PlayerBullet *, u32, u32);
-    static FireBulletResult FireBulletReimuB(Player *, PlayerBullet *, u32, u32);
-    static FireBulletResult FireBulletMarisaA(Player *, PlayerBullet *, u32, u32);
-    static FireBulletResult FireBulletMarisaB(Player *, PlayerBullet *, u32, u32);
+    static FireBulletResult FireBulletReimuA(Player *, PlayerBullet *, uint32_t, uint32_t);
+    static FireBulletResult FireBulletReimuB(Player *, PlayerBullet *, uint32_t, uint32_t);
+    static FireBulletResult FireBulletMarisaA(Player *, PlayerBullet *, uint32_t, uint32_t);
+    static FireBulletResult FireBulletMarisaB(Player *, PlayerBullet *, uint32_t, uint32_t);
 
     static void StartFireBulletTimer(Player *);
     ZunResult HandlePlayerInputs();
     static void UpdatePlayerBullets(Player *);
     static ZunResult UpdateFireBulletsTimer(Player *);
 
-    static void SpawnBullets(Player *, u32 timer);
+    static void SpawnBullets(Player *, uint32_t timer);
     static void DrawBullets(Player *p);
     static void DrawBulletExplosions(Player *p);
 
-    f32 AngleFromPlayer(const ZunVec3 *pos) const;
-    f32 AngleToPlayer(const ZunVec3 *pos) const;
-    i32 CheckGraze(const ZunVec3 *center, const ZunVec3 *size) const;
-    i32 CalcKillBoxCollision(const ZunVec3 *bulletCenter, const ZunVec3 *bulletSize);
-    i32 CalcLaserHitbox(const ZunVec3 *laserCenter, const ZunVec3 *laserSize, const ZunVec3 *rotation, f32 angle,
-                        i32 canGraze);
-    i32 CalcDamageToEnemy(const ZunVec3 *enemyPos, const ZunVec3 *enemySize, bool *unk);
-    i32 CalcItemBoxCollision(const ZunVec3 *center, const ZunVec3 *size) const;
+    float AngleFromPlayer(const ZunVec3 *pos) const;
+    float AngleToPlayer(const ZunVec3 *pos) const;
+    int32_t CheckGraze(const ZunVec3 *center, const ZunVec3 *size) const;
+    int32_t CalcKillBoxCollision(const ZunVec3 *bulletCenter, const ZunVec3 *bulletSize);
+    int32_t CalcLaserHitbox(const ZunVec3 *laserCenter, const ZunVec3 *laserSize, const ZunVec3 *rotation, float angle,
+                        int32_t canGraze);
+    int32_t CalcDamageToEnemy(const ZunVec3 *enemyPos, const ZunVec3 *enemySize, bool *unk);
+    int32_t CalcItemBoxCollision(const ZunVec3 *center, const ZunVec3 *size) const;
     void ScoreGraze(const ZunVec3 *center) const;
     void Die();
 
@@ -207,25 +207,25 @@ struct Player
     ZunVec3 orbsPosition[2];
     ZunVec3 bombRegionPositions[32];
     ZunVec3 bombRegionSizes[32];
-    i32 bombRegionDamages[32];
-    i32 unk_838[32];
+    int32_t bombRegionDamages[32];
+    int32_t unk_838[32];
     PlayerRect bombProjectiles[16];
     ZunTimer laserTimer[2];
-    f32 horizontalMovementSpeedMultiplierDuringBomb;
-    f32 verticalMovementSpeedMultiplierDuringBomb;
-    i32 respawnTimer;
-    i32 bulletGracePeriod;
-    i8 playerState;
-    u8 unk_9e1;
-    i8 orbState;
-    i8 isFocus;
-    u8 unk_9e4;
+    float horizontalMovementSpeedMultiplierDuringBomb;
+    float verticalMovementSpeedMultiplierDuringBomb;
+    int32_t respawnTimer;
+    int32_t bulletGracePeriod;
+    int8_t playerState;
+    uint8_t unk_9e1;
+    int8_t orbState;
+    int8_t isFocus;
+    uint8_t unk_9e4;
     ZunTimer focusMovementTimer;
     CharacterData characterData;
     PlayerDirection playerDirection;
-    f32 previousHorizontalSpeed;
-    f32 previousVerticalSpeed;
-    i16 previousFrameInput;
+    float previousHorizontalSpeed;
+    float previousVerticalSpeed;
+    int16_t previousFrameInput;
     ZunVec3 positionOfLastEnemyHit;
     PlayerBullet bullets[80];
     ZunTimer fireBulletTimer;
@@ -240,9 +240,9 @@ struct Player
     inline void SetToTopLeftPos(AnmVm *sprite) const
     {
 
-        f32 *x = &sprite->pos.x;
+        float *x = &sprite->pos.x;
         *x += g_GameManager.arcadeRegionTopLeftPos.x;
-        f32 *y = &sprite->pos.y;
+        float *y = &sprite->pos.y;
         *y += g_GameManager.arcadeRegionTopLeftPos.y;
         sprite->pos.z = 0.0;
     };

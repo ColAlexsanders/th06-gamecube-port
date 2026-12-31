@@ -1,17 +1,9 @@
 #pragma once
 
 #include "ZunResult.hpp"
-#include "inttypes.hpp"
+#include <stdint.h>
 
-#ifdef _WIN32
-#include "midi/MidiWin32.hpp"
-#elif defined(LIBASOUND_MIDI_SUPPORT)
-#include "midi/MidiAlsa.hpp"
-#elif defined(COREAUDIO_MIDI_SUPPORT)
-#include "midi/MidiCoreAudio.hpp"
-#else
 #include "midi/MidiDefault.hpp"
-#endif
 
 enum MidiOpcode
 {
@@ -58,24 +50,24 @@ enum MidiOpcode
 struct MidiTrack
 {
     bool trackPlaying;
-    u32 nextMessageTimePos;
-    u32 trackLength;
-    u8 opcode;
-    u8 *trackData;
-    u8 *curTrackDataCursor;
-    u8 *loopPointTarget;
-    u32 loopPointTimePos;
+    uint32_t nextMessageTimePos;
+    uint32_t trackLength;
+    uint8_t opcode;
+    uint8_t *trackData;
+    uint8_t *curTrackDataCursor;
+    uint8_t *loopPointTarget;
+    uint32_t loopPointTimePos;
 };
 
 struct MidiChannel
 {
-    u8 keyPressedFlags[16];
-    u8 instrument;
-    u8 instrumentBank;
-    u8 pan;
-    u8 effectOneDepth;
-    u8 effectThreeDepth;
-    u8 channelVolume;
+    uint8_t keyPressedFlags[16];
+    uint8_t instrument;
+    uint8_t instrumentBank;
+    uint8_t pan;
+    uint8_t effectOneDepth;
+    uint8_t effectThreeDepth;
+    uint8_t channelVolume;
 };
 
 struct MidiOutput
@@ -83,46 +75,46 @@ struct MidiOutput
     MidiOutput();
     ~MidiOutput();
 
-    i32 StopTimer();
-    void StartTimer(u32 delay, void (*cb)(void *), void *data);
+    int32_t StopTimer();
+    void StartTimer(uint32_t delay, void (*cb)(void *), void *data);
 
     void OnTimerElapsed();
 
     ZunResult StopPlayback();
     void LoadTracks();
     void ClearTracks();
-    ZunResult ReadFileData(u32 idx, const char *path);
-    void ReleaseFileData(u32 idx);
+    ZunResult ReadFileData(uint32_t idx, const char *path);
+    void ReleaseFileData(uint32_t idx);
     void ProcessMsg(MidiTrack *track);
 
-    ZunResult ParseFile(i32 idx);
+    ZunResult ParseFile(int32_t idx);
     ZunResult LoadFile(const char *midiPath);
     ZunResult Play();
 
-    u32 SetFadeOut(u32 ms);
-    void FadeOutSetVolume(i32 volume);
+    uint32_t SetFadeOut(uint32_t ms);
+    void FadeOutSetVolume(int32_t volume);
 
-    static u32 ReadVariableLength(u8 **curTrackDataCursor);
+    static uint32_t ReadVariableLength(uint8_t **curTrackDataCursor);
 
-    // Timer stub - no SDL timers on GameCube
-    u32 lastTimerTicks;
+    /* Timer stub - no SDL timers on GameCube */
+    uint32_t lastTimerTicks;
 
-    u8 *midiFileData[32];
-    i32 numTracks;
-    u32 format;
-    i32 divisions;
-    i32 tempo;
-    u64 elapsedMS;
-    u64 tickBase;
+    uint8_t *midiFileData[32];
+    int32_t numTracks;
+    uint32_t format;
+    int32_t divisions;
+    int32_t tempo;
+    uint64_t elapsedMS;
+    uint64_t tickBase;
     MidiTrack *tracks;
     MidiDevice midiOutDev;
     MidiChannel channels[16];
-    f32 fadeOutVolumeMultiplier;
-    u32 fadeOutLastSetVolume;
+    float fadeOutVolumeMultiplier;
+    uint32_t fadeOutLastSetVolume;
     bool fadeOutFlag;
-    i32 fadeOutInterval;
-    i32 fadeOutElapsedMS;
-    u32 loopPointTempo;
-    u64 loopPointMSCount;
-    u64 loopPointBaseTicks;
+    int32_t fadeOutInterval;
+    int32_t fadeOutElapsedMS;
+    uint32_t loopPointTempo;
+    uint64_t loopPointMSCount;
+    uint64_t loopPointBaseTicks;
 };

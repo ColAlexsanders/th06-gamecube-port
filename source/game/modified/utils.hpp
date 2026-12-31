@@ -2,10 +2,10 @@
 #include "GameErrorContext.hpp"
 #include "ZunMath.hpp"
 #include "ZunResult.hpp"
-#include "inttypes.hpp"
+#include <stdint.h>
 
 #define ARRAY_SIZE(x) (sizeof(x) / sizeof(x[0]))
-#define ARRAY_SIZE_SIGNED(x) ((i32)sizeof(x) / (i32)sizeof(x[0]))
+#define ARRAY_SIZE_SIGNED(x) ((int32_t)sizeof(x) / (int32_t)sizeof(x[0]))
 
 #define ZUN_BIT(a) (1 << (a))
 #define ZUN_MASK(a) (ZUN_BIT(a) - 1)
@@ -22,6 +22,6 @@ namespace utils
 void DebugPrint(const char *fmt, ...);
 void DebugPrint2(const char *fmt, ...);
 
-f32 AddNormalizeAngle(f32 a, f32 b);
-void Rotate(ZunVec3 *outVector, const ZunVec3 *point, f32 angle);
+float AddNormalizeAngle(float a, float b);
+void Rotate(ZunVec3 *outVector, const ZunVec3 *point, float angle);
 }; // namespace utils

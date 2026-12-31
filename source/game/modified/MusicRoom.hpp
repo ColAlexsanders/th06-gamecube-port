@@ -3,7 +3,7 @@
 #include "AnmVm.hpp"
 #include "Chain.hpp"
 #include "ZunResult.hpp"
-#include "inttypes.hpp"
+#include <stdint.h>
 
 struct TrackDescriptor
 {
@@ -34,12 +34,12 @@ struct MusicRoom
 
     ChainElem *calc_chain;
     ChainElem *draw_chain;
-    i32 waitFramesCount;
-    i32 enableInput;
-    i32 cursor;
-    i32 selectedSongIndex;
-    i32 listingOffset;
-    i32 numDescriptors;
+    int32_t waitFramesCount;
+    int32_t enableInput;
+    int32_t cursor;
+    int32_t selectedSongIndex;
+    int32_t listingOffset;
+    int32_t numDescriptors;
     TrackDescriptor *trackDescriptors;
     AnmVm mainVm[1];
     AnmVm titleSprites[32];

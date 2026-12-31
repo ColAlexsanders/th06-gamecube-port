@@ -21,9 +21,9 @@ ZunResult MusicRoom::CheckInputEnable()
 
 bool MusicRoom::ProcessInput()
 {
-    i32 i;
+    int32_t i;
     char lineCharBuffer[64];
-    i32 listPos;
+    int32_t listPos;
 
     // This variable is never used after this?
     listPos = this->listingOffset;
@@ -90,7 +90,7 @@ bool MusicRoom::ProcessInput()
                 this->descriptionSprites[i].flags.flag1 = 0;
             }
 
-            this->descriptionSprites[i].pos.x = ((f32)(i % 2)) * 248.0f + 96.0f;
+            this->descriptionSprites[i].pos.x = ((float)(i % 2)) * 248.0f + 96.0f;
             this->descriptionSprites[i].pos.y = 320.0f + ((i / 2) << 4);
             this->descriptionSprites[i].pos.z = 0.0f;
             this->descriptionSprites[i].flags.anchor = AnmVmAnchor_TopLeft;
@@ -133,7 +133,7 @@ ZunResult MusicRoom::RegisterChain()
 
 ChainCallbackResult MusicRoom::OnUpdate(MusicRoom *musicRoom)
 {
-    i32 oldInputSetting = musicRoom->enableInput;
+    int32_t oldInputSetting = musicRoom->enableInput;
     for (;;)
     {
         switch (musicRoom->enableInput)
@@ -169,7 +169,7 @@ ChainCallbackResult MusicRoom::OnUpdate(MusicRoom *musicRoom)
 
 ChainCallbackResult MusicRoom::OnDraw(MusicRoom *musicRoom)
 {
-    i32 i;
+    int32_t i;
     ZunVec3 textPos;
     char rightArrowStr[4];
 
@@ -225,12 +225,12 @@ ChainCallbackResult MusicRoom::OnDraw(MusicRoom *musicRoom)
 
 ZunResult MusicRoom::AddedCallback(MusicRoom *musicRoom)
 {
-    u32 charIndex;
+    uint32_t charIndex;
     char *currChar;
     char *fileBase;
-    i32 i;
+    int32_t i;
     char lineCharBuffer[64];
-    i32 lineIndex;
+    int32_t lineIndex;
 
     if (g_AnmManager->LoadSurface(0, "data/result/music.jpg") != ZUN_SUCCESS)
     {
@@ -265,7 +265,7 @@ ZunResult MusicRoom::AddedCallback(MusicRoom *musicRoom)
     musicRoom->trackDescriptors = new TrackDescriptor[ARRAY_SIZE_SIGNED(musicRoom->titleSprites)]();
 
     i = -1;
-    while (currChar - fileBase < (i32)g_LastFileSize)
+    while (currChar - fileBase < (int32_t)g_LastFileSize)
     {
         if (*currChar == '@')
         {
@@ -278,7 +278,7 @@ ZunResult MusicRoom::AddedCallback(MusicRoom *musicRoom)
                 musicRoom->trackDescriptors[i].path[charIndex] = *currChar;
                 currChar++;
                 charIndex++;
-                if (currChar - fileBase >= (i32)g_LastFileSize)
+                if (currChar - fileBase >= (int32_t)g_LastFileSize)
                 {
                     goto finishMusiccmtRead;
                 }
@@ -287,7 +287,7 @@ ZunResult MusicRoom::AddedCallback(MusicRoom *musicRoom)
             while (*currChar == '\n' || *currChar == '\r')
             {
                 currChar++;
-                if (currChar - fileBase >= (i32)g_LastFileSize)
+                if (currChar - fileBase >= (int32_t)g_LastFileSize)
                 {
                     goto finishMusiccmtRead;
                 }
@@ -299,7 +299,7 @@ ZunResult MusicRoom::AddedCallback(MusicRoom *musicRoom)
                 musicRoom->trackDescriptors[i].title[charIndex] = *currChar;
                 currChar++;
                 charIndex++;
-                if (currChar - fileBase >= (i32)g_LastFileSize)
+                if (currChar - fileBase >= (int32_t)g_LastFileSize)
                 {
                     goto finishMusiccmtRead;
                 }
@@ -310,7 +310,7 @@ ZunResult MusicRoom::AddedCallback(MusicRoom *musicRoom)
             while (*currChar == '\n' && *currChar == '\r')
             {
                 currChar++;
-                if (currChar - fileBase >= (i32)g_LastFileSize)
+                if (currChar - fileBase >= (int32_t)g_LastFileSize)
                 {
                     goto finishMusiccmtRead;
                 }
@@ -331,7 +331,7 @@ ZunResult MusicRoom::AddedCallback(MusicRoom *musicRoom)
                     musicRoom->trackDescriptors[i].description[lineIndex][charIndex] = *currChar;
                     currChar++;
                     charIndex++;
-                    if (currChar - fileBase >= (i32)g_LastFileSize)
+                    if (currChar - fileBase >= (int32_t)g_LastFileSize)
                     {
                         goto finishMusiccmtRead;
                     }
@@ -340,7 +340,7 @@ ZunResult MusicRoom::AddedCallback(MusicRoom *musicRoom)
                 while (*currChar == '\n' || *currChar == '\r')
                 {
                     currChar++;
-                    if (currChar - fileBase >= (i32)g_LastFileSize)
+                    if (currChar - fileBase >= (int32_t)g_LastFileSize)
                     {
                         goto finishMusiccmtRead;
                     }
@@ -389,7 +389,7 @@ finishMusiccmtRead:
             musicRoom->descriptionSprites[i].flags.flag1 = 0;
         }
 
-        musicRoom->descriptionSprites[i].pos.x = ((f32)(i % 2)) * 248.0f + 96.0f;
+        musicRoom->descriptionSprites[i].pos.x = ((float)(i % 2)) * 248.0f + 96.0f;
         musicRoom->descriptionSprites[i].pos.y = 320.0f + ((i / 2) << 4);
         musicRoom->descriptionSprites[i].pos.z = 0.0f;
         musicRoom->descriptionSprites[i].flags.anchor = AnmVmAnchor_TopLeft;

@@ -1,15 +1,15 @@
 #pragma once
 
-#include "../inttypes.hpp"
+#include <stdint.h>
 #include "Pbg3Parser.hpp"
 
 struct Pbg3Entry
 {
-    u32 unk1;
-    u32 unk2;
-    u32 uncompressedSize;
-    u32 dataOffset;
-    u32 checksum;
+    uint32_t unk1;
+    uint32_t unk2;
+    uint32_t uncompressedSize;
+    uint32_t dataOffset;
+    uint32_t checksum;
     char filename[256];
 };
 
@@ -19,20 +19,20 @@ class Pbg3Archive
     Pbg3Archive();
     ~Pbg3Archive();
 
-    i32 Release();
+    int32_t Release();
 
-    i32 Load(const char *path);
-    i32 ParseHeader();
-    i32 FindEntry(const char *path);
-    u32 GetEntrySize(u32 entryIdx);
-    u8 *ReadEntryRaw(u32 *outSize, u32 *outChecksum, i32 entryIdx);
-    u8 *ReadDecompressEntry(u32 entryIdx, const char *filename);
+    int32_t Load(const char *path);
+    int32_t ParseHeader();
+    int32_t FindEntry(const char *path);
+    uint32_t GetEntrySize(uint32_t entryIdx);
+    uint8_t *ReadEntryRaw(uint32_t *outSize, uint32_t *outChecksum, int32_t entryIdx);
+    uint8_t *ReadDecompressEntry(uint32_t entryIdx, const char *filename);
 
   private:
     Pbg3Parser *parser;
     void *unk;
-    u32 numOfEntries;
-    u32 fileTableOffset;
+    uint32_t numOfEntries;
+    uint32_t fileTableOffset;
     Pbg3Entry *entries;
 };
 

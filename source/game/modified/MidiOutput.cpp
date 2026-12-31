@@ -3,14 +3,14 @@
 #include "Supervisor.hpp"
 #include "ZunMemory.hpp"
 #include "i18n.hpp"
-#include "inttypes.hpp"
+#include <stdint.h>
 #include "utils.hpp"
 #include "platform.h"
 
 #include <cstdlib>
 #include <cstring>
 
-void MidiOutput::StartTimer(u32 delay, void (*cb)(void *), void *data)
+void MidiOutput::StartTimer(uint32_t delay, void (*cb)(void *), void *data)
 {
     this->StopTimer();
 
@@ -18,24 +18,26 @@ void MidiOutput::StartTimer(u32 delay, void (*cb)(void *), void *data)
 
     if (cb != NULL)
     {
-        // Timer stub - no actual timer implementation yet
-        // this->timerId = SDL_AddTimer(delay, cb, data);
+        /*
+         * Timer stub - no actual timer implementation yet
+         * this->timerId = SDL_AddTimer(delay, cb, data);
+         */
     }
     else
     {
-        // this->timerId = SDL_AddTimer(delay, (SDL_TimerCallback)&MidiOutput::DefaultTimerCallback, this);
+        /* this->timerId = SDL_AddTimer(delay, (SDL_TimerCallback)&MidiOutput::DefaultTimerCallback, this); */
     }
 }
 
-i32 MidiOutput::StopTimer()
+int32_t MidiOutput::StopTimer()
 {
     return 1;
 }
 
-u32 MidiOutput::ReadVariableLength(u8 **curTrackDataCursor)
+uint32_t MidiOutput::ReadVariableLength(uint8_t **curTrackDataCursor)
 {
-    u32 length;
-    u8 tmp;
+    uint32_t length;
+    uint8_t tmp;
 
     length = 0;
     do
@@ -72,13 +74,13 @@ MidiOutput::~MidiOutput()
 
     this->StopPlayback();
     this->ClearTracks();
-    for (i32 i = 0; i < 32; i++)
+    for (int32_t i = 0; i < 32; i++)
     {
         this->ReleaseFileData(i);
     }
 }
 
-ZunResult MidiOutput::ReadFileData(u32 idx, const char *path)
+ZunResult MidiOutput::ReadFileData(uint32_t idx, const char *path)
 {
     if (g_Supervisor.cfg.musicMode != MIDI)
     {
@@ -99,7 +101,7 @@ ZunResult MidiOutput::ReadFileData(u32 idx, const char *path)
     return ZUN_SUCCESS;
 }
 
-void MidiOutput::ReleaseFileData(u32 idx)
+void MidiOutput::ReleaseFileData(uint32_t idx)
 {
     std::free(this->midiFileData[idx]);
 
@@ -108,8 +110,8 @@ void MidiOutput::ReleaseFileData(u32 idx)
 
 void MidiOutput::ClearTracks()
 {
-    i32 trackIndex;
-    u8 *data;
+    int32_t trackIndex;
+    uint8_t *data;
     MidiTrack *tracks;
 
     for (trackIndex = 0; trackIndex < this->numTracks; trackIndex++)
@@ -124,15 +126,15 @@ void MidiOutput::ClearTracks()
     this->numTracks = 0;
 }
 
-ZunResult MidiOutput::ParseFile(i32 fileIdx)
+ZunResult MidiOutput::ParseFile(int32_t fileIdx)
 {
-    u8 hdrRaw[8];
-    u32 trackLength;
-    const u8 *currentCursor;
-    const u8 *currentCursorTrack;
-    const u8 *endOfHeaderPointer;
-    i32 trackIdx;
-    u32 hdrLength;
+    uint8_t hdrRaw[8];
+    uint32_t trackLength;
+    const uint8_t *currentCursor;
+    const uint8_t *currentCursorTrack;
+    const uint8_t *endOfHeaderPointer;
+    int32_t trackIdx;
+    uint32_t hdrLength;
 
     this->ClearTracks();
     currentCursor = this->midiFileData[fileIdx];
@@ -148,10 +150,12 @@ ZunResult MidiOutput::ParseFile(i32 fileIdx)
 
     // Get a pointer to the end of the header chunk
     currentCursor += sizeof(hdrRaw);
-    // MIDI files are big-endian, GameCube is little-endian
-    // These need to be swapped
-    hdrLength = ((*(u32 *)(hdrRaw + 4) >> 24) & 0xFF) | ((*(u32 *)(hdrRaw + 4) >> 8) & 0xFF00) |
-                ((*(u32 *)(hdrRaw + 4) << 8) & 0xFF0000) | ((*(u32 *)(hdrRaw + 4) << 24) & 0xFF000000);
+    /*
+     * MIDI files are big-endian, GameCube is little-endian
+     * These need to be swapped
+     */
+    hdrLength = ((*(uint32_t *)(hdrRaw + 4) >> 24) & 0xFF) | ((*(uint32_t *)(hdrRaw + 4) >> 8) & 0xFF00) |
+                ((*(uint32_t *)(hdrRaw + 4) << 8) & 0xFF0000) | ((*(uint32_t *)(hdrRaw + 4) << 24) & 0xFF000000);
 
     endOfHeaderPointer = currentCursor;
     currentCursor += hdrLength;
@@ -162,13 +166,13 @@ ZunResult MidiOutput::ParseFile(i32 fileIdx)
     //  sequence
     //  2: the file contains one or more sequentially independent single-track
     //  patterns
-    this->format = ((*(u16 *)endOfHeaderPointer >> 8) & 0xFF) | ((*(u16 *)endOfHeaderPointer << 8) & 0xFF00);
+    this->format = ((*(uint16_t *)endOfHeaderPointer >> 8) & 0xFF) | ((*(uint16_t *)endOfHeaderPointer << 8) & 0xFF00);
 
     // Read the divisions in this track. Note that this doesn't appear to support
     // "negative SMPTE format", which happens when the MSB is set.
-    this->divisions = ((*(u16 *)(endOfHeaderPointer + 4) >> 8) & 0xFF) | ((*(u16 *)(endOfHeaderPointer + 4) << 8) & 0xFF00);
+    this->divisions = ((*(uint16_t *)(endOfHeaderPointer + 4) >> 8) & 0xFF) | ((*(uint16_t *)(endOfHeaderPointer + 4) << 8) & 0xFF00);
     // Read the number of tracks in this midi file.
-    this->numTracks = ((*(u16 *)(endOfHeaderPointer + 2) >> 8) & 0xFF) | ((*(u16 *)(endOfHeaderPointer + 2) << 8) & 0xFF00);
+    this->numTracks = ((*(uint16_t *)(endOfHeaderPointer + 2) >> 8) & 0xFF) | ((*(uint16_t *)(endOfHeaderPointer + 2) << 8) & 0xFF00);
 
     // Allocate this->divisions * 32 bytes.
     this->tracks = (MidiTrack *)ZunMemory::Alloc(sizeof(MidiTrack) * this->numTracks);
@@ -181,10 +185,10 @@ ZunResult MidiOutput::ParseFile(i32 fileIdx)
         // Read a track (MTrk) chunk.
         //
         // First, read the length of the chunk
-        trackLength = ((*(u32 *)(currentCursorTrack + 4) >> 24) & 0xFF) | ((*(u32 *)(currentCursorTrack + 4) >> 8) & 0xFF00) |
-                      ((*(u32 *)(currentCursorTrack + 4) << 8) & 0xFF0000) | ((*(u32 *)(currentCursorTrack + 4) << 24) & 0xFF000000);
+        trackLength = ((*(uint32_t *)(currentCursorTrack + 4) >> 24) & 0xFF) | ((*(uint32_t *)(currentCursorTrack + 4) >> 8) & 0xFF00) |
+                      ((*(uint32_t *)(currentCursorTrack + 4) << 8) & 0xFF0000) | ((*(uint32_t *)(currentCursorTrack + 4) << 24) & 0xFF000000);
         this->tracks[trackIdx].trackLength = trackLength;
-        this->tracks[trackIdx].trackData = (u8 *)ZunMemory::Alloc(trackLength);
+        this->tracks[trackIdx].trackData = (uint8_t *)ZunMemory::Alloc(trackLength);
         this->tracks[trackIdx].trackPlaying = 1;
         std::memcpy(this->tracks[trackIdx].trackData, currentCursor, trackLength);
         currentCursor += trackLength;
@@ -208,7 +212,7 @@ ZunResult MidiOutput::LoadFile(const char *midiPath)
 
 void MidiOutput::LoadTracks()
 {
-    i32 trackIndex;
+    int32_t trackIndex;
     MidiTrack *track = this->tracks;
 
     this->fadeOutVolumeMultiplier = 1.0;
@@ -254,7 +258,7 @@ ZunResult MidiOutput::StopPlayback()
     }
 }
 
-u32 MidiOutput::SetFadeOut(u32 ms)
+uint32_t MidiOutput::SetFadeOut(uint32_t ms)
 {
     this->fadeOutVolumeMultiplier = 0.0;
     this->fadeOutInterval = ms;
@@ -271,19 +275,21 @@ u32 MidiOutput::SetFadeOut(u32 ms)
 //   delta from SDL_GetTicks instead.
 void MidiOutput::OnTimerElapsed()
 {
-    // GameCube stub - no SDL timer support
-    // The full implementation would need a proper timer system
+    /*
+     * GameCube stub - no SDL timer support
+     * The full implementation would need a proper timer system
+     */
     (void)this;
 }
 
 void MidiOutput::ProcessMsg(MidiTrack *track)
 {
-    i32 curTrackLength;
-    u8 arg1, arg2;
-    u8 opcode, opcodeHigh, opcodeLow;
-    u8 metaEventID;
-    i32 idx;
-    u8 *sysExData;
+    int32_t curTrackLength;
+    uint8_t arg1, arg2;
+    uint8_t opcode, opcodeHigh, opcodeLow;
+    uint8_t metaEventID;
+    int32_t idx;
+    uint8_t *sysExData;
 
     opcode = *track->curTrackDataCursor;
     if (opcode < MIDI_OPCODE_NOTE_OFF)
@@ -305,7 +311,7 @@ void MidiOutput::ProcessMsg(MidiTrack *track)
         {
             curTrackLength = MidiOutput::ReadVariableLength(&track->curTrackDataCursor);
 
-            sysExData = (u8 *)std::malloc(curTrackLength + 1);
+            sysExData = (uint8_t *)std::malloc(curTrackLength + 1);
             sysExData[0] = MIDI_OPCODE_SYSTEM_EXCLUSIVE;
 
             std::memcpy(sysExData + 1, track->curTrackDataCursor, curTrackLength);
@@ -379,7 +385,7 @@ void MidiOutput::ProcessMsg(MidiTrack *track)
             break;
         }
 
-        // Fall through to MIDI_OPCODE_NOTE_OFF
+        /* Fall through to MIDI_OPCODE_NOTE_OFF */
     case MIDI_OPCODE_NOTE_OFF:
         this->channels[opcodeLow].keyPressedFlags[arg1 >> 3] &= ~(ZUN_BIT(arg1 & 7));
         break;
@@ -417,7 +423,7 @@ void MidiOutput::ProcessMsg(MidiTrack *track)
         //   instead of adding a meta event? Who knows...
         case 2:
             // Breath control
-            for (i32 i = 0; i < this->numTracks; i++)
+            for (int32_t i = 0; i < this->numTracks; i++)
             {
                 this->tracks[i].loopPointTarget = this->tracks[i].curTrackDataCursor;
                 this->tracks[i].loopPointTimePos = this->tracks[i].nextMessageTimePos;
@@ -429,7 +435,7 @@ void MidiOutput::ProcessMsg(MidiTrack *track)
             break;
         case 4:
             // Foot controller
-            for (i32 i = 0; i < this->numTracks; i++)
+            for (int32_t i = 0; i < this->numTracks; i++)
             {
                 this->tracks[i].curTrackDataCursor = this->tracks[i].loopPointTarget;
                 this->tracks[i].nextMessageTimePos = this->tracks[i].loopPointTimePos;
@@ -452,14 +458,14 @@ void MidiOutput::ProcessMsg(MidiTrack *track)
     track->nextMessageTimePos += MidiOutput::ReadVariableLength(&track->curTrackDataCursor);
 }
 
-void MidiOutput::FadeOutSetVolume(i32 volume)
+void MidiOutput::FadeOutSetVolume(int32_t volume)
 {
-    i32 idx;
-    i32 volumeClamped;
+    int32_t idx;
+    int32_t volumeClamped;
 
     for (idx = 0; idx < ARRAY_SIZE_SIGNED(this->channels); idx++)
     {
-        volumeClamped = (i32)(this->channels[idx].channelVolume * this->fadeOutVolumeMultiplier) + volume;
+        volumeClamped = (int32_t)(this->channels[idx].channelVolume * this->fadeOutVolumeMultiplier) + volume;
 
         if (volumeClamped < 0)
         {

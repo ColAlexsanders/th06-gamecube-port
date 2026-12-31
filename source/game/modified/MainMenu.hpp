@@ -7,7 +7,7 @@
 #include "ReplayData.hpp"
 #include "ZunColor.hpp"
 #include "ZunResult.hpp"
-#include "inttypes.hpp"
+#include <stdint.h>
 
 enum GameState
 {
@@ -56,22 +56,22 @@ struct MainMenu
     MainMenu();
     ZunResult BeginStartup();
     ZunResult DrawStartMenu();
-    u32 OnUpdateOptionsMenu();
+    uint32_t OnUpdateOptionsMenu();
     ZunResult DrawReplayMenu() const;
     ZunResult ChoosePracticeLevel() const;
     bool WeirdSecondInputCheck();
-    void ColorMenuItem(AnmVm *, i32, i32, i32) const;
+    void ColorMenuItem(AnmVm *, int32_t, int32_t, int32_t) const;
 
     static ZunResult LoadTitleAnm(MainMenu *menu);
-    static CursorMovement MoveCursor(MainMenu *menu, i32 menuLength);
-    static void DrawMenuItem(AnmVm *vm, i32 itemNumber, i32 cursor, ZunColor activeItemColor,
-                             ZunColor inactiveItemColor, i32 spriteIdx /* I think*/);
-    static void SwapMapping(MainMenu *menu, i16 btnPressed, i16 oldMapping, bool unk);
+    static CursorMovement MoveCursor(MainMenu *menu, int32_t menuLength);
+    static void DrawMenuItem(AnmVm *vm, int32_t itemNumber, int32_t cursor, ZunColor activeItemColor,
+                             ZunColor inactiveItemColor, int32_t spriteIdx /* I think*/);
+    static void SwapMapping(MainMenu *menu, int16_t btnPressed, int16_t oldMapping, bool unk);
 
-    i32 ReplayHandling();
+    int32_t ReplayHandling();
     static ZunResult LoadReplayMenu(MainMenu *menu);
 
-    static ZunResult RegisterChain(u32 isDemo);
+    static ZunResult RegisterChain(uint32_t isDemo);
     static ChainCallbackResult OnUpdate(MainMenu *s);
     static ChainCallbackResult OnDraw(MainMenu *s);
     static ZunResult AddedCallback(MainMenu *s);
@@ -81,40 +81,40 @@ struct MainMenu
     static void ReleaseTitleAnm();
 
     AnmVm vm[122];
-    i32 cursor;
-    i8 padding[0x40];
-    u32 unk_81e4;
-    i32 chosenReplay;
-    i32 replayFilesNum;
+    int32_t cursor;
+    int8_t padding[0x40];
+    uint32_t unk_81e4;
+    int32_t chosenReplay;
+    int32_t replayFilesNum;
     GameState gameState;
-    i32 stateTimer;
-    i32 idleFrames;
+    int32_t stateTimer;
+    int32_t idleFrames;
     ZunColor minimumOpacity;
     ZunColor menuTextColor;
     ZunColor color2;
     ZunColor color1;
-    i32 numFramesSinceActive;
-    u32 framesActive;
-    u32 framesInactive;
-    i8 padding2[4];
-    i16 controlMapping[9];
-    i8 padding3[2];
-    u8 colorMode16bit;
-    u8 windowed;
-    u8 frameskipConfig;
-    i8 padding4;
+    int32_t numFramesSinceActive;
+    uint32_t framesActive;
+    uint32_t framesInactive;
+    int8_t padding2[4];
+    int16_t controlMapping[9];
+    int8_t padding3[2];
+    uint8_t colorMode16bit;
+    uint8_t windowed;
+    uint8_t frameskipConfig;
+    int8_t padding4;
     ChainElem *chainCalc;
     ChainElem *chainDraw;
     char replayFilePaths[60][512];
     char replayFileName[60][8];
     ReplayData replayFileData[60];
     ReplayData *currentReplay;
-    i32 timeRelatedArrSize;
-    f32 timeRelatedArr[16];
-    u32 unk_10f24;
-    u32 unk_10f28;
-    i32 frameCountForRefreshRateCalc;
-    u32 lastFrameTime;
+    int32_t timeRelatedArrSize;
+    float timeRelatedArr[16];
+    uint32_t unk_10f24;
+    uint32_t unk_10f28;
+    int32_t frameCountForRefreshRateCalc;
+    uint32_t lastFrameTime;
 };
 
 extern MainMenu g_MainMenu;

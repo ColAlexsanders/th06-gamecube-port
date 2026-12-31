@@ -41,7 +41,7 @@ bool Gui::IsDialogueSkippable() const
     return (this->impl->msg).dialogueSkippable;
 }
 
-void Gui::ShowBonusScore(u32 bonusScore) const
+void Gui::ShowBonusScore(uint32_t bonusScore) const
 {
     this->impl->bonusScore.pos = ZunVec3(416.0f, 32.0f, 0.0f);
     this->impl->bonusScore.isShown = 1;
@@ -50,7 +50,7 @@ void Gui::ShowBonusScore(u32 bonusScore) const
     return;
 }
 
-void Gui::ShowFullPowerMode(i32 fmtArg) const
+void Gui::ShowFullPowerMode(int32_t fmtArg) const
 {
     this->impl->fullPowerMode.pos = ZunVec3(416.0f, 232.0f, 0.0f);
     this->impl->fullPowerMode.isShown = 1;
@@ -59,7 +59,7 @@ void Gui::ShowFullPowerMode(i32 fmtArg) const
     return;
 }
 
-void Gui::ShowSpellcardBonus(u32 spellcardScore) const
+void Gui::ShowSpellcardBonus(uint32_t spellcardScore) const
 {
     this->impl->spellCardBonus.pos = ZunVec3(224.0f, 16.0f, 0.0f);
     this->impl->spellCardBonus.isShown = 1;
@@ -195,14 +195,14 @@ ChainCallbackResult Gui::OnDraw(Gui *gui)
         g_AsciiManager.color = TH06_COLOR_RED;
 
         gui->impl->spellCardBonus.pos.x =
-            ((f32)GAME_REGION_WIDTH - (f32)std::strlen("Spell Card Bonus!") * 16.0f) / 2.0f + (f32)GAME_REGION_LEFT;
+            ((float)GAME_REGION_WIDTH - (float)std::strlen("Spell Card Bonus!") * 16.0f) / 2.0f + (float)GAME_REGION_LEFT;
         gui->impl->spellCardBonus.pos.y = GAME_REGION_TOP + 64.0f;
         g_AsciiManager.AddFormatText(&gui->impl->spellCardBonus.pos, "Spell Card Bonus!");
 
         gui->impl->spellCardBonus.pos.y += 16.0f;
         std::sprintf(spellCardBonusStr, "+%d", gui->impl->spellCardBonus.fmtArg);
         gui->impl->spellCardBonus.pos.x =
-            ((f32)GAME_REGION_WIDTH - (f32)std::strlen(spellCardBonusStr) * 32.0f) / 2.0f + (f32)GAME_REGION_LEFT;
+            ((float)GAME_REGION_WIDTH - (float)std::strlen(spellCardBonusStr) * 32.0f) / 2.0f + (float)GAME_REGION_LEFT;
         g_AsciiManager.scale.x = 2.0f;
         g_AsciiManager.scale.y = 2.0f;
         g_AsciiManager.color = TH06_COLOR_LIGHT_RED;
@@ -218,7 +218,7 @@ ChainCallbackResult Gui::OnDraw(Gui *gui)
     return CHAIN_CALLBACK_RESULT_CONTINUE;
 }
 
-void Gui::ShowBombNamePortrait(u32 sprite, const char *bombName)
+void Gui::ShowBombNamePortrait(uint32_t sprite, const char *bombName)
 {
     g_AnmManager->SetAndExecuteScriptIdx(&this->impl->playerSpellcardPortrait, 0x4a1);
     g_AnmManager->SetActiveSprite(&this->impl->playerSpellcardPortrait, sprite);
@@ -229,7 +229,7 @@ void Gui::ShowBombNamePortrait(u32 sprite, const char *bombName)
     g_SoundPlayer.PlaySoundByIdx(SOUND_BOMB);
 }
 
-void Gui::ShowSpellcard(i32 spellcardSprite, const char *spellcardName)
+void Gui::ShowSpellcard(int32_t spellcardSprite, const char *spellcardName)
 {
     g_AnmManager->SetAndExecuteScriptIdx(&this->impl->enemySpellcardPortrait, ANM_SCRIPT_FACE_ENEMY_SPELLCARD_PORTRAIT);
     g_AnmManager->SetActiveSprite(&this->impl->enemySpellcardPortrait, ANM_SPRITE_FACE_STAGE_START + spellcardSprite);
@@ -242,9 +242,9 @@ void Gui::ShowSpellcard(i32 spellcardSprite, const char *spellcardName)
 
 ZunResult Gui::ActualAddedCallback()
 {
-    i32 idx;
+    int32_t idx;
 
-    if ((i32)(g_Supervisor.curState != SUPERVISOR_STATE_GAMEMANAGER_REINIT))
+    if ((int32_t)(g_Supervisor.curState != SUPERVISOR_STATE_GAMEMANAGER_REINIT))
     {
         memset(this->impl, 0, sizeof(GuiImpl));
         if (g_AnmManager->LoadAnm(ANM_FILE_FRONT, "data/front.anm", ANM_OFFSET_FRONT) != ZUN_SUCCESS)
@@ -404,7 +404,7 @@ ZunResult Gui::ActualAddedCallback()
         }
         break;
     }
-    if ((i32)(g_Supervisor.curState != SUPERVISOR_STATE_GAMEMANAGER_REINIT))
+    if ((int32_t)(g_Supervisor.curState != SUPERVISOR_STATE_GAMEMANAGER_REINIT))
     {
         for (idx = 0; idx < ARRAY_SIZE_SIGNED(this->impl->vms); idx++)
         {
@@ -457,7 +457,7 @@ ZunResult Gui::ActualAddedCallback()
 
 ZunResult Gui::LoadMsg(const char *path) const
 {
-    i32 idx;
+    int32_t idx;
 
     this->FreeMsgFile();
     this->impl->msg.msgFile = (MsgRawHeader *)FileSystem::OpenPath(path, 0);
@@ -475,7 +475,7 @@ ZunResult Gui::LoadMsg(const char *path) const
     for (idx = 0; idx < this->impl->msg.msgFile->numInstrs; idx++)
     {
         this->impl->msg.instrs[idx] =
-            (MsgRawInstr *)(((u8 *)+this->impl->msg.msgFile) + this->impl->msg.msgFile->instrsOffsets[idx]);
+            (MsgRawInstr *)(((uint8_t *)+this->impl->msg.msgFile) + this->impl->msg.msgFile->instrsOffsets[idx]);
     }
     return ZUN_SUCCESS;
 }
@@ -489,14 +489,14 @@ void Gui::FreeMsgFile() const
     this->impl->msg.instrs = NULL;
 }
 
-void Gui::MsgRead(i32 msgIdx) const
+void Gui::MsgRead(int32_t msgIdx) const
 {
     this->impl->MsgRead(msgIdx);
     g_Supervisor.unk198 = 3;
     return;
 }
 
-void GuiImpl::MsgRead(i32 msgIdx)
+void GuiImpl::MsgRead(int32_t msgIdx)
 {
     const MsgRawHeader *msgFile;
     const MsgRawInstr **msgInstrs;
@@ -548,7 +548,7 @@ ZunResult GuiImpl::RunMsg()
     {
         this->msg.timer.SetCurrent(this->msg.currentInstr->time);
     }
-    while ((i32)(this->msg.timer.current >= this->msg.currentInstr->time))
+    while ((int32_t)(this->msg.timer.current >= this->msg.currentInstr->time))
     {
         switch (this->msg.currentInstr->opcode)
         {
@@ -687,7 +687,7 @@ ZunResult GuiImpl::RunMsg()
             break;
         }
         this->msg.currentInstr =
-            (MsgRawInstr *)(((u8 *)&this->msg.currentInstr->args) + this->msg.currentInstr->argSize);
+            (MsgRawInstr *)(((uint8_t *)&this->msg.currentInstr->args) + this->msg.currentInstr->argSize);
     }
     this->msg.timer.NextTick();
 SKIP_TIME_INCREMENT:
@@ -697,7 +697,7 @@ SKIP_TIME_INCREMENT:
     g_AnmManager->ExecuteScript(&this->msg.dialogueLines[1]);
     g_AnmManager->ExecuteScript(&this->msg.introLines[0]);
     g_AnmManager->ExecuteScript(&this->msg.introLines[1]);
-    if ((i32)(this->msg.timer.current < 60) && this->msg.dialogueSkippable && IS_PRESSED(TH_BUTTON_SKIP))
+    if ((int32_t)(this->msg.timer.current < 60) && this->msg.dialogueSkippable && IS_PRESSED(TH_BUTTON_SKIP))
     {
         this->msg.timer.SetCurrent(60);
     }
@@ -706,7 +706,7 @@ SKIP_TIME_INCREMENT:
 
 ZunResult GuiImpl::DrawDialogue() const
 {
-    f32 dialogueBoxHeight;
+    float dialogueBoxHeight;
 
     if (this->msg.currentMsgIdx < 0)
     {
@@ -716,7 +716,7 @@ ZunResult GuiImpl::DrawDialogue() const
     {
         return ZUN_SUCCESS;
     }
-    if ((i32)(this->msg.timer.current < 60))
+    if ((int32_t)(this->msg.timer.current < 60))
     {
         dialogueBoxHeight = this->msg.timer.AsFramesFloat() * 48.0f / 60.0f;
     }
@@ -822,8 +822,8 @@ bool Gui::HasCurrentMsgIdx() const
 
 void Gui::UpdateStageElements()
 {
-    i32 stageScore;
-    i32 idx;
+    int32_t stageScore;
+    int32_t idx;
 
     for (idx = 0; idx < ARRAY_SIZE_SIGNED(this->impl->vms); idx++)
     {
@@ -913,16 +913,16 @@ void Gui::UpdateStageElements()
     }
     if (this->impl->bonusScore.isShown)
     {
-        if ((i32)(this->impl->bonusScore.timer.current < 30))
+        if ((int32_t)(this->impl->bonusScore.timer.current < 30))
         {
             this->impl->bonusScore.pos.x =
-                (this->impl->bonusScore.timer.AsFramesFloat() * -312.0f / 30.0f) + (f32)GAME_REGION_RIGHT;
+                (this->impl->bonusScore.timer.AsFramesFloat() * -312.0f / 30.0f) + (float)GAME_REGION_RIGHT;
         }
         else
         {
             this->impl->bonusScore.pos.x = 104.0f;
         }
-        if ((i32)(250 <= this->impl->bonusScore.timer.current))
+        if ((int32_t)(250 <= this->impl->bonusScore.timer.current))
         {
             this->impl->bonusScore.isShown = 0;
         }
@@ -930,16 +930,16 @@ void Gui::UpdateStageElements()
     }
     if (this->impl->fullPowerMode.isShown)
     {
-        if ((i32)(this->impl->fullPowerMode.timer.current < 30))
+        if ((int32_t)(this->impl->fullPowerMode.timer.current < 30))
         {
             this->impl->fullPowerMode.pos.x =
-                (this->impl->fullPowerMode.timer.AsFramesFloat() * -312.0f / 30.0f) + (f32)GAME_REGION_RIGHT;
+                (this->impl->fullPowerMode.timer.AsFramesFloat() * -312.0f / 30.0f) + (float)GAME_REGION_RIGHT;
         }
         else
         {
             this->impl->fullPowerMode.pos.x = 104.0f;
         }
-        if ((i32)(180 <= this->impl->fullPowerMode.timer.current))
+        if ((int32_t)(180 <= this->impl->fullPowerMode.timer.current))
         {
             this->impl->fullPowerMode.isShown = 0;
         }
@@ -947,7 +947,7 @@ void Gui::UpdateStageElements()
     }
     if (this->impl->spellCardBonus.isShown)
     {
-        if ((i32)(280 <= this->impl->spellCardBonus.timer.current))
+        if ((int32_t)(280 <= this->impl->spellCardBonus.timer.current))
         {
             this->impl->spellCardBonus.isShown = 0;
         }
@@ -1010,9 +1010,9 @@ static const ZunColor COLOR4 = 0xff4040;
 void Gui::DrawGameScene()
 {
     AnmVm *vm;
-    i32 idx;
-    f32 xPos;
-    f32 yPos;
+    int32_t idx;
+    float xPos;
+    float yPos;
 
     if (this->impl->msg.currentMsgIdx < 0 && (this->bossPresent + this->impl->bossHealthBarState) > 0)
     {
@@ -1048,7 +1048,7 @@ void Gui::DrawGameScene()
         }
 
         g_AsciiManager.SetColor(this->bossUIOpacity << 24 | bossLivesColor);
-        i32 cappedSpellcardSecondsRemaining =
+        int32_t cappedSpellcardSecondsRemaining =
             this->spellcardSecondsRemaining > 99 ? 99 : this->spellcardSecondsRemaining;
         if (cappedSpellcardSecondsRemaining < 10 &&
             this->lastSpellcardSecondsRemaining != this->spellcardSecondsRemaining)
@@ -1383,7 +1383,7 @@ ZunResult Gui::DeletedCallback(Gui *gui)
     g_AnmManager->ReleaseAnm(ANM_FILE_FACE_STAGE_B);
     g_AnmManager->ReleaseAnm(ANM_FILE_FACE_STAGE_C);
     gui->FreeMsgFile();
-    if ((i32)(g_Supervisor.curState != SUPERVISOR_STATE_GAMEMANAGER_REINIT))
+    if ((int32_t)(g_Supervisor.curState != SUPERVISOR_STATE_GAMEMANAGER_REINIT))
     {
         g_AnmManager->ReleaseAnm(ANM_FILE_FRONT);
         g_AnmManager->ReleaseAnm(ANM_FILE_LOADING);
@@ -1399,7 +1399,7 @@ ZunResult Gui::DeletedCallback(Gui *gui)
 ZunResult Gui::RegisterChain()
 {
     Gui *gui = &g_Gui;
-    if ((i32)(g_Supervisor.curState != SUPERVISOR_STATE_GAMEMANAGER_REINIT))
+    if ((int32_t)(g_Supervisor.curState != SUPERVISOR_STATE_GAMEMANAGER_REINIT))
     {
         std::memset(gui, 0, sizeof(Gui));
         gui->impl = new GuiImpl();

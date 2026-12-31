@@ -43,11 +43,13 @@ SoundPlayer::SoundPlayer()
 
 ZunResult SoundPlayer::InitializeDSound()
 {
-    // Audio initialization stub - GameCube audio not yet implemented
-    // Just set up a dummy audio device
-    this->audioDev = 1; // Non-zero dummy value
+    /*
+     * Audio initialization stub - GameCube audio not yet implemented
+     * Just set up a dummy audio device
+     */
+    this->audioDev = 1; /* Non-zero dummy value */
     
-    // Start the background music thread for compatibility
+    /* Start the background music thread for compatibility */
     this->backgroundMusicThreadHandle = std::thread(&SoundPlayer::BackgroundMusicPlayerThread, this);
     
     g_GameErrorContext.Log(TH_DBG_SOUNDPLAYER_INIT_SUCCESS);
@@ -72,7 +74,7 @@ ZunResult SoundPlayer::Release(void)
         }
     }
 
-    // Audio device cleanup stub
+    /* Audio device cleanup stub */
     this->audioDev = 0;
 
     return ZUN_SUCCESS;
@@ -80,16 +82,16 @@ ZunResult SoundPlayer::Release(void)
 
 void SoundPlayer::StopBGM()
 {
-    // BGM stop stub - no-op for now
+    /* BGM stop stub - no-op for now */
     if (this->backgroundMusic.srcWav.fileStream != NULL)
     {
-        // Already null in stub mode
+        /* Already null in stub mode */
         this->backgroundMusic.srcWav.fileStream = NULL;
         utils::DebugPrint2("stop BGM\n");
     }
 }
 
-void SoundPlayer::FadeOut(f32 seconds)
+void SoundPlayer::FadeOut(float seconds)
 {
     if (this->backgroundMusic.srcWav.fileStream != NULL)
     {
@@ -100,30 +102,34 @@ void SoundPlayer::FadeOut(f32 seconds)
 
 ZunResult SoundPlayer::LoadWav(const char *path)
 {
-    // WAV loading stub - audio not yet implemented
-    // Just return success to let the game continue
+    /*
+     * WAV loading stub - audio not yet implemented
+     * Just return success to let the game continue
+     */
     utils::DebugPrint2("load BGM (stub) %s\n", path);
     return ZUN_SUCCESS;
 }
 
 ZunResult SoundPlayer::LoadPos(const char *path)
 {
-    // Load loop points stub
+    /* Load loop points stub */
     if (this->audioDev == 0 || g_Supervisor.cfg.playSounds == 0 || backgroundMusic.srcWav.fileStream == NULL)
     {
         return ZUN_ERROR;
     }
 
-    u8 *fileData = FileSystem::OpenPath(path, 0);
+    uint8_t *fileData = FileSystem::OpenPath(path, 0);
 
     if (fileData == NULL)
     {
         return ZUN_ERROR;
     }
 
-    // Stub: just read dummy values
-    // this->backgroundMusic.loopStart = SDL_SwapLE32(*((u32 *)fileData));
-    // this->backgroundMusic.loopEnd = SDL_SwapLE32(*(u32 *)(fileData + 4));
+    /*
+     * Stub: just read dummy values
+     * this->backgroundMusic.loopStart = SDL_SwapLE32(*((u32 *)fileData));
+     * this->backgroundMusic.loopEnd = SDL_SwapLE32(*(u32 *)(fileData + 4));
+     */
     
     free(fileData);
 
@@ -164,12 +170,12 @@ ZunResult SoundPlayer::InitSoundBuffers()
     return ZUN_SUCCESS;
 }
 
-ZunResult SoundPlayer::LoadSound(i32 idx, const char *path, f32 volumeMultiplier)
+ZunResult SoundPlayer::LoadSound(int32_t idx, const char *path, float volumeMultiplier)
 {
-    // Sound loading stub - audio not yet implemented
-    u8 *wavRawData;
-    u8 *wavRawSamples;
-    u32 wavRawSampleByteCount;
+    /* Sound loading stub - audio not yet implemented */
+    uint8_t *wavRawData;
+    uint8_t *wavRawSamples;
+    uint32_t wavRawSampleByteCount;
 
     soundBufMutex.lock();
 
@@ -179,27 +185,29 @@ ZunResult SoundPlayer::LoadSound(i32 idx, const char *path, f32 volumeMultiplier
         this->soundBuffers[idx].samples = NULL;
     }
 
-    wavRawData = (u8 *)FileSystem::OpenPath(path, 0);
+    wavRawData = (uint8_t *)FileSystem::OpenPath(path, 0);
 
     if (wavRawData == NULL)
     {
         goto fail;
     }
 
-    // Stub: just use dummy values for sound loading
-    // In real implementation, this would load WAV data using SDL_RW functions
-    wavRawSamples = wavRawData; // Placeholder
+    /*
+     * Stub: just use dummy values for sound loading
+     * In real implementation, this would load WAV data using SDL_RW functions
+     */
+    wavRawSamples = wavRawData; /* Placeholder */
     wavRawSampleByteCount = g_LastFileSize;
 
-    // Convert audio if needed - stubbed for now
+    /* Convert audio if needed - stubbed for now */
     if (wavRawSampleByteCount > 0)
     {
         this->soundBuffers[idx].len = wavRawSampleByteCount / 2;
-        this->soundBuffers[idx].samples = new i16[this->soundBuffers[idx].len];
+        this->soundBuffers[idx].samples = new int16_t[this->soundBuffers[idx].len];
         std::memcpy(this->soundBuffers[idx].samples, wavRawSamples, wavRawSampleByteCount);
     }
 
-    for (u32 i = 0; i < this->soundBuffers[idx].len; i++)
+    for (uint32_t i = 0; i < this->soundBuffers[idx].len; i++)
     {
         this->soundBuffers[idx].samples[i] *= volumeMultiplier;
     }
@@ -230,8 +238,8 @@ ZunResult SoundPlayer::PlayBGM(bool isLooping)
 
 void SoundPlayer::PlaySounds()
 {
-    i32 idx;
-    i32 sndBufIdx;
+    int32_t idx;
+    int32_t sndBufIdx;
 
     if (this->audioDev == 0 || !g_Supervisor.cfg.playSounds)
     {
@@ -264,7 +272,7 @@ void SoundPlayer::PlaySounds()
 
 void SoundPlayer::PlaySoundByIdx(SoundIdx idx)
 {
-    u32 i;
+    uint32_t i;
 
     for (i = 0; i < ARRAY_SIZE(this->soundBuffersToPlay); i++)
     {
@@ -287,13 +295,15 @@ void SoundPlayer::PlaySoundByIdx(SoundIdx idx)
     this->soundBuffersToPlay[i] = idx;
 }
 
-void SoundPlayer::MixAudio(u32 samples)
+void SoundPlayer::MixAudio(uint32_t samples)
 {
-    // Audio mixing stub - no-op for now
-    // Real implementation would mix SFX and BGM samples
-    std::vector<i16> finalBuffer(samples);
-    std::vector<i32> mixBuffer(samples);
-    u8 playingChannels = 0;
+    /*
+     * Audio mixing stub - no-op for now
+     * Real implementation would mix SFX and BGM samples
+     */
+    std::vector<int16_t> finalBuffer(samples);
+    std::vector<int32_t> mixBuffer(samples);
+    uint8_t playingChannels = 0;
 
     this->soundBufMutex.lock();
 
@@ -305,9 +315,9 @@ void SoundPlayer::MixAudio(u32 samples)
         }
 
         playingChannels++;
-        const u32 samplesToMix = std::min(samples / 2, this->soundBuffers[i].len - this->soundBuffers[i].pos);
+        const uint32_t samplesToMix = std::min(samples / 2, this->soundBuffers[i].len - this->soundBuffers[i].pos);
 
-        for (u32 j = 0; j < samplesToMix; j++)
+        for (uint32_t j = 0; j < samplesToMix; j++)
         {
             mixBuffer[j * 2] += this->soundBuffers[i].samples[this->soundBuffers[i].pos + j];
             mixBuffer[j * 2 + 1] += this->soundBuffers[i].samples[this->soundBuffers[i].pos + j];
@@ -323,12 +333,12 @@ void SoundPlayer::MixAudio(u32 samples)
 
     if (this->backgroundMusic.srcWav.fileStream != NULL)
     {
-        u32 samplesMixed = 0;
-        f32 fadeoutMult = 1.0f;
+        uint32_t samplesMixed = 0;
+        float fadeoutMult = 1.0f;
 
         while (samplesMixed < samples / 2)
         {
-            // BGM playback stub
+            /* BGM playback stub */
             this->backgroundMusic.pos += 1;
             samplesMixed += 1;
 
@@ -342,30 +352,43 @@ void SoundPlayer::MixAudio(u32 samples)
 
     this->soundBufMutex.unlock();
 
-    // Audio output stub - queue to audio device
-    // SDL_QueueAudio is replaced with no-op
-    // This would be replaced with real audio output when implemented
+    /*
+     * Audio output stub - queue to audio device
+     * SDL_QueueAudio is replaced with no-op
+     * This would be replaced with real audio output when implemented
+     */
 }
 
 void SoundPlayer::BackgroundMusicPlayerThread()
 {
-    // Audio thread stub - just run a simple loop
-    u32 latencyLimit = 14'700; // ~5 frames
-    u64 samplesSent = 0;
+    /* Audio thread stub - just run a simple loop */
+    uint32_t latencyLimit = 14'700; // ~5 frames
+    uint64_t samplesSent = 0;
     
-    // Use platform timing instead of SDL_GetTicks64
-    // u64 startTick = SDL_GetTicks64();
+    /* Use platform timing instead of SDL_GetTicks64 */
+    uint64_t startTick = platform_getTicks();
     
     while (1)
     {
-        // Platform timing stub
-        // u64 curTicks = SDL_GetTicks64();
+        /* Platform timing stub */
+        uint64_t curTicks = platform_getTicks();
         
-        // Keep slightly more than 1 frame's worth of samples in the audio buffer at all times
-        i32 targetSamples = 1024; // Simplified
+        /* 44.1 frames per ms, plus one buffer for headroom */
+        int32_t targetSamples = (int32_t)((curTicks - startTick) * 44.1) - (int32_t)samplesSent + 1024; 
 
-        if (targetSamples > 0)
+        /* 
+         * this bounds each mix, doing what the latencyLimit is supposed to do
+         * until the audio backend is built out
+         */ 
+        if (targetSamples > 1024)
         {
+            samplesSent += targetSamples - 1024;
+            targetSamples = 1024;
+        }
+
+        if (targetSamples > 0) 
+        {
+            /* the * 2 represents stereo samples */
             this->MixAudio(targetSamples * 2);
             samplesSent += targetSamples;
         }
@@ -375,7 +398,11 @@ void SoundPlayer::BackgroundMusicPlayerThread()
             return;
         }
 
-        // Use platform delay instead of SDL_Delay
+        /*
+         * replacement for SDL_Delay
+         * + makes sure that the thread for music playing doesn't run at full speed, which will
+         *   starve the main thread because the Gekko is a single-core
+         */
         platform_delay(5);
     }
 }

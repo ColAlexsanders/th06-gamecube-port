@@ -1,23 +1,22 @@
 #pragma once
 
 #include "AnmVm.hpp"
-#include "inttypes.hpp"
+#include <stdint.h>
 
 struct StageMenu
 {
     StageMenu();
 
-    i32 OnUpdateGameMenu();
-    i32 OnUpdateRetryMenu();
+    int32_t OnUpdateGameMenu();
+    int32_t OnUpdateRetryMenu();
 
     void OnDrawGameMenu();
     void OnDrawRetryMenu();
 
     // Current state of this menu.
-    u32 curState;
+    uint32_t curState;
     // Number of frames since last state change. Used to delay certain actions
     // until an animation is finished.
-    i32 numFrames;
+    int32_t numFrames;
     AnmVm menuSprites[6];
-    AnmVm menuBackground;
 };
